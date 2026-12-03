@@ -1,0 +1,43 @@
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/targeted/GlideSpell.java)
+
+```yml
+spell-class: ".targeted.GlideSpell"
+```
+
+
+
+# [`targeting` cast argument values](Cast-arguments#targeting):
+
+| Value | Supported |
+|:------|:---------:|
+| `entity` | `true` |
+| `location` | `false` |
+| `entity_from_location` | `false` |
+
+
+
+# Description:
+
+A targeted spell that sets entity's gliding state.
+
+
+
+# Configuration:
+
+These options support dynamic values through [numeric](Expression#function) or [string](Expression#string) expressions.
+
+| Option | Type | Default |
+|:-------|:----:|:-------:|
+| `target-state` | [Boolean State](Other-Data-Types#boolean-state) | `"toggle"` |
+
+
+
+# Example:
+
+```yml
+glide:
+    spell-class: ".targeted.GlideSpell"
+    range: 20
+    target-state: toggle
+    can-target: nonplayers
+```

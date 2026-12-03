@@ -1,0 +1,21 @@
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spelleffects/effecttypes/CloudEffect.java)
+
+```yml
+effect: cloud
+```
+
+
+
+# Description:
+
+Creates a cloud of smoke.
+
+
+
+# Configuration:
+
+These options support dynamic values through [numeric](Expression#function) or [string](Expression#string) expressions.
+
+| Option | Description | Type | Default |
+|:-------|:------------|:----:|:-------:|
+| `radius` | Radius of the cloud in block distance. | Integer | `3` |
