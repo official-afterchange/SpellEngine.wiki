@@ -18,7 +18,7 @@ spell-class: ".targeted.GlowSpell"
 
 # Description:
 
-This spell causes the targeted entity to glow. You can install the [`packetevents`](https://github.com/retrooper/packetevents/) plugin to ensure better compatibility with other plugins.
+This spell causes the targeted entity to glow.
 
 
 
@@ -32,15 +32,6 @@ GlowSpell's `color` option relies on scoreboard teams to change the target's glo
 - Allow viewing the "ghosts" of invisible players.
 
 Such issues can generally be fixed by adjusting [the options present in the `glow-spell-scoreboard-teams` section of `general.yml`](General-Configuration#glow-spell-scoreboard-teams).
-
-
-## Lib's Disguises
-
-- Self disguises:
-    - Players can collide with their self-disguise if they are visible. This can be avoided by setting `collision-rule: never`, under the `glow-spell-scoreboard-teams` section of `general.yml`
-- Disguising as a player:
-    - If you disguise as an already online player, issues can arise if you have `PlayerNames: VANILLA` configured in the `displays.yml` config file of Lib's Disguises.
-
 
 
 # Configuration:

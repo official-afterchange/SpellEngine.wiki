@@ -41,8 +41,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `temporary-permissions` | A list of temporary permission nodes to grant for casting specific commands they won't have permission to execute. Using `temporary-op` is easier. | String List |  | `false` |
 | `command-delay` | The delay in server ticks to execute the commands in `command-to-execute-later`. | Integer | `0` | `true` |
 | `temporary-op` | It's almost instant, so you don't have to worry about players using commands they are not supposed to while they are opped.  | Boolean | `false` | `true` |
-| `block-chat-output` | This blocks message chat output from commands, when enabled. There are two variants of this handler: one with the ProtocolLib plugin installed and one without. The one without is unreliable, as it only works for certain commands. The one with ProtocolLib was broken **since 1.19 for versions below 4.0 Beta 13**. | Boolean | `false` | `false` |
-| `store-chat-output` | String variable name to store the command output in. **Requires ProtocolLib.** | String | | `false` |
+| `block-chat-output` | Blocks the chat messages sent to the player while the commands run (action bar messages are not affected). | Boolean | `false` | `false` |
+| `store-chat-output` | String variable name to store the chat output of the commands in. Lines are separated by `\n`. The variable is set on the next tick. | String | | `false` |
 | `require-player-target` |  | Boolean | `false` | `false` |
 | `do-variable-replacement` | Lets you use [string expressions](Expression#string) in commands. | Boolean | `false` | `true` |
 | `execute-as-target-instead` | Executes specified commands as the targeted player if `require-player-target` is set to true. | Boolean | `false` | `true` |

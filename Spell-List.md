@@ -220,7 +220,6 @@
 
 ## External:
 
-* [`DisguiseSpell`](DisguiseSpell)
 
 
 ## Internal:

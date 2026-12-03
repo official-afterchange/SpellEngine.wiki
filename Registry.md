@@ -240,7 +240,7 @@ In Vanilla, the provided values are [Pig Sound Variants](https://minecraft.wiki/
 |:-----------:|
 | ❌ |
 
-[Vanilla potion resource location](https://minecraft.wiki/w/Java_Edition_data_values/Effects) or [case-insensitive Spigot's potion type](https://jasperlorelai.eu/paperdocs/-/org/bukkit/potion/PotionEffectType.html).
+[Vanilla potion resource location](https://minecraft.wiki/w/Java_Edition_data_values/Effects).
 
 
 

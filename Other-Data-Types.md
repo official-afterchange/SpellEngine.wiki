@@ -28,7 +28,7 @@ block_with_state: "quartz_stairs[waterlogged=true]"
 
 * Costs represent a string list of spell reagents.
 * Follows format: `<type> <data>`
-* `type` can be: `health`, `mana`, `hunger`, `experience`, `levels`, `variable`, `durability`, or `money` (if Vault plugin is present).
+* `type` can be: `health`, `mana`, `hunger`, `experience`, `levels`, `variable`, or `durability`.
 * `data` for all types should be the quantity required (double value, 1 by default), except for `variable`, which should be the variable name before quantity. (e.g. `variable varName 10`)
 * You can also require items as costs. Format for that is `<item> <quantity>`, where `item` should follow [[Magic Item String]] format, and quantity is 1 by default.
 
