@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/targeted/VolleySpell.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/targeted/VolleySpell.java)
 
 ```yml
 spell-class: ".targeted.VolleySpell"

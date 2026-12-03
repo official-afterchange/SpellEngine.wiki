@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/buff/ReachSpell.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/buff/ReachSpell.java)
 
 ```yml
 spell-class: ".buff.ReachSpell"

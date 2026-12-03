@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/targeted/MobGoalEditSpell.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/targeted/MobGoalEditSpell.java)
 
 ```yml
 spell-class: ".targeted.MobGoalEditSpell"

@@ -3,8 +3,8 @@
 * The **Spell Filter** is used to refer to a group of spells. If the filter is empty, all spells pass it.
 * The reference of spell tags below refers to a general spell option `tags` which can be a list of strings (e.g. `tags: ["Admin"]`).
 * All spells have predefined tags (e.g. for `.instant.BeamSpell`):
-    - `spell-class:com.nisovin.magicspells.spells.instant.BeamSpell`
-    - `spell-package:com.nisovin.magicspells.spells.` + `instant`/`targeted`/etc.
+    - `spell-class:dev.spellengine.spells.instant.BeamSpell`
+    - `spell-package:dev.spellengine.spells.` + `instant`/`targeted`/etc.
     - `spellengine:beneficial` - for spells configured with `beneficial: true`
     - `spellengine:helper-spell` - for spells configured with `helper-spell: true`
 * The filter does not support [Expressions](Expression).

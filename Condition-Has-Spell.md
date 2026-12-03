@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/com/nisovin/magicspells/castmodifiers/conditions/HasSpellCondition.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/castmodifiers/conditions/HasSpellCondition.java)
 
 [Modifier](Modifiers) condition: `hasspell`
 

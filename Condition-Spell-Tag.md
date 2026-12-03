@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/com/nisovin/magicspells/castmodifiers/conditions/SpellTagCondition.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/castmodifiers/conditions/SpellTagCondition.java)
 
 [Modifier](Modifiers) condition: `spelltag`
 

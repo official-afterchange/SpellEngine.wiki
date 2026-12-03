@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/passive/SpellTargetListener.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/passive/SpellTargetListener.java)
 
 [`PassiveSpell`](PassiveSpell) trigger: `spelltarget`
 

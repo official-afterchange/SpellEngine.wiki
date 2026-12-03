@@ -45,7 +45,7 @@ spell:
 
 For a spell effect to load successfully, it needs to have at least a defined [`position`](#effect-positions) and [`effect`](#effect-types) with valid values.
 
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spelleffects/SpellEffect.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spelleffects/SpellEffect.java)
 
 Some of these options support dynamic values through [numeric](Expression#function) or [string](Expression#string) expressions.
 

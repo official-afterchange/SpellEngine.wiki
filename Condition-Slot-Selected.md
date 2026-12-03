@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/com/nisovin/magicspells/castmodifiers/conditions/SlotSelectedCondition.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/castmodifiers/conditions/SlotSelectedCondition.java)
 
 [Modifier](Modifiers) condition: `slotselected`
 

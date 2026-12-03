@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/com/nisovin/magicspells/castmodifiers/conditions/OffhandCondition.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/castmodifiers/conditions/OffhandCondition.java)
 
 [Modifier](Modifiers) condition: `offhand`
 

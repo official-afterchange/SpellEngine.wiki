@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/com/nisovin/magicspells/castmodifiers/conditions/FixedPoseCondition.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/castmodifiers/conditions/FixedPoseCondition.java)
 
 [Modifier](Modifiers) condition: `fixedpose`
 

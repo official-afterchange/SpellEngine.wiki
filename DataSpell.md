@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/targeted/DataSpell.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/targeted/DataSpell.java)
 
 ```yml
 spell-class: ".targeted.DataSpell"
@@ -28,7 +28,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `data-element` | Data elements can be found here [DataLivingEntity](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/util/data/DataLivingEntity.java) Or [DataEntity](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/util/data/DataEntity.java). | String | `"uuid"` |
+| `data-element` | Data elements can be found here [DataLivingEntity](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/util/data/DataLivingEntity.java) Or [DataEntity](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/util/data/DataEntity.java). | String | `"uuid"` |
 | `variable-name` | Which variable to place the data-element in. | String |  |
 
 

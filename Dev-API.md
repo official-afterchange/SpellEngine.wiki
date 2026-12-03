@@ -2,7 +2,7 @@
 
 On this page, we will document how to add custom **spells**, modifier **conditions**, passive **listeners**, etc. to SpellEngine.
 
-The Java API keeps the original `com.nisovin.magicspells` package and the `MagicSpells` main class name.
+The Java API lives in the `dev.spellengine` package, and `SpellEngine` is the main plugin class.
 
 Jump to a section:
 * [Adding the dependency](#adding-the-dependency)
@@ -45,9 +45,9 @@ dependencies {
 # Custom Spells:
 
 * Custom spell classes can be placed in the root folder of the plugin or in any folder in the root starting with `"classes"`.
-* SpellEngine loads custom spell classes if a spell uses the classified path in its `spell-class` property. If the spell is in the `com.nisovin.magicspells.spells` package, it may be left out (e.g. `spell-class: ".MultiSpell"`).
-* All you have to do is to extend either the [Spell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/Spell.java), [CommandSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/CommandSpell.java), [InstantSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/InstantSpell.java), [TargetedSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/TargetedSpell.java), or [BuffSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/BuffSpell.java) classes, and implement `cast(SpellData)` (or `castBuff(SpellData)` for buff spells).
-* `TargetedSpell` classes may implement the following interfaces: [TargetedEntitySpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/TargetedEntitySpell.java), [TargetedEntityFromLocationSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/TargetedEntityFromLocationSpell.java), or [TargetedLocationSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/TargetedLocationSpell.java).
+* SpellEngine loads custom spell classes if a spell uses the classified path in its `spell-class` property. If the spell is in the `dev.spellengine.spells` package, it may be left out (e.g. `spell-class: ".MultiSpell"`).
+* All you have to do is to extend either the [Spell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/Spell.java), [CommandSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/CommandSpell.java), [InstantSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/InstantSpell.java), [TargetedSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/TargetedSpell.java), or [BuffSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/BuffSpell.java) classes, and implement `cast(SpellData)` (or `castBuff(SpellData)` for buff spells).
+* `TargetedSpell` classes may implement the following interfaces: [TargetedEntitySpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/TargetedEntitySpell.java), [TargetedEntityFromLocationSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/TargetedEntityFromLocationSpell.java), or [TargetedLocationSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/TargetedLocationSpell.java).
 * Spells may be annotated with `@DependsOn` which contains a plugin or an array of them which the spell class will depend on being enabled before being loaded.
 
 <details>
@@ -58,11 +58,11 @@ package com.example.instant;
 
 import org.bukkit.entity.Player;
 
-import com.nisovin.magicspells.PostCastAction;
-import com.nisovin.magicspells.util.SpellData;
-import com.nisovin.magicspells.util.CastResult;
-import com.nisovin.magicspells.util.MagicConfig;
-import com.nisovin.magicspells.spells.InstantSpell;
+import dev.spellengine.PostCastAction;
+import dev.spellengine.util.SpellData;
+import dev.spellengine.util.CastResult;
+import dev.spellengine.util.MagicConfig;
+import dev.spellengine.spells.InstantSpell;
 
 public class HelloWorldSpell extends InstantSpell {
 
@@ -99,13 +99,13 @@ package com.example.targeted;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.LivingEntity;
 
-import com.nisovin.magicspells.PostCastAction;
-import com.nisovin.magicspells.util.SpellData;
-import com.nisovin.magicspells.util.CastResult;
-import com.nisovin.magicspells.util.TargetInfo;
-import com.nisovin.magicspells.util.MagicConfig;
-import com.nisovin.magicspells.spells.TargetedSpell;
-import com.nisovin.magicspells.spells.TargetedEntitySpell;
+import dev.spellengine.PostCastAction;
+import dev.spellengine.util.SpellData;
+import dev.spellengine.util.CastResult;
+import dev.spellengine.util.TargetInfo;
+import dev.spellengine.util.MagicConfig;
+import dev.spellengine.spells.TargetedSpell;
+import dev.spellengine.spells.TargetedEntitySpell;
 
 public class HelloWorldSpell extends TargetedSpell implements TargetedEntitySpell {
 
@@ -150,11 +150,11 @@ package com.example.instant;
 
 import org.bukkit.entity.Player;
 
-import com.nisovin.magicspells.PostCastAction;
-import com.nisovin.magicspells.util.CastResult;
-import com.nisovin.magicspells.util.SpellData;
-import com.nisovin.magicspells.util.MagicConfig;
-import com.nisovin.magicspells.spells.InstantSpell;
+import dev.spellengine.PostCastAction;
+import dev.spellengine.util.CastResult;
+import dev.spellengine.util.SpellData;
+import dev.spellengine.util.MagicConfig;
+import dev.spellengine.spells.InstantSpell;
 
 public class RollDiceSpell extends InstantSpell {
 
@@ -232,14 +232,14 @@ public CastResult cast(SpellData data) {
 * If you would like to add these features, you can use the API from your custom plugin. However, if you don't want to add a separate plugin, you could utilise a custom spell class to achieve this.
 * The plugin must depend or soft depend on `SpellEngine`.
 * Annotate your class with `@Name` holding its config name. You can also annotate it with `@DependsOn`, passing a plugin or an array of plugins required to be enabled before this addon is loaded.
-* Create an event handler for the module you want to add, then add it through its manager there. The events are: `ConditionsLoadingEvent`, `PassiveListenersLoadingEvent`, `VariablesLoadingEvent`, and `SpellEffectsLoadingEvent`. You can fetch the specific manager from static methods in the `MagicSpells` class or from the event getters.
+* Create an event handler for the module you want to add, then add it through its manager there. The events are: `ConditionsLoadingEvent`, `PassiveListenersLoadingEvent`, `VariablesLoadingEvent`, and `SpellEffectsLoadingEvent`. You can fetch the specific manager from static methods in the `SpellEngine` class or from the event getters.
 ```java
 @Name("always")
 public class AlwaysCondition extends Condition { . . . }
 . . .
 @EventHandler
 public void onConditionLoad(ConditionsLoadingEvent event) {
-	MagicSpells.getConditionManager().addCondition(AlwaysCondition.class);
+	SpellEngine.getConditionManager().addCondition(AlwaysCondition.class);
 }
 ```
 
@@ -255,8 +255,8 @@ A class extending `NoMagicZone` can be added to the no magic zone `type` list. T
 public class NoMagicZoneCuboid extends NoMagicZone { . . . }
 . . .
 @EventHandler
-public void onLoading(MagicSpellsLoadingEvent event) {
-	MagicSpells.getNoMagicZoneManager().addZoneType(NoMagicZoneCuboid.class);
+public void onLoading(SpellEngineLoadingEvent event) {
+	SpellEngine.getNoMagicZoneManager().addZoneType(NoMagicZoneCuboid.class);
 }
 ```
 
@@ -266,12 +266,12 @@ public void onLoading(MagicSpellsLoadingEvent event) {
 
 # Custom Cleansers:
 
-Registering custom cleansers for the [Cleanse Spell](CleanseSpell) to list under its `remove` option is possible. You can find some examples of how to implement a cleanser [here](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/com/nisovin/magicspells/spells/targeted/cleanse).
+Registering custom cleansers for the [Cleanse Spell](CleanseSpell) to list under its `remove` option is possible. You can find some examples of how to implement a cleanser [here](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/spells/targeted/cleanse).
 
 ```java
 @EventHandler
-public void onLoading(MagicSpellsLoadingEvent event) {
-	MagicSpells.getCleanserManager().addCleanser(/* <Class which extends Cleanser>*/);
+public void onLoading(SpellEngineLoadingEvent event) {
+	SpellEngine.getCleanserManager().addCleanser(/* <Class which extends Cleanser>*/);
 }
 ```
 
@@ -281,12 +281,12 @@ public void onLoading(MagicSpellsLoadingEvent event) {
 
 # Custom Mob Goals:
 
-You can find some examples of how to implement a mob goal [here](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/com/nisovin/magicspells/util/ai/goals). The difference between PaperMC goals is that you extend `CustomGoal` instead, implement its `CustomGoal#initialize(ConfigurationSection)` method, and annotate the goal with `@Name` holding its goal key.
+You can find some examples of how to implement a mob goal [here](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/util/ai/goals). The difference between PaperMC goals is that you extend `CustomGoal` instead, implement its `CustomGoal#initialize(ConfigurationSection)` method, and annotate the goal with `@Name` holding its goal key.
 
 ```java
 @EventHandler
-public void onLoading(MagicSpellsLoadingEvent event) {
-	MagicSpells.getCustomGoalsManager().addGoal(/* <Class which extends CustomGoal>*/);
+public void onLoading(SpellEngineLoadingEvent event) {
+	SpellEngine.getCustomGoalsManager().addGoal(/* <Class which extends CustomGoal>*/);
 }
 ```
 

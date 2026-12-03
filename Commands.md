@@ -1,4 +1,4 @@
-[Source code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/commands/)
+[Source code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/commands/)
 
 # Command List:
 
