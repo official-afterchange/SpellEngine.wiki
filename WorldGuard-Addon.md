@@ -1,6 +1,6 @@
 # Description:
 
-**SpellEngineWorldGuard** (`SpellEngineWorldGuard.jar`) adds [WorldGuard](https://enginehub.org/worldguard) region flags to allow or block spells.
+**SpellEngineWorldGuard** (`SpellEngineWorldGuard-<version>.jar`) adds [WorldGuard](https://enginehub.org/worldguard) region flags to allow or block spells.
 
 It requires SpellEngine and WorldGuard. Its configuration is in `plugins/SpellEngineWorldGuard/config.yml`.
 

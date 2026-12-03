@@ -1,6 +1,6 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/passive/MagicSpellsLoadedListener.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/com/nisovin/magicspells/spells/passive/SpellEngineLoadedListener.java)
 
-[`PassiveSpell`](PassiveSpell) trigger: `magicspellsloaded`
+[`PassiveSpell`](PassiveSpell) trigger: `spellengineloaded`
 
 
 
@@ -24,7 +24,7 @@ The listener activates whenever the plugin finishes loading.
 
 ```yml
 triggers:
-    - magicspellsloaded
+    - spellengineloaded
 ```
 
 

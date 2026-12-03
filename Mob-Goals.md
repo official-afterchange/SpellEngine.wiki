@@ -1,6 +1,6 @@
 # Description:
 
-Custom goals are removed from entities during server restart and sometimes during chunk unload (where the entity is). At the moment to have persistent goals you have to apply them along with a [`TagEntitySpell`](TagEntitySpell), then on the [`magicspellsloaded`](Passive-Listener-MagicSpells-Loaded) passive trigger target all entities with an [`AreaEffectSpell`](AreaEffectSpell) with `ignore-radius`, filtering for entities with the applied tag, then re-apply the same goals with [`MobGoalEditSpell`](MobGoalEditSpell) or [`ApplyEntityDataSpell`](ApplyEntityDataSpell).
+Custom goals are removed from entities during server restart and sometimes during chunk unload (where the entity is). At the moment to have persistent goals you have to apply them along with a [`TagEntitySpell`](TagEntitySpell), then on the [`spellengineloaded`](Passive-Listener-SpellEngine-Loaded) passive trigger target all entities with an [`AreaEffectSpell`](AreaEffectSpell) with `ignore-radius`, filtering for entities with the applied tag, then re-apply the same goals with [`MobGoalEditSpell`](MobGoalEditSpell) or [`ApplyEntityDataSpell`](ApplyEntityDataSpell).
 
 
 

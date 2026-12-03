@@ -18,7 +18,7 @@ recipes:
 | `type` | See [Recipe types](#recipe-types) below. | String |  |
 | `result` |  | [[Magic Item String]] or [[Magic Item Config]] |  |
 | `quantity` | Quantity of the result. | Integer | `1` |
-| `namespaced-key`<br>(alias: `namespace-key`) | This [namespaced key](https://minecraft.wiki/w/Resource_location) makes the recipe unique from all other recipes. The default namespace is `magicspells`, but any is supported. | String | `magicspells:(configKey)` |
+| `namespaced-key`<br>(alias: `namespace-key`) | This [namespaced key](https://minecraft.wiki/w/Resource_location) makes the recipe unique from all other recipes. The default namespace is `magicspells`, but any is supported. | String | `spellengine:(configKey)` |
 
 
 # Recipe types:

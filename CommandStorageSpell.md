@@ -35,12 +35,12 @@ storage:
     spell-class: ".ExternalCommandSpell"
     always-granted: true
     do-variable-replacement: true
-    command-to-execute: ['data modify storage magicspells:temp array append value "item"']
+    command-to-execute: ['data modify storage spellengine:temp array append value "item"']
 
 storage_cmd:
     spell-class: ".instant.CommandStorageSpell"
     always-granted: true
     variable: temp_array
-    container-id: magicspells:temp
+    container-id: spellengine:temp
     tag: array
 ```

@@ -1,6 +1,6 @@
 # Description:
 
-**SpellEngineTeams** (`SpellEngineTeams.jar`) adds teams to SpellEngine. Teams control whether spells can target players of the same team (friendly fire) and of other teams.
+**SpellEngineTeams** (`SpellEngineTeams-<version>.jar`) adds teams to SpellEngine. Teams control whether spells can target players of the same team (friendly fire) and of other teams.
 
 It requires SpellEngine. Its configuration is in `plugins/SpellEngineTeams/config.yml`.
 

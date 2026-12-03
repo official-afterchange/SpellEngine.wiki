@@ -129,7 +129,7 @@ passive:
 - [`leftclickblockcoord`](Passive-Listener-Left-Click-Block-Coord)
 - [`leftclickblocktype`](Passive-Listener-Left-Click-Block-Type)
 - [`leftclickitem`](Passive-Listener-Left-Click-Item)
-- [`magicspellsloaded`](Passive-Listener-MagicSpells-Loaded)
+- [`spellengineloaded`](Passive-Listener-SpellEngine-Loaded)
 - [`manachange`](Passive-Listener-Mana-Change)
 - [`missarrow`](Passive-Listener-Miss-Arrow)
 - [`mount`](Passive-Listener-Mount)
