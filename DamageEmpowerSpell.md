@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/buff/DamageEmpowerSpell.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/buff/DamageEmpowerSpell.java)
 
 ```yml
 spell-class: ".buff.DamageEmpowerSpell"

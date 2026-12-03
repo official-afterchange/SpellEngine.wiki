@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/buff/CarpetSpell.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/buff/CarpetSpell.java)
 
 ```yml
 spell-class: ".buff.CarpetSpell"

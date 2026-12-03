@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/castmodifiers/conditions/ThunderingCondition.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/me/afterchange/spellengine/castmodifiers/conditions/ThunderingCondition.java)
 
 [Modifier](Modifiers) condition: `thundering`
 

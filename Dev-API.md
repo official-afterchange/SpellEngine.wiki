@@ -2,7 +2,7 @@
 
 On this page, we will document how to add custom **spells**, modifier **conditions**, passive **listeners**, etc. to SpellEngine.
 
-The Java API lives in the `dev.spellengine` package, and `SpellEngine` is the main plugin class.
+The Java API lives in the `me.afterchange.spellengine` package, and `SpellEngine` is the main plugin class.
 
 Jump to a section:
 * [Adding the dependency](#adding-the-dependency)
@@ -45,9 +45,9 @@ dependencies {
 # Custom Spells:
 
 * Custom spell classes can be placed in the root folder of the plugin or in any folder in the root starting with `"classes"`.
-* SpellEngine loads custom spell classes if a spell uses the classified path in its `spell-class` property. If the spell is in the `dev.spellengine.spells` package, it may be left out (e.g. `spell-class: ".MultiSpell"`).
-* All you have to do is to extend either the [Spell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/Spell.java), [CommandSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/CommandSpell.java), [InstantSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/InstantSpell.java), [TargetedSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/TargetedSpell.java), or [BuffSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/BuffSpell.java) classes, and implement `cast(SpellData)` (or `castBuff(SpellData)` for buff spells).
-* `TargetedSpell` classes may implement the following interfaces: [TargetedEntitySpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/TargetedEntitySpell.java), [TargetedEntityFromLocationSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/TargetedEntityFromLocationSpell.java), or [TargetedLocationSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/TargetedLocationSpell.java).
+* SpellEngine loads custom spell classes if a spell uses the classified path in its `spell-class` property. If the spell is in the `me.afterchange.spellengine.spells` package, it may be left out (e.g. `spell-class: ".MultiSpell"`).
+* All you have to do is to extend either the [Spell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/Spell.java), [CommandSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/CommandSpell.java), [InstantSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/InstantSpell.java), [TargetedSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/TargetedSpell.java), or [BuffSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/BuffSpell.java) classes, and implement `cast(SpellData)` (or `castBuff(SpellData)` for buff spells).
+* `TargetedSpell` classes may implement the following interfaces: [TargetedEntitySpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/TargetedEntitySpell.java), [TargetedEntityFromLocationSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/TargetedEntityFromLocationSpell.java), or [TargetedLocationSpell](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/TargetedLocationSpell.java).
 * Spells may be annotated with `@DependsOn` which contains a plugin or an array of them which the spell class will depend on being enabled before being loaded.
 
 <details>
@@ -58,11 +58,11 @@ package com.example.instant;
 
 import org.bukkit.entity.Player;
 
-import dev.spellengine.PostCastAction;
-import dev.spellengine.util.SpellData;
-import dev.spellengine.util.CastResult;
-import dev.spellengine.util.MagicConfig;
-import dev.spellengine.spells.InstantSpell;
+import me.afterchange.spellengine.PostCastAction;
+import me.afterchange.spellengine.util.SpellData;
+import me.afterchange.spellengine.util.CastResult;
+import me.afterchange.spellengine.util.MagicConfig;
+import me.afterchange.spellengine.spells.InstantSpell;
 
 public class HelloWorldSpell extends InstantSpell {
 
@@ -99,13 +99,13 @@ package com.example.targeted;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.LivingEntity;
 
-import dev.spellengine.PostCastAction;
-import dev.spellengine.util.SpellData;
-import dev.spellengine.util.CastResult;
-import dev.spellengine.util.TargetInfo;
-import dev.spellengine.util.MagicConfig;
-import dev.spellengine.spells.TargetedSpell;
-import dev.spellengine.spells.TargetedEntitySpell;
+import me.afterchange.spellengine.PostCastAction;
+import me.afterchange.spellengine.util.SpellData;
+import me.afterchange.spellengine.util.CastResult;
+import me.afterchange.spellengine.util.TargetInfo;
+import me.afterchange.spellengine.util.MagicConfig;
+import me.afterchange.spellengine.spells.TargetedSpell;
+import me.afterchange.spellengine.spells.TargetedEntitySpell;
 
 public class HelloWorldSpell extends TargetedSpell implements TargetedEntitySpell {
 
@@ -150,11 +150,11 @@ package com.example.instant;
 
 import org.bukkit.entity.Player;
 
-import dev.spellengine.PostCastAction;
-import dev.spellengine.util.CastResult;
-import dev.spellengine.util.SpellData;
-import dev.spellengine.util.MagicConfig;
-import dev.spellengine.spells.InstantSpell;
+import me.afterchange.spellengine.PostCastAction;
+import me.afterchange.spellengine.util.CastResult;
+import me.afterchange.spellengine.util.SpellData;
+import me.afterchange.spellengine.util.MagicConfig;
+import me.afterchange.spellengine.spells.InstantSpell;
 
 public class RollDiceSpell extends InstantSpell {
 
@@ -266,7 +266,7 @@ public void onLoading(SpellEngineLoadingEvent event) {
 
 # Custom Cleansers:
 
-Registering custom cleansers for the [Cleanse Spell](CleanseSpell) to list under its `remove` option is possible. You can find some examples of how to implement a cleanser [here](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/spells/targeted/cleanse).
+Registering custom cleansers for the [Cleanse Spell](CleanseSpell) to list under its `remove` option is possible. You can find some examples of how to implement a cleanser [here](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/me/afterchange/spellengine/spells/targeted/cleanse).
 
 ```java
 @EventHandler
@@ -281,7 +281,7 @@ public void onLoading(SpellEngineLoadingEvent event) {
 
 # Custom Mob Goals:
 
-You can find some examples of how to implement a mob goal [here](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/util/ai/goals). The difference between PaperMC goals is that you extend `CustomGoal` instead, implement its `CustomGoal#initialize(ConfigurationSection)` method, and annotate the goal with `@Name` holding its goal key.
+You can find some examples of how to implement a mob goal [here](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/me/afterchange/spellengine/util/ai/goals). The difference between PaperMC goals is that you extend `CustomGoal` instead, implement its `CustomGoal#initialize(ConfigurationSection)` method, and annotate the goal with `@Name` holding its goal key.
 
 ```java
 @EventHandler

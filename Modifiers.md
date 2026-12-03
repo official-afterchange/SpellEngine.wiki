@@ -2,7 +2,7 @@
 
 Modifiers allow an action to take place when a condition is met upon a spell being cast. For example, spells can require a condition to pass to be cast successfully.
 
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/castmodifiers)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/me/afterchange/spellengine/castmodifiers)
 
 
 
@@ -232,6 +232,6 @@ Some of these actions support dynamic values through [numeric](Expression#functi
 | `string` | If the condition passes, the string variable specified in **Value** will be set to the new value. | Format: `stringVar newValue`. | |
 | `message` | If the condition passes, this sends a message to the caster. | [Rich Text](Expression#rich-text) | `true` |
 
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/castmodifiers/ModifierType.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/castmodifiers/ModifierType.java)
 
 #### [**Back To Top**](#configuration)

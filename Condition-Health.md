@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/castmodifiers/conditions/HealthCondition.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/me/afterchange/spellengine/castmodifiers/conditions/HealthCondition.java)
 
 [Modifier](Modifiers) condition: `health`
 

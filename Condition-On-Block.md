@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine/castmodifiers/conditions/OnBlockCondition.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/me/afterchange/spellengine/castmodifiers/conditions/OnBlockCondition.java)
 
 [Modifier](Modifiers) condition: `onblock`
 

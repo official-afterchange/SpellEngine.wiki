@@ -1,4 +1,4 @@
-[Source code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/commands/)
+[Source code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/commands/)
 
 # Command List:
 

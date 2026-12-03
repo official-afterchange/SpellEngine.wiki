@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/dev/spellengine/spells/passive/InventoryOpenListener.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/passive/InventoryOpenListener.java)
 
 [`PassiveSpell`](PassiveSpell) trigger: `inventoryopen`
 

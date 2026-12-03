@@ -1,7 +1,7 @@
 ### SpellEngine:
 
 - [Wiki](https://github.com/official-afterchange/SpellEngine/wiki)
-- [Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/dev/spellengine)
+- [Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/me/afterchange/spellengine)
 
 
 ### Example Spells:
