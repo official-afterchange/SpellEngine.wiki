@@ -7,6 +7,7 @@ This section details the [`general.yml`](https://github.com/official-afterchange
 | `debug` | Turns on the debug feature. This will print out a lot of extra information in the console when using the plugin. | Boolean | `false` |
 | `debug-null` | Defines if SpellEngine should debug null throwables. | Boolean | `true` |
 | `debug-number-format` | Defines if SpellEngine should debug number formatting throwables. | Boolean | `true` |
+| `debug-exceptions` | Defines if SpellEngine should debug other exceptions (illegal states, I/O and reflection errors, etc.). | Boolean | `true` |
 | `debug-level` | This determines how much debug information should be printed. This is a scale of 1 to 4, with 1 being only the most basic debug info, and 4 being absolutely everything. | Integer | `3` |
 | `tab-complete-internal-names` | Defines if commands should tab-complete internal names or not. | Boolean | `false` |
 | `terminate-effectlib-instances` | Whether it should terminate all effectlib effect instances when the `effectlib-instance-limit` is reached, otherwise it just won't play further effectlib effects. | Boolean | `true` |
@@ -61,7 +62,6 @@ This section details the [`general.yml`](https://github.com/official-afterchange
 | `str-cant-bind` | The string message sent if a player is unable to bind a spell to the held item. | [Rich Text](Expression#rich-text) | `"You cannot bind that spell to that item."` |
 | `str-wrong-world` | The string message for when a player attempts to cast a spell that is not permitted in that world by the spell's config. | [Rich Text](Expression#rich-text) | `"You cannot cast that spell here."` |
 | `console-name` | The name to use for the console in any string arguments. | String | `"Admin"` |
-| `allow-anticheat-integrations` | If enabled, will allow compatible anti-cheat plugins to hook into SpellEngine for better usage. | Boolean | `false` |
 | `buff-check-interval` | Defines the interval by which buff spells are checked if they should stop in [[No Magic Zones]] or if they have expired. | Integer | `1` |
 | `ops-ignore-reagents` | Whether to let opped players ignore all costs. | Boolean | `false` |
 | `ops-ignore-cooldowns` | Whether to let opped players ignore all cooldowns. | Boolean | `false` |

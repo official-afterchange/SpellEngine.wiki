@@ -24,6 +24,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
+| `tome-items` | List of items that can be turned into a tome. | String List | `[written_book]` | `false` |
 | `consume-book` | Defines whether the tome book should be removed from the player's inventory once depleted. | Boolean | `false` | `false` |
 | `allow-overwrite` | Defines whether a held tome can be overwritten to be a different one. | Boolean | `false` | `true` |
 | `require-teach-perm` | Defines whether the player must have the [`teach` permissions](Permissions#teach) for that spell to bind it to the tome. | Boolean | `true` | `true` |

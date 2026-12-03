@@ -187,6 +187,7 @@ When looking for a block target, along with other [targeting options](#targeting
 | `cast-with-left-click` | Defines whether the spell is castable on left click with the cast item thereof or on the bound item. Default value is defined in `general.yml`. | Boolean | `false` |
 | `cast-with-right-click` | Defines whether the spell is castable on right-click with the cast item thereof. Default value is defined in `general.yml`. | Boolean | `false` |
 | `dance-cast-sequence` | A series of characters that represent actions for the dance-casting sequence. This isn't documented entirely because the feature is broken and unmaintained. | String | `false` |
+| `dance-cast-item` | The item used to dance cast this spell. Defaults to `dance-cast-item` in `general.yml`. | [Cast Item](Other-Data-Types#cast-items) | `false` |
 | `require-cast-item-on-command` | When true the player must be holding the cast item even when casting with the `/cast` command. | Boolean (def: `false`) | `false` |
 | `bindable` | Defines whether this spell can be bound on an item. There is a difference between cast item methods and items spells have been bound on. | Boolean (def: `true`) | `false` |
 | `bindable-items` | A list of items this spell can be bound to using the Bind Spell. Leaving this option undefined makes the spell bindable to all types of items. | [Cast Item](Other-Data-Types#cast-items) List | `false` |

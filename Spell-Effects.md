@@ -148,14 +148,14 @@ These options extend [Buff position options](#buff-position-specific-options).
 * [`cloud`](Cloud-Effect)
 * [`completeusingitem`](Complete-Using-Item-Effect)
 * `dragondeath` - Creates the visual of an ender dragon death.
-* `ender` - Plays the effect when an eye of ender is broken.
+* [`ender`](Ender-Effect)
 * [`entity`](Entity-Effect)
 * [`experience`](Experience-Effect)
-* `explosion` - Creates a small explosion.
+* [`explosion`](Explosion-Effect)
 * [`fireworks`](Firework-Effect)
 * [`itemcooldown`](Item-Cooldown-Effect)
 * [`itemspray`](Item-Spray-Effect)
-* `lightning` - Creates a lightning strike.
+* [`lightning`](Lightning-Effect)
 * [`nova`](Nova-Effect)
 * [`particles`](Particles-Effect)
 * [`particlespersonal`](Particles-Personal-Effect)
@@ -165,7 +165,7 @@ These options extend [Buff position options](#buff-position-specific-options).
 * [`smoketrail`](Smoke-Trail-Effect)
 * [`sound`](Sound-Effect)
 * [`soundpersonal`](Sound-Personal-Effect)
-* `spawn` - Plays the effect when a spawner spawns a mob.
+* [`spawn`](Spawn-Effect)
 * [`splash`](Splash-Potion-Effect)
 * [`startusingitem`](Start-Using-Item-Effect)
 * [`stopusingitem`](Stop-Using-Item-Effect)
