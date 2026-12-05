@@ -68,6 +68,7 @@
 | `meta_attack_cooldown` | Gets the current cooldown for a player's attack, with `1.0` representing a fully charged attack. | `false` |
 | `meta_current_tick` |  | `true` |
 | `meta_body_yaw` |  | `true` |
+| `meta_held_item_slot` | Selected hotbar slot, from `0` to `8`. Setting a value outside that range does nothing. | `true` |
 
 
 
@@ -77,7 +78,7 @@ There are two types per listed attribute:
 - a modifiable type referring to the base attribute value before modifiers are applied and following the format `meta_attribute_<attributeName>_base`
 - an unmodifiable type following the format `meta_attribute_<attributeName>`, which only returns the value of the attribute after all modifiers are applied.
  
-In either case `<attributeName>` should be the lowercase attribute name, with `.` separators replaced with `_` (e.g. `generic.armor_toughness` -> `generic_armor_toughness` -> `meta_attribute_generic_armor_toughness(_base)`). Find attribute names and their min and max values [here](https://minecraft.wiki/w/Attribute#Attributes).
+In either case `<attributeName>` should be the lowercase attribute name, such as `armor_toughness` -> `meta_attribute_armor_toughness(_base)`. Attributes outside the `minecraft` namespace keep their namespace: `my_pack:mana` -> `meta_attribute_my_pack:mana`. The older names with a `generic_`, `player_` or `zombie_` prefix (e.g. `meta_attribute_generic_armor_toughness`) still work. Find attribute names and their min and max values [here](https://minecraft.wiki/w/Attribute#Attributes).
 
 
 

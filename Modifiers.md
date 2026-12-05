@@ -149,6 +149,7 @@ Some conditions do not have a dualistic sibling (e.g. night and day), an inverte
 - [`playercount`](Condition-Player-Count)
 - [`playeronline`](Condition-Player-Online)
 - [`pluginenabled`](Condition-Plugin-Enabled)
+- [`pose`](Condition-Pose)
 - [`potioneffect`](Condition-Potion-Effect)
 - [`power`](Condition-Power)
 - [`pulseractive`](Condition-Pulser-Active)

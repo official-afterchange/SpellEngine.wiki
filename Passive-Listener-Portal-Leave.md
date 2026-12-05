@@ -1,6 +1,6 @@
 [Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/passive/PortalLeaveListener.java)
 
-[`PassiveSpell`](PassiveSpell) trigger: `portaleave`
+[`PassiveSpell`](PassiveSpell) trigger: `portalleave`
 
 
 

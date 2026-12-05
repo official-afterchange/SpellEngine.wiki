@@ -12,6 +12,7 @@ This section details the [`general.yml`](https://github.com/official-afterchange
 | `tab-complete-internal-names` | Defines if commands should tab-complete internal names or not. | Boolean | `false` |
 | `terminate-effectlib-instances` | Whether it should terminate all effectlib effect instances when the `effectlib-instance-limit` is reached, otherwise it just won't play further effectlib effects. | Boolean | `true` |
 | `enable-error-logging` | This will turn on or off the error logging feature. While on, any errors that occur will generate a file in an errors folder. You may want to turn this off if you run into a spell generating errors at incredibly fast speeds, as it can cause a massive amount of error files to pile up if you don't take care of the issue fast. | Boolean | `true` |
+| `enable-logging` | Writes every spell learned, forgotten and cast to a `log-<timestamp>.txt` file in the plugin folder, with the player, location and outcome. | Boolean | `false` |
 | `enable-profiling` | Defines if SpellEngine should run the profiler tasks. | Boolean | `false` |
 | `error-log-limit` | Defaults to `-1`. If greater than `0`, limits the total size of the errors folder to the specified file limit | Integer | `-1` |
 | `text-color` | Legacy option, prefer `text-format`. The default color code for SpellEngine messages. Follows [Minecraft Color Codes](https://minecraft.wiki/w/Formatting_codes#Color_codes) but without the `§` symbol prefix. | String | `3` |
