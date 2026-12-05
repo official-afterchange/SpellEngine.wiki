@@ -57,9 +57,9 @@ BigBangExample:
             class: BigBangEffect
             fireworkType: BURST
             color: ff0000
-            color2: ORANGE
-            color3: BLACK
-            fadeColor: BLACK
+            color2: ffa500
+            color3: '000000'
+            fadeColor: '000000'
             intensity: 2
             radius: 2
             explosions: 10

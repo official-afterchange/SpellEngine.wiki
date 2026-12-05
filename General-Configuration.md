@@ -12,6 +12,7 @@ This section details the [`general.yml`](https://github.com/official-afterchange
 | `tab-complete-internal-names` | Defines if commands should tab-complete internal names or not. | Boolean | `false` |
 | `terminate-effectlib-instances` | Whether it should terminate all effectlib effect instances when the `effectlib-instance-limit` is reached, otherwise it just won't play further effectlib effects. | Boolean | `true` |
 | `enable-error-logging` | This will turn on or off the error logging feature. While on, any errors that occur will generate a file in an errors folder. You may want to turn this off if you run into a spell generating errors at incredibly fast speeds, as it can cause a massive amount of error files to pile up if you don't take care of the issue fast. | Boolean | `true` |
+| `warn-unknown-options` | After loading, lists the options written in the configuration files that SpellEngine never read, with the closest valid option when there is one (`spells.yml: unused option 'fireball.cooldwn' (did you mean 'cooldown'?)`). Such options have no effect: usually a typo, an option of another spell or effect type, or an option that only applies with another setting. Sections with `enabled: false` and spells that failed to load are not checked. | Boolean | `true` |
 | `enable-logging` | Writes every spell learned, forgotten and cast to a `log-<timestamp>.txt` file in the plugin folder, with the player, location and outcome. | Boolean | `false` |
 | `enable-profiling` | Defines if SpellEngine should run the profiler tasks. | Boolean | `false` |
 | `error-log-limit` | Defaults to `-1`. If greater than `0`, limits the total size of the errors folder to the specified file limit | Integer | `-1` |
@@ -89,7 +90,7 @@ The options below must be under a `storage` section. They set where player spell
 
 Spellbooks are read and written off the main thread with every storage type, so a slow disk or database does not lag the server. A player's spellbook is read while they log in, so their spells are there as soon as they join. (When spellbooks are separated per world, or after `/se reload`, a database spellbook is read in the background and its spells appear a moment later.) If the database cannot be reached, the error is logged and that player's spellbook is not saved until it loads, so stored spells are never overwritten.
 
-Changing `type` does not move existing spellbooks from one storage to another.
+Changing `type` does not move existing spellbooks: after switching, run [`/se storage migrate <old type>`](Commands#se-storage-migrate) to copy them into the new storage. For example, to move from text files to MySQL: set `type: mysql`, fill in the `mysql` settings, run `/se reload`, then `/se storage migrate txt`.
 
 ```yaml
 storage:
