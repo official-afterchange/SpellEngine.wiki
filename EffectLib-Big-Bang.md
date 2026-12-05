@@ -56,7 +56,7 @@ BigBangExample:
         effectlib:
             class: BigBangEffect
             fireworkType: BURST
-            color: RED
+            color: ff0000
             color2: ORANGE
             color3: BLACK
             fadeColor: BLACK
