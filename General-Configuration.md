@@ -71,6 +71,40 @@ This section details the [`general.yml`](https://github.com/official-afterchange
 | `enable-dance-casting` | Defines if dance casting should be enabled. | Boolean | `true` |
 
 
+## Storage:
+
+The options below must be under a `storage` section. They set where player spellbooks (learned spells and custom cast items) are saved.
+
+| Option | Description | Type | Default |
+|:-------|:------------|:----:|:-------:|
+| `type` | `txt` saves one file per player in `plugins/SpellEngine/spellbooks/`. `sqlite` saves to a single database file. `mysql` saves to a MySQL or MariaDB server, which lets several servers share spellbooks. An unknown value falls back to `txt`. | String | `txt` |
+| `table-prefix` | Prefix of the database table name (`sqlite` and `mysql`). The table is named `<prefix>spellbooks`. Letters, digits and underscores only. | String | `spellengine_` |
+| `sqlite.file` | Database file, relative to `plugins/SpellEngine/`. | String | `spellbooks.db` |
+| `mysql.host` | Server address. | String | `localhost` |
+| `mysql.port` | Server port. | Integer | `3306` |
+| `mysql.database` | Database name. It must already exist; the table is created automatically. | String | `spellengine` |
+| `mysql.username` | User name. | String | `spellengine` |
+| `mysql.password` | Password. | String | `''` |
+| `mysql.properties` | Extra [connection properties](https://dev.mysql.com/doc/connector-j/en/connector-j-reference-configuration-properties.html), such as `useSSL=false&serverTimezone=UTC`. | String | `''` |
+
+Spellbooks are read and written off the main thread with every storage type, so a slow disk or database does not lag the server. A player's spellbook is read while they log in, so their spells are there as soon as they join. (When spellbooks are separated per world, or after `/se reload`, a database spellbook is read in the background and its spells appear a moment later.) If the database cannot be reached, the error is logged and that player's spellbook is not saved until it loads, so stored spells are never overwritten.
+
+Changing `type` does not move existing spellbooks from one storage to another.
+
+```yaml
+storage:
+    type: mysql
+    table-prefix: spellengine_
+    mysql:
+        host: db.example.com
+        port: 3306
+        database: minecraft
+        username: spellengine
+        password: secret
+        properties: 'useSSL=false'
+```
+
+
 ## Glow Spell Scoreboard Teams:
 
 The options below must be under a `glow-spell-scoreboard-teams` section. They are [general scoreboard team options](https://minecraft.wiki/w/Scoreboard#Teams) that can affect client behaviour and apply to the scoreboard teams created by the [`GlowSpell`](GlowSpell).
