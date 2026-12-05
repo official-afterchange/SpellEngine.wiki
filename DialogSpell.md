@@ -23,16 +23,10 @@ Instant spell, which opens a [vanilla dialog](https://minecraft.wiki/w/Dialog). 
 
 **If the spell doesn't match what you configured or is failing silently, enable debug and re-cast it to diagnose.**
 
-Below is an example of what a vanilla dialog looks like:
-
-![Dialog Example](https://files.jasperlorelai.eu/magicspells/images/dialog_all_inputs.png "Dialog example")
-
 
 ## Server Links:
 
 If you want to add URLs to the Server Links button in the pause menu (a button which only appears if there are Server Links on the server), you'll have to use a plugin which supports this feature, like [AdvancedLinks](https://modrinth.com/plugin/advancedlinks).
-
-![Dialog Server Links](https://files.jasperlorelai.eu/magicspells/images/dialog_server_links.png "Dialog Server Links")
 
 
 
@@ -253,8 +247,6 @@ inputs:
 
 Two action buttons in the footer. By default, the exit action is the same as the `no` button's action.
 
-![Dialog Confirmation](https://files.jasperlorelai.eu/magicspells/images/dialog_confirmation.png "Dialog Confirmation")
-
 | Option | Type | Required |
 |:-------|:----:|:--------:|
 | `button-yes` | [Action Button](#action-button) | `true` |
@@ -271,8 +263,6 @@ dialog-type:
 
 
 ### Type `dialog_list`:
-
-![Dialog List](https://files.jasperlorelai.eu/magicspells/images/dialog_list.png "Dialog List")
 
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
@@ -293,8 +283,6 @@ dialog-type:
 
 
 ### Type `multi_action`:
-
-![Dialog List](https://files.jasperlorelai.eu/magicspells/images/dialog_multi_action.png "Dialog Multi Action")
 
 A dialog with multiple scrollable action buttons.
 
@@ -326,8 +314,6 @@ dialog-type:
 
 ### Type `notice`:
 
-![Dialog Notice](https://files.jasperlorelai.eu/magicspells/images/dialog_notice.png "Dialog Notice")
-
 Single optional action button in the footer. By default, the exit action is the same as the `button`'s action.
 
 | Option | Type | Required |
@@ -345,8 +331,6 @@ dialog-type:
 ### Type `server_links`:
 
 A dialog with a scrollable list of [Server Links](#server-links). An optional `exit` button, which will be used for the dialog exit action too.
-
-![Dialog Server Links](https://files.jasperlorelai.eu/magicspells/images/dialog_server_links.png "Dialog Server Links")
 
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
