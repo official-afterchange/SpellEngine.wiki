@@ -18,7 +18,7 @@ These options (except for `namespace-key` before `4.0-Beta-13-patch-1`) support 
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `namespace-key` | Defines boss bar [namespaced key](https://minecraft.wiki/w/Resource_location) to allow for multiple bars to be present at a time. You can only specify the key as the namespace is always `magicspells`. | String |  |
+| `namespace-key` | Defines boss bar [namespaced key](https://minecraft.wiki/w/Resource_location) to allow for multiple bars to be present at a time. You can only specify the key as the namespace is always `spellengine`. | String |  |
 | `title` | Title of the boss bar. | [Rich Text](Expression#rich-text) |  |
 | `remove` | If true, instead remove the boss bar associated with the namespace key. | Boolean | `false` |
 | `visible` | Defines if the boss bar is visible. | Boolean | `true` |

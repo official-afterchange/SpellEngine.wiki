@@ -13,7 +13,7 @@ Custom goals are removed from entities during server restart and sometimes durin
 | `remove-all` |  | Boolean |
 | `remove-types` | | List of [GoalType](https://jasperlorelai.eu/paperdocs/-/com/destroystokyo/paper/entity/ai/GoalType.html) |
 | `remove-vanilla` | While you could use `remove` with the appropriate [namespaced key](https://minecraft.wiki/w/Resource_location) (`minecraft:...`), the key sometimes differs from the `VanillaGoal` field name. | List of [VanillaGoal](https://jasperlorelai.eu/paperdocs/-/com/destroystokyo/paper/entity/ai/VanillaGoal.html) |
-| `remove` | `magicspells` is the default namespace if left unspecified. | List of [Namespaced Keys](https://minecraft.wiki/w/Resource_location) |
+| `remove` | `spellengine` is the default namespace if left unspecified. | List of [Namespaced Keys](https://minecraft.wiki/w/Resource_location) |
 | `add` |  | List of [Goal Data](#goal-data) |
 
 
