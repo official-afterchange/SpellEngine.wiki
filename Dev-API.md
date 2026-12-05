@@ -15,6 +15,23 @@ Jump to a section:
 
 
 
+# API stability:
+
+From 1.0, SpellEngine follows semantic versioning for its API: a minor or patch version does not break code that uses it, and changes that do are only made in a major version.
+
+The API is what this page documents, and the public classes they rely on:
+- the base classes and interfaces of spells (`Spell`, `InstantSpell`, `TargetedSpell`, `BuffSpell`, `PassiveSpell`, `TargetedEntitySpell`, `TargetedLocationSpell`...), conditions (`Condition`), passive listeners (`PassiveListener`), spell effects (`SpellEffect`), variables (`Variable`), no magic zones (`NoMagicZone`), cleansers and mob goals;
+- the events in `me.afterchange.spellengine.events`;
+- the static accessors of `SpellEngine` and the managers they return;
+- `SpellData`, `CastResult`, `TargetInfo`, `ConfigData`, `MagicConfig`, `MessageUtil`, `SharedResource` and the other utilities in `me.afterchange.spellengine.util`;
+- the mana system (`ManaHandler`) and spellbook storage (`StorageHandler`, `AsyncStorageHandler`, `SpellbookData`).
+
+Packages and classes annotated `@ApiStatus.Internal` are not part of the API and may change in any version: the commands, SpellEngine's own listeners, handlers, the access to server internals (`volatilecode`), generated parsers, trackers and the storage implementations. Your IDE flags their use.
+
+#### [Back to top](#description)
+
+
+
 # Adding the dependency
 
 Build SpellEngine (`./gradlew build`, see the [repository README](https://github.com/official-afterchange/SpellEngine#building)) and add the core jar to your project as a compile-only dependency. Your plugin must `depend` or `softdepend` on `SpellEngine` in its `plugin.yml`.

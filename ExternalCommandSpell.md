@@ -38,9 +38,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `command-to-block` | Leave out the first `/`. The command is blocked if it starts with a listed item. | String List |  | `false` |
 | `command-to-execute` | Leave out the first `/`. You may list `DELAY <ticks>` to delay listed commands. | String List |  | Depends on `do-variable-replacement` |
 | `command-to-execute-later` | Works just like `command-to-execute` after `command-delay`. | String List |  | `false` |
-| `temporary-permissions` | A list of temporary permission nodes to grant for casting specific commands they won't have permission to execute. Using `temporary-op` is easier. | String List |  | `false` |
+| `temporary-permissions` | A list of temporary permission nodes to grant for casting specific commands they won't have permission to execute. They are granted only while the commands run, and only if the player does not already have them. Grant only what the commands need. | String List |  | `false` |
 | `command-delay` | The delay in server ticks to execute the commands in `command-to-execute-later`. | Integer | `0` | `true` |
-| `temporary-op` | It's almost instant, so you don't have to worry about players using commands they are not supposed to while they are opped.  | Boolean | `false` | `true` |
 | `block-chat-output` | Blocks the chat messages sent to the player while the commands run (action bar messages are not affected). | Boolean | `false` | `false` |
 | `store-chat-output` | String variable name to store the chat output of the commands in. Lines are separated by `\n`. The variable is set on the next tick. | String | | `false` |
 | `require-player-target` |  | Boolean | `false` | `false` |
@@ -71,7 +70,7 @@ hello:
 ```yml
 version:
     spell-class: ".ExternalCommandSpell"
-    temporary-op: true
+    temporary-permissions: [bukkit.command.version]
     command-to-execute: [version]
     command-delay: 20
     command-to-execute-later: [version SpellEngine]
@@ -81,15 +80,15 @@ maxhp:
     # Set max health to a value with:
     # /c maxhp (number)
     spell-class: ".ExternalCommandSpell"
-    temporary-op: true
+    temporary-permissions: [spellengine.command.variable.modify]
     do-variable-replacement: true
-    command-to-execute: ["ms variable modify meta_max_health %a =%1"]
+    command-to-execute: ["se variable modify meta_max_health %a =%1"]
 ```
 ```yml
 tpToBed:
     spell-class: ".ExternalCommandSpell"
     incantations: ["/home bed"]
-    temporary-op: true
+    temporary-permissions: [minecraft.command.teleport]
     do-variable-replacement: true
     command-to-execute: ["minecraft:teleport %a %var:meta_bed_location_x:0% %var:meta_bed_location_y:0% %var:meta_bed_location_z:0%"]
     str-cast-self: "Teleported to bed location. If nothing happened, your bed location is not set, and you should see an error in the console."
