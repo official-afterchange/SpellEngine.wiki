@@ -101,6 +101,5 @@ DOT_TOTEM:
     interval: 20
     duration: 200
     damage: 1
-    prevent-knockback: true 
     can-target: players,nonplayers
 ```

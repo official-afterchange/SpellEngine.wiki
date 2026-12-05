@@ -38,7 +38,6 @@ Some of these options support dynamic values through [numeric](Expression#functi
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `duration` | Duration of the stun defined in server ticks. | Integer | `200` | `true` |
 | `power-affects-duration` | | Boolean | `true` | `true` |
-| `interval` | Sets the interval of applying the stun, defined in server ticks. | Integer | `5` | `false` |
 | `stun-monitor` | Defines if the stun spell should stun the target's monitor movement. | Boolean | `true` | `true` |
 | `stun-body` | Defines if the stun spell should stun the target's body movement. | Boolean | `true` | `true` |
 | `use-target-location` | Defines whether the target should be teleported to the location they were at when they were targeted (true) or if the location they moved from (false). | Boolean | `true` | `true` |
@@ -52,7 +51,6 @@ stun:
     spell-class: ".targeted.StunSpell"
     cast-item: stick
     duration: 120
-    interval: 5
     str-cast-target: "%a has stunned you."
     str-cast-self: "You have stunned %t."
 ```

@@ -115,7 +115,7 @@ Magic_Mine_Explosion:
 Magic_Mine_Mark:
     spell-class: ".instant.MarkSpell"
     helper-spell: true 
-    permanent: false 
+    permanent-marks: false
 
 Magic_Mine_Remove_Mark:
     spell-class: ".targeted.RemoveMarksSpell"

@@ -79,7 +79,6 @@ drainlife:
     ignore-armor: false
     instant: false
     can-target: players,monsters
-    check-plugins: true
     cost:
         - mana 10
     str-cost: 10 mana

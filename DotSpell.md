@@ -56,6 +56,5 @@ dot:
     delay: 10
     interval: 10
     duration: 60
-    prevent-knockback: true
     spell-damage-type: CONTACT
 ```

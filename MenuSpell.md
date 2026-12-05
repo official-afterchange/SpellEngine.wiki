@@ -105,7 +105,7 @@ CoordsMenu: # A simple example yet a great way to use variable replacement in a 
         bedcordinates:
             slot: 7
             item:
-              type: bed
+              type: red_bed
               name: "&b&lBed Coordinates"
               lore:
                 - "&9You are now at..."

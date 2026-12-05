@@ -66,6 +66,7 @@ sweep:
     effects:
         Sound:
             position: caster
+            effect: sound
             sound: entity.player.attack.sweep
         Particles:
             position: special

@@ -32,7 +32,6 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `vertical-force` | Defines the vertical force. | Float | `10` |
 | `horizontal-force` | Defines horizontal force. | Float | `20` |
 | `rotation` | Defines the degrees to rotate the target. | Float | `0` |
-| `check-plugins` | Defines if events should be registered by other plugins. | Boolean | `true` |
 | `power-affects-force` | Defines if spell power should affect force. | Boolean | `true` |
 | `add-velocity-instead` | Defines if the velocity should be added instead of set. | Boolean | `false` |
 | `avoid-damage-modification` | Defines if damage should be modified by, for example, held items. | Boolean | `true` |
@@ -52,7 +51,6 @@ forcetoss:
     horizontal-force: 30
     vertical-force: 15
     can-target: players,monsters
-    check-plugins: true
     cost:
         - mana 10
     str-cost: 10 mana
