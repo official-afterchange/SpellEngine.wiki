@@ -10,8 +10,6 @@
 | `/se reload [player]` | Reloads SpellEngine. If a player is specified, then it reloads their spellbook. | `spellengine.command.reload` (OP)<br/>`spellengine.command.reload.spellbook` (OP) |
 | <a id=se-reloadeffectlib></a> |  |  |
 | `/se reloadeffectlib` | Reloads EffectLib, the shaded version inside SpellEngine. | `spellengine.command.reload.effectlib` (OP) |
-| <a id=se-storage-migrate></a> |  |  |
-| `/se storage migrate <txt\|sqlite\|mysql>` | Copies every spellbook of that [storage type](General-Configuration#storage) (with its settings in `general.yml`) into the storage in use. Spellbooks are merged: one the storage in use already has keeps its spells and gets the ones it lacks, so running it twice changes nothing. The other storage is only read. Online players get the copied spells at once. | `spellengine.command.storage.migrate` (OP) |
 | <a id=se-taskinfo></a> |  |  |
 | `/se taskinfo` | Displays information about how many SpellEngine and EffectLib Bukkit tasks are active. This is helpful for monitoring performance. | `spellengine.command.taskinfo` (OP) |
 | <a id=se-resetcd></a> |  |  |
