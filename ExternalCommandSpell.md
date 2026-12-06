@@ -42,8 +42,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `command-delay` | The delay in server ticks to execute the commands in `command-to-execute-later`. | Integer | `0` | `true` |
 | `allow-target-selectors` | Whether players may use target selectors (`@a`, `@e[...]`...) in the arguments put in the commands (`%1`, `%arg:1%`...). Off by default: with `give %1 diamond`, a player could otherwise give diamonds to every player. Casts from the console and command blocks are not checked. | Boolean | `false` | `true` |
 | `str-selector-not-allowed` | Sent to a player whose arguments contain a target selector when `allow-target-selectors` is off. | String | `"&4You cannot use target selectors (@) here."` | `false` |
-| `block-chat-output` | Blocks the chat messages sent to the player while the commands run (action bar messages are not affected). | Boolean | `false` | `false` |
-| `store-chat-output` | String variable name to store the chat output of the commands in. Lines are separated by `\n`. The variable is set on the next tick. | String | | `false` |
+| `block-chat-output` | Blocks the chat messages sent to the player while the commands run, until the end of the tick (action bar messages are not affected). | Boolean | `false` | `false` |
+| `store-chat-output` | String variable name to store the chat output of the commands in. Lines are separated by `\n`. The variable is set two ticks after the cast, once the commands have run. | String | | `false` |
 | `require-player-target` | Whether the spell needs a targeted player, who is then the target of the commands. Such a spell cannot be cast from the console. | Boolean | `false` | `false` |
 | `do-variable-replacement` | Lets you use [string expressions](Expression#string) in commands. | Boolean | `false` | `true` |
 | `execute-as-target-instead` | Executes specified commands as the targeted player if `require-player-target` is set to true. | Boolean | `false` | `true` |
