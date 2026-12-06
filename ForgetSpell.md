@@ -8,7 +8,7 @@ spell-class: ".command.ForgetSpell"
 
 # Description:
 
-This spell removes spells from a player. You can pass a player and the spell to remove using [the cast command](Commands#se-cast-self) or [subspell `args`](Cast-arguments#args). If `allow-self-forget` is true, the only argument passed should be the spell to forget or `*` for all spells. If it's false, and the player has the `spellengine.advanced.forget` permission (none by default), then the first argument should be a player name, and the second should be a spell or `*` for all spells.
+This spell removes spells from a player. You can pass a player and the spell to remove using [the cast command](Commands#se-cast-self) or [subspell `args`](Cast-arguments#args). If `allow-self-forget` is true, the only argument passed should be the spell to forget or `*` for all spells. If it's false, and the player has the `spellengine.advanced.forget` permission (none by default), then the first argument should be a player name, and the second should be a spell or `*` for all spells. Forgetting all spells keeps the ones with [`always-granted`](Spell-Configuration), such as `help` and `list`.
 
 
 

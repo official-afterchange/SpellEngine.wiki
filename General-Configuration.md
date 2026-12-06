@@ -20,7 +20,7 @@ This section details the [`general.yml`](https://github.com/official-afterchange
 | `text-format` | The default formatting for SpellEngine messages, reyling on the passed `text` placeholder as the message. | [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) | ``<dark_aqua><text></dark_aqua>`` |
 | `broadcast-range` | The default range in blocks that certain string messages in spells should broadcast, such as `str-cast-others`. | Integer | `20` |
 | `effectlib-instance-limit` | It's the limit for effectlib effect instances. | Integer | `20000` |
-| `ops-have-all-spells` | Whether to give opped players all the spells in the game. | Boolean | `true` |
+| `ops-have-all-spells` | Whether opped players know every spell. The spells are lent, not saved in their spellbook: a player who is deopped no longer knows them on their next join or reload, except the ones they learned. | Boolean | `true` |
 | `default-all-perms-false` | Whether to negate [spell permissions](Permissions#spell-permissions) (and [some "advanced" permissions](Permissions#advanced-permissions)) by default so that you can set which ones you'd like to have given to all players yourself. | Boolean | `false` |
 | `ignore-grant-perms` | Defines if SpellEngine should ignore [`grant` permissions](Permissions#grant) while adding spells to player spellbooks and checking if a player's spellbook has a spell. | Boolean | `false` |
 | `ignore-grant-perms-fake-value` | If `ignore-grant-perms` is `true`, this option being `true` means all spells are given to all players. If it's `false`, **which is recommended**, ops still respect `ops-have-all-spells`, but other players are not given spells by their [`grant` permissions](Permissions#grant). | Boolean | `true` |

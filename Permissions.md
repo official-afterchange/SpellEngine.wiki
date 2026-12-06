@@ -42,7 +42,7 @@ Mana ranks can be assigned using the permission `spellengine.rank.(rank)`.
 
 # Spell Permissions:
 
-When it comes to default spells, normal users do not know any spells when they first log in, other than `help` and `list`, because they are configured with `always-granted: true`. OPs have all spells because `general.yml` generates with `ops-have-all-spells` set to `true`.
+When it comes to default spells, normal users do not know any spells when they first log in, other than `help` and `list`, because they are configured with `always-granted: true`. OPs have all spells because `general.yml` generates with `ops-have-all-spells` set to `true`. These spells are lent, not saved: deopped players lose the ones they did not learn.
 
 OPs may teach spells to other players using the `/c teach` command spell. They can also grant the spells using grant permissions (`tempgrant` or `grant`). Spells can also be configured to be auto-granted using `always-granted: true` or through [Helper Spells](Spell-chaining#helper-spells).
 
