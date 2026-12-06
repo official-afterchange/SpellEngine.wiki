@@ -1090,14 +1090,14 @@ Old option names/paths for backward support.
 
 ## Transformation config:
 
-All options are required.
+Options left out keep their neutral value: no translation, no rotation and a scale of `1,1,1`. If an option is given but invalid, the whole transformation is ignored.
 
 | Option | Description |
 |--------|-------------|
-| `left-rotation` | [Rotation config](#rotation-config) |
-| `right-rotation` | [Rotation config](#rotation-config) |
-| `translation` | A string `"x,y,z"` or a config section with those keys. |
-| `scale` | A string `"x,y,z"` or a config section with those keys. |
+| `left-rotation` | [Rotation config](#rotation-config). Defaults to no rotation. |
+| `right-rotation` | [Rotation config](#rotation-config). Defaults to no rotation. |
+| `translation` | A string `"x,y,z"` or a config section with those keys. Defaults to `0,0,0`. |
+| `scale` | A string `"x,y,z"` or a config section with those keys. Defaults to `1,1,1`. |
 
 
 ### Rotation config:
