@@ -37,7 +37,7 @@
 | <a id=se-util-listgoals></a> |  |  |
 | `/se util listgoals [uuid]` | List a Mob's goals. | `spellengine.command.util.listgoals` (OP) |
 | <a id=se-profile></a> |  |  |
-| `/se profile <start\|stop\|report>` | Measure how long spells, event handlers and passive tick triggers take. `start` starts measuring from zero, `stop` stops measuring and keeps what was measured. `report` shows the 10 longest entries in chat, with the average time per tick (a tick lasts 50 ms), saves the full report to `profiling_report_<time>.txt` in the plugin folder, then starts again from zero. | `spellengine.command.profilereport` (OP) |
+| `/se profile <start\|stop\|report>` | Measure how long spells, event handlers and passive tick triggers take. `start` starts measuring from zero, `stop` stops measuring and keeps what was measured. `report` shows the 10 longest entries in chat, with the average time per tick (a tick lasts 50 ms), saves the full report to `profiling_report_<time>.txt` in the plugin folder (if anything was measured), then starts again from zero. | `spellengine.command.profilereport` (OP) |
 | <a id=se-profilereport></a> |  |  |
 | `/se profilereport` | Same as `/se profile report`. | `spellengine.command.profilereport` (OP) |
 | <a id=se-debug></a> |  |  |
