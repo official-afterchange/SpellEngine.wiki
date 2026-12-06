@@ -40,6 +40,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `command-to-execute-later` | Works just like `command-to-execute` after `command-delay`. | String List |  | `false` |
 | `temporary-permissions` | A list of temporary permission nodes to grant for casting specific commands they won't have permission to execute. They are granted only while the commands run, and only if the player does not already have them. Grant only what the commands need. | String List |  | `false` |
 | `command-delay` | The delay in server ticks to execute the commands in `command-to-execute-later`. | Integer | `0` | `true` |
+| `allow-target-selectors` | Whether players may use target selectors (`@a`, `@e[...]`...) in the arguments put in the commands (`%1`, `%arg:1%`...). Off by default: with `give %1 diamond`, a player could otherwise give diamonds to every player. Casts from the console and command blocks are not checked. | Boolean | `false` | `true` |
+| `str-selector-not-allowed` | Sent to a player whose arguments contain a target selector when `allow-target-selectors` is off. | String | `"&4You cannot use target selectors (@) here."` | `false` |
 | `block-chat-output` | Blocks the chat messages sent to the player while the commands run (action bar messages are not affected). | Boolean | `false` | `false` |
 | `store-chat-output` | String variable name to store the chat output of the commands in. Lines are separated by `\n`. The variable is set on the next tick. | String | | `false` |
 | `require-player-target` |  | Boolean | `false` | `false` |
