@@ -5,7 +5,7 @@
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `enabled` | Defines if the plugin should load this zone. | Boolean | `true` |
-| `type` |  | [Zone Type](#zone-type) | `none` |
+| `type` | Required. How the area of the zone is defined. | [Zone Type](#zone-type) |  |
 | `priority` | The priority of the zone is considered when multiple zones overlap. Scroll below for more info about [Zone Processing](#zone-processing). | Integer | `0` |
 | `message` | String sent to the caster if the spell failed due to the caster being in this zone. | String | `"You are in a no-magic zone."` |
 | `allow-all` | Defines whether all spells should be allowed in the zone. Scroll below for more info about [Zone Processing](#zone-processing). | Boolean | `false` |

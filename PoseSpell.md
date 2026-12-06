@@ -31,5 +31,5 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `pose` |  | [Pose](https://jasperlorelai.eu/paperdocs/-/org/bukkit/entity/Pose.html) |  |
+| `pose` | Pose given to the target. | [Pose](https://jasperlorelai.eu/paperdocs/-/org/bukkit/entity/Pose.html) |  |
 | `fixed` | Defines whether the new pose should stay until manually changed. | Boolean | `false` |

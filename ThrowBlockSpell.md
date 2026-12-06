@@ -49,7 +49,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `call-target-event` | Whether being hit by a falling block should count as being targeted by this spell. | Boolean | `true` | `true` |
 | `check-plugins` | Whether to attempt to alert other plugins that this damage is being caused by the casting player. | Boolean | `false` | `true` ||
 | `ensure-spell-cast` | If this is true, the plugin will constantly monitor the thrown block to make sure the spell goes off. This may harm performance, so if you don't need this feature you can turn it off. | Boolean | `true` | `true` |
-| `power-affects-damage` | | Boolean | `true` | `true` |
+| `power-affects-damage` | Whether the spell's power multiplies the damage. | Boolean | `true` | `true` |
 | `sticky-blocks` | If this is true, it will cause blocks to “stick” to walls, rather than hit them and fall. | Boolean | `false` | `true` |
 | `spell-on-land` | [Sub-spell](Spell-chaining#sub-spells) to cast when the block lands. | Boolean | `false` | `false` |
 

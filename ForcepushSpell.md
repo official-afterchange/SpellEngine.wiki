@@ -22,7 +22,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `pushback-force` | Force of the push. | Double | `30` |
 | `additional-vertical-force` | Additional vertical force of the push. | Double | `15` |
 | `max-vertical-force` | Max vertical force of the push. | Double | `20` |
-| `power-affects-force` | | Boolean | `true` |
+| `power-affects-force` | Whether the spell's power multiplies the force. | Boolean | `true` |
 | `add-velocity-instead` | Whether the spell should add velocity instead of setting it. | Boolean | `false` |
 
 

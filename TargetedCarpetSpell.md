@@ -33,7 +33,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `touch-check-interval` | Defines how often in server ticks it should check players touching the carpet. | Integer | `3` | `false` |
 | `circle` | Defines whether the carpets should form a circle. | Boolean | `false` | `true` |
 | `remove-on-touch` | Defines whether the carpets should disappear when someone touches it. | Boolean | `true` | `true` |
-| `power-affects-radius` |  | Boolean | `true` | `true` |
+| `power-affects-radius` | Whether the spell's power multiplies the radius. | Boolean | `true` | `true` |
 | `spell-on-touch` | [Sub-spell](Spell-chaining#sub-spells) to cast when someone touches the carpet. | String | `""` | `false` |
 
 

@@ -38,7 +38,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `projectile-type` | The [type of projectile](Other-Data-Types#projectile-types). | String | `arrow` | `true` |
-| `projectile-name` |  | [Rich Text](Expression#rich-text) |  | `true` |
+| `projectile-name` | Custom name shown above the projectile. | [Rich Text](Expression#rich-text) |  | `true` |
 | `relative-offset` | Relative offset applied at the start location. | [Vector](Other-Data-Types#vector) | `"0,1.5,0"` | `true` |
 | `effect-offset` | Offset for the effects from the projectile. | [Vector](Other-Data-Types#vector) | `"0,0,0"` | `true` |
 | `tick-interval` | Defines how often (in server ticks) the projectile ticks to check hitboxes, modifiers, play effects, etc. | Integer | `1` | `true` |

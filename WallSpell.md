@@ -35,12 +35,12 @@ A spell used to create walls. The spell determines that a wall can be made if th
 | `spell-on-break` | [Sub-spell](Spell-chaining#sub-spells) which is casted at the broken wall block. | String |  | `false` |
 | `y-offset` | Start height location | Integer | `-1` | `true` |
 | `wall-width` | How many blocks wide? | Integer | `5` | `true` |
-| `power-affects-wall-width` | | Boolean | `true` | `true` |
+| `power-affects-wall-width` | Whether the spell's power multiplies the wall width. | Boolean | `true` | `true` |
 | `wall-depth` | How thick the wall is. | Integer | `1` | `true` |
 | `wall-height` | Height of the wall. | Integer | `3` | `true` |
-| `power-affects-wall-height` | | Boolean | `true` | `true` |
+| `power-affects-wall-height` | Whether the spell's power multiplies the wall height. | Boolean | `true` | `true` |
 | `wall-duration` | how many ticks the wall is activated for. | Integer | `15` | `true` |
-| `power-affects-wall-duration` | | Boolean | `true` | `true` |
+| `power-affects-wall-duration` | Whether the spell's power multiplies the wall duration. | Boolean | `true` | `true` |
 | `cap-per-entity` | If too many walls are placed, the spell fails with the message from `str-at-cap`. | Integer | `1` | `false` |
 | `check-plugins` | Whether it should check world-related plugins. | Boolean | `true` | `true` |
 | `prevent-drops` | Whether it should prevent block drops from the wall. | Boolean | `true` | `true` |

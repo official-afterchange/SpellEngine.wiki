@@ -18,8 +18,8 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `title` |  | [Rich Text](Expression#rich-text) |  |
-| `subtitle` |  | [Rich Text](Expression#rich-text) |  |
+| `title` | The title shown. | [Rich Text](Expression#rich-text) |  |
+| `subtitle` | The subtitle shown under the title. | [Rich Text](Expression#rich-text) |  |
 | `fade-in` | Time it takes in ticks for the effect to fade in. | Integer | `10` |
 | `stay` | Duration of the effect in ticks. | Integer | `40` |
 | `fade-out` | Time it takes in ticks for the effect to fade out. | Integer | `10` |

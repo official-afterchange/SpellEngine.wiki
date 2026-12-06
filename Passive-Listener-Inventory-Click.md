@@ -38,9 +38,9 @@ triggers:
 
 | Option | Description | Type | Supports [expressions](Expression#string) |
 |:-------|:------------|:----:|:-:|
-| `click` |  | [ClickType](https://jasperlorelai.eu/paperdocs/-/org/bukkit/event/inventory/ClickType.html) | `true` |
-| `action` |  | [InventoryAction](https://jasperlorelai.eu/paperdocs/-/org/bukkit/event/inventory/InventoryAction.html) | `true` |
-| `slot-type` |  | [SlotType](https://jasperlorelai.eu/paperdocs/-/org/bukkit/event/inventory/InventoryType.SlotType.html) | `true` |
+| `click` | Only triggers for this kind of click. | [ClickType](https://jasperlorelai.eu/paperdocs/-/org/bukkit/event/inventory/ClickType.html) | `true` |
+| `action` | Only triggers for this inventory action. | [InventoryAction](https://jasperlorelai.eu/paperdocs/-/org/bukkit/event/inventory/InventoryAction.html) | `true` |
+| `slot-type` | Only triggers for clicks in this type of slot. | [SlotType](https://jasperlorelai.eu/paperdocs/-/org/bukkit/event/inventory/InventoryType.SlotType.html) | `true` |
 | `hotbar-item` | Available with `click: number_key` | [[Magic Item String]] | `false` |
-| `current-item` |  | [[Magic Item String]] | `false` |
-| `cursor-item` |  | [[Magic Item String]] | `false` |
+| `current-item` | Only triggers when the clicked slot holds this item. | [[Magic Item String]] | `false` |
+| `cursor-item` | Only triggers when the cursor holds this item. | [[Magic Item String]] | `false` |

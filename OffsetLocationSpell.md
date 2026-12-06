@@ -31,8 +31,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `relative-offset` | The offset to use relative to the player. | [Vector](Other-Data-Types#vector) | `true` |
 | `absolute-offset` | A hard offset related to the player's coordinates, not where they're looking. | [Vector](Other-Data-Types#vector) | `true` |
 | `spell` | [Sub-spell](Spell-chaining#sub-spells) to cast at an offset. | String | `false` |
-| `yaw` | | [Angle](Other-Data-Types#angle) | `~0` | `true` |
-| `pitch` | | [Angle](Other-Data-Types#angle) | `~0` | `true` |
+| `yaw` | Yaw of the new location. `~` makes it relative to the current yaw. | [Angle](Other-Data-Types#angle) | `~0` | `true` |
+| `pitch` | Pitch of the new location. `~` makes it relative to the current pitch. | [Angle](Other-Data-Types#angle) | `~0` | `true` |
 
 
 

@@ -32,8 +32,8 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `fire-tick-damage` | How much damage should be dealt each damage tick. | Double | `1` |
 | `prevent-immunity` | If this is true, the temporary damage immunity given to a player upon taken damage will not be given for this spell. | Boolean | `true` |
 | `check-plugins` | If this is true, the spell will attempt to check other plugins for pvp restrictions. | Boolean | `true` |
-| `power-affects-fire-ticks` |  | Boolean | `true` |
-| `power-affects-fire-tick-damage` |  | Boolean | `true` |
+| `power-affects-fire-ticks` | Whether the spell's power multiplies the fire ticks. | Boolean | `true` |
+| `power-affects-fire-tick-damage` | Whether the spell's power multiplies the fire tick damage. | Boolean | `true` |
 | `constant-fire-tick-damage` | Defines expression evaluation behaviour. | Boolean | `true` |
 
 

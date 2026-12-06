@@ -32,7 +32,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 |:-------|:------------|:----:|:-------:|
 | `head-effect` | Defines whether or not the player should get a block placed on their head. | Boolean | `true` |
 | `head-block` | [Material](https://jasperlorelai.eu/paperdocs/-/org/bukkit/Material.html) name of the head block. | String | `"glass"` |
-| `refill-air-bar` |  | Boolean | `true` |
+| `refill-air-bar` | Whether the air bar is refilled while underwater, instead of only preventing drowning. | Boolean | `true` |
 
 
 

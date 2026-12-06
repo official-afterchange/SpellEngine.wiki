@@ -101,7 +101,7 @@ Used by particles:
 
 | Option | Description | Type |
 |:-------|:------------|:----:|
-| `color` |  | [Color](#color) | `ff0000` (red) |
+| `color` | Color of the particle. | [Color](#color) | `ff0000` (red) |
 | `colors` | String list of [colors](#color) separated by `,`. A random one is chosen instead of `color`. | String |  |
 
 
@@ -111,7 +111,7 @@ Used by particles: `item`
 
 | Option | Description | Type |
 |:-------|:------------|:----:|
-| `material` |  | [Material](https://jasperlorelai.eu/paperdocs/-/org/bukkit/Material.html) |
+| `material` | The item shown by the particle. | [Material](https://jasperlorelai.eu/paperdocs/-/org/bukkit/Material.html) |
 | `materialData` | **Outdated usage.** Sets the durability damage of the item. | Byte (number) |
 
 
@@ -132,8 +132,8 @@ Used by particles: `dust`
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `particleSize` |  | Float | `1` |
-| `color` |  | [Color](#color) | `ff0000` (red) |
+| `particleSize` | Size of the particle. | Float | `1` |
+| `color` | Color of the particle. | [Color](#color) | `ff0000` (red) |
 | `colors` | String list of [colors](#color) separated by `,`. A random one is chosen instead of `color`. | String |  |
 
 
@@ -144,8 +144,8 @@ Used by particles: `effect`, `instant_effect`
 
 | Option | Description | Type |
 |:-------|:------------|:----:|
-| `spellPower` |  | Float |
-| `color` |  | [Color](#color) |
+| `spellPower` | Power of the particle. | Float |
+| `color` | Color of the particle. | [Color](#color) |
 | `colors` | String list of [colors](#color) separated by `,`. A random one is chosen instead of `color`. | String |
 
 
@@ -155,8 +155,8 @@ Used by particles: `dust_color_transition`
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `particleSize` |  | Float | `1` |
-| `color` |  | [Color](#color) | `ff0000` (red) |
+| `particleSize` | Size of the particle. | Float | `1` |
+| `color` | Starting color of the particle. | [Color](#color) | `ff0000` (red) |
 | `colors` | String list of [colors](#color) separated by `,`. A random one is chosen instead of `color`. | String |  |
 | `toColor` | The [color](#color) for a `dust_color_transition` particle to transition to. | String |  |
 | `toColors` | String list of [colors](#color) separated by `,`. A random one is chosen instead of `toColor`. | String |  |
@@ -169,8 +169,8 @@ Used by particles: `trail`
 
 | Option | Description | Type |
 |:-------|:------------|:----:|
-| `trailDuration` |  | Integer |
-| `color` |  | [Color](#color) |
+| `trailDuration` | How long the trail lasts, in ticks. | Integer |
+| `color` | Color of the trail. | [Color](#color) |
 | `colors` | String list of [colors](#color) separated by `,`. A random one is chosen instead of `color`. | String |
 
 

@@ -18,11 +18,11 @@ You must specify an `armorstand` configuration section holding [[Entity Data]], 
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `gravity` |  | Boolean | `false` |
-| `disable-slots` | | Boolean | `true` |
-| `head` |  | [[Magic Item String]] |  |
-| `mainhand` |  | [[Magic Item String]] |  |
-| `offhand` |  | [[Magic Item String]] |  |
+| `gravity` | Whether the armor stand is affected by gravity. | Boolean | `false` |
+| `disable-slots` | Whether players are prevented from taking or placing items on the armor stand. | Boolean | `true` |
+| `head` | Item worn on the armor stand's head. | [[Magic Item String]] |  |
+| `mainhand` | Item held in the armor stand's main hand. | [[Magic Item String]] |  |
+| `offhand` | Item held in the armor stand's off hand. | [[Magic Item String]] |  |
 
 
 

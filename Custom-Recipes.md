@@ -16,7 +16,7 @@ recipes:
 | Option | Description | Type | Default |
 |:------:|:------------|:----:|:-------:|
 | `type` | See [Recipe types](#recipe-types) below. | String |  |
-| `result` |  | [[Magic Item String]] or [[Magic Item Config]] |  |
+| `result` | The item crafted. | [[Magic Item String]] or [[Magic Item Config]] |  |
 | `quantity` | Quantity of the result. | Integer | `1` |
 | `namespaced-key`<br>(alias: `namespace-key`) | This [namespaced key](https://minecraft.wiki/w/Resource_location) makes the recipe unique from all other recipes. The default namespace is `spellengine`, but any is supported. | String | `spellengine:(configKey)` |
 
@@ -29,7 +29,7 @@ recipes:
 |:------:|:------------|:----:|:-------:|
 | `group` | An optional text identifier that can be used to group recipes in the Recipe Book under one entry. | String |  |
 | `auto-discover` | Recipes marked as `true` will be discovered by any online player. | Boolean | `true` |
-| `category` | | [Category](https://jasperlorelai.eu/paperdocs/-/org/bukkit/inventory/recipe/CraftingBookCategory.html) | `misc` |
+| `category` | Recipe book tab the recipe appears in. | [Category](https://jasperlorelai.eu/paperdocs/-/org/bukkit/inventory/recipe/CraftingBookCategory.html) | `misc` |
 | `shape` | For a 3x3 recipe, it should have 3 string elements, each 3 characters long. For 2x2, it should be a 2-element list of 2 characters. Take a look below for an example. | String List |  |
 | `ingredients ` | Map of the ingredients. Key-value pair, where the key is a shape character, and the value is a [Recipe Choice](#recipe-choice). Unmapped characters usually represent air. | Config Section |  |
 
@@ -50,7 +50,7 @@ ingredients:
 |:------:|:------------|:----:|:-------:|
 | `group` | An optional text identifier that can be used to group recipes in the Recipe Book under one entry. | String |  |
 | `auto-discover` | Recipes marked as `true` will be discovered by any online player. | Boolean | `true` |
-| `category` | | [Category](https://jasperlorelai.eu/paperdocs/-/org/bukkit/inventory/recipe/CraftingBookCategory.html) | `misc` |
+| `category` | Recipe book tab the recipe appears in. | [Category](https://jasperlorelai.eu/paperdocs/-/org/bukkit/inventory/recipe/CraftingBookCategory.html) | `misc` |
 | `ingredients` | Map of the ingredients. Key-value pair, where the key is ignored, and the value is a [Recipe Choice](#recipe-choice). | Config Section |  |
 
 Example:
@@ -69,7 +69,7 @@ ingredients:
 | Option | Description | Type | Default |
 |:------:|:------------|:----:|:-------:|
 | `auto-discover` | Recipes marked as `true` will be discovered by any online player. | Boolean | `true` |
-| `ingredient` |  | [Recipe Choice](#recipe-choice) |  |
+| `ingredient` | The item cut in the stonecutter. | [Recipe Choice](#recipe-choice) |  |
 
 
 ## `smithing`:
@@ -77,9 +77,9 @@ ingredients:
 | Option | Description | Type | Default |
 |:------:|:------------|:----:|:-------:|
 | `auto-discover` | Recipes marked as `true` will be discovered by any online player. | Boolean | `true` |
-| `base` |  | [Recipe Choice](#recipe-choice) |  |
-| `template` | | [Recipe Choice](#recipe-choice) |  |
-| `addition` |  | [Recipe Choice](#recipe-choice) |  |
+| `base` | The item upgraded, in the middle slot. | [Recipe Choice](#recipe-choice) |  |
+| `template` | The smithing template, in the left slot. | [Recipe Choice](#recipe-choice) |  |
+| `addition` | The material added, in the right slot. | [Recipe Choice](#recipe-choice) |  |
 | `copyNbt` | Defines whether to copy the NBT from the `base` item to the `result`. | Boolean | `true` |
 
 
@@ -91,8 +91,8 @@ Cooking recipes.
 |:------:|:------------|:----:|:-------:|
 | `group` | An optional text identifier that can be used to group recipes in the Cooking Book under one entry. | String |  |
 | `auto-discover` | Recipes marked as `true` will be discovered by any online player. | Boolean | `true` |
-| `category` | | [Category](https://jasperlorelai.eu/paperdocs/-/org/bukkit/inventory/recipe/CookingBookCategory.html) | `misc` |
-| `ingredient` |  | [Recipe Choice](#recipe-choice) |  |
+| `category` | Recipe book tab the recipe appears in. | [Category](https://jasperlorelai.eu/paperdocs/-/org/bukkit/inventory/recipe/CookingBookCategory.html) | `misc` |
+| `ingredient` | The item cooked. | [Recipe Choice](#recipe-choice) |  |
 | `experience` | Number of experience points to reward. | Double | `0` |
 | `cooking-time` | Server ticks duration. | Integer | `0` |
 
@@ -102,8 +102,8 @@ Cooking recipes.
 
 | Option | Description | Type | Default |
 |:------:|:------------|:----:|:-------:|
-| `input` |  | [Recipe Choice](#recipe-choice) |  |
-| `ingredient` |  | [Recipe Choice](#recipe-choice) |  |
+| `input` | The potion in the bottom slots of the brewing stand. | [Recipe Choice](#recipe-choice) |  |
+| `ingredient` | The ingredient in the top slot of the brewing stand. | [Recipe Choice](#recipe-choice) |  |
 
 
 

@@ -32,10 +32,10 @@ Buff spell doesn't have [Uses](Buff-Spell#uses).
 | Options | Description | Type | Default |
 |:--------|:------------|:----:|:-------:|
 | `cast-time-mod-amt` | As a percentage, the amount to change the cast time. A negative number reduces the cast time, while a positive number will increase it. | Float | `-25` |
-| `power-affects-cast-time-mod-amt` | | Boolean | `true` |
+| `power-affects-cast-time-mod-amt` | Whether the spell's power multiplies the cast time modifier. | Boolean | `true` |
 | `constant-cast-time-mod-amt` | Defines expression evaluation behaviour. | Boolean | `true` |
 | `cooldown-mod-amt` | The amount to change the cooldown by, as a percentage. A negative number reduces the cooldown, while a positive number will increase it. | Float | `-25` |
-| `power-affects-cooldown-mod-amt` | | Boolean | `true` |
+| `power-affects-cooldown-mod-amt` | Whether the spell's power multiplies the cooldown modifier. | Boolean | `true` |
 | `constant-cooldown-mod-amt` | Defines expression evaluation behaviour. | Boolean | `true` |
 
 

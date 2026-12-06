@@ -18,7 +18,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `message` |  | [Rich Text](Expression#rich-text) |  |
+| `message` | The message broadcast to players. | [Rich Text](Expression#rich-text) |  |
 | `range` | Range of the broadcast. (0 is global) | Double | `0` |
 | `targeted` | Defines whether the message should be broadcast to the target instead. | Boolean | `false` |
 

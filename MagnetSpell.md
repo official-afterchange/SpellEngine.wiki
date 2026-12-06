@@ -35,9 +35,9 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `radius` | Radius of the magnet spell. | Double | `5` |
-| `power-affects-radius` | | Boolean | `true` |
+| `power-affects-radius` | Whether the spell's power multiplies the radius. | Boolean | `true` |
 | `velocity` | The velocity the items are being pulled at. | Double | `1` |
-| `power-affects-velocity` | | Boolean | `true` |
+| `power-affects-velocity` | Whether the spell's power multiplies the velocity. | Boolean | `true` |
 | `resolve-velocity-per-item` | Defines expression evaluation behaviour. | Boolean | `true` |
 | `teleport-items` | Whether to teleport the items to you or not (ignores velocity). | Boolean | `false` |
 | `force-pickup` | Whether to force the pickup of the items or not. | Boolean | `false` |

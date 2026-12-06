@@ -21,7 +21,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `rotation` | Changes the direction of `forward-velocity` in degrees (Right: 90, left: -90, back: 180, etc.) | Float | `0` | `true` |
 | `upward-velocity` | The speed at which the player is launched upward. Because of friction, you will need at least some upward velocity to properly move forward on the ground. Negative numbers will send you downward. | Float | `15` | `true` |
 | `forward-velocity` | The speed at which the player is launched forward. Negative numbers will send you backwards. | Float | `40` | `true` |
-| `power-affects-velocity` | | Boolean | `true` | `true` |
+| `power-affects-velocity` | Whether the spell's power multiplies the velocity. | Boolean | `true` | `true` |
 | `client-only` | Whether to use packets or not. | Boolean | `false` | `true` |
 | `cancel-damage` | Whether or not the player should ignore the next instance of fall damage when using this spell. | Boolean | `true` | `true` |
 | `add-velocity-instead` | Whether velocity should be added instead of set. | Boolean | `false` | `true` |

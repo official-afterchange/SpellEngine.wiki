@@ -34,7 +34,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `tree-type` |  | [Type of the tree](https://jasperlorelai.eu/paperdocs/-/org/bukkit/TreeType.html) | `tree` |
+| `tree-type` | Type of tree grown. | [Type of the tree](https://jasperlorelai.eu/paperdocs/-/org/bukkit/TreeType.html) | `tree` |
 | `animation-speed` | Speed of the tree grow animation. | Integer | `20` |
 
 

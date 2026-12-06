@@ -35,13 +35,13 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
-| `main-hand` |  | [[Magic Item String]] | `false` |
-| `off-hand` |  | [[Magic Item String]] |  | `false` |
-| `helmet` |  | [[Magic Item String]] |  | `false` |
-| `chestplate` |  | [[Magic Item String]] |  | `false` |
-| `leggings` |  | [[Magic Item String]] |  | `false` |
-| `boots` |  | [[Magic Item String]] |  | `false` |
-| `y-offset` |  | Integer | `0` | `true` |
+| `main-hand` | Item held in the totem's main hand. | [[Magic Item String]] | `false` |
+| `off-hand` | Item held in the totem's off hand. | [[Magic Item String]] |  | `false` |
+| `helmet` | Helmet worn by the totem. | [[Magic Item String]] |  | `false` |
+| `chestplate` | Chestplate worn by the totem. | [[Magic Item String]] |  | `false` |
+| `leggings` | Leggings worn by the totem. | [[Magic Item String]] |  | `false` |
+| `boots` | Boots worn by the totem. | [[Magic Item String]] |  | `false` |
+| `y-offset` | Moves the totem up or down by this many blocks. | Integer | `0` | `true` |
 | `interval` | The time in ticks between each spell cast the totem makes. | Integer | `30` | `true` |
 | `max-duration` | The maximum ticks the totem can be alive for before it vanishes. | Integer | `0` | `true` |
 | `total-pulses` | Defines how many times the totem should attempt to cast its spells before expiring. | Integer | `5` | `true` |

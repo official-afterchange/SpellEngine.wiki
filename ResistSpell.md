@@ -31,10 +31,10 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `multiplier` | Defines how much to reduce the damage taken. Accepts decimal values; use a number below 1 to make it reduce damage. 0.5, for example, will reduce incoming damage by 50%. | Float | `0.5` | `true` |
-| `power-affects-multiplier` |  | Boolean | `true` | `true` |
+| `power-affects-multiplier` | Whether the spell's power multiplies the multiplier. | Boolean | `true` | `true` |
 | `constant-multiplier` | Defines expression evaluation behaviour. | Boolean | `true` | `true` |
 | `flat-modifier` | Applies a flat modifier to damage. | Double | `0` | `true` |
-| `power-affects-flat-modifier` | | Boolean | `true` | `true` |
+| `power-affects-flat-modifier` | Whether the spell's power multiplies the flat modifier. | Boolean | `true` | `true` |
 | `constant-flat-modifier` | Defines expression evaluation behaviour. | Boolean | `true` | `true` |
 | `spell-damage-types` | A filter list of damage tags. You can list `*` to filter all damage types. | String List | | `false` |
 | `damage-types` | `true` for all types, otherwise a list of [Damage Types](Registry#damage-type) or [Damage Type Tags](Registry#damage-type-tags) (prepend with `#`).<br><br>This may be a string [Predicate](Other-Data-Types#predicate) of previously mentioned values. | | `false` | `false` |

@@ -28,7 +28,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
-| `attributes` |  | [[Attributes]] |  | `false` |
+| `attributes` | Attribute modifiers to apply to the target. | [[Attributes]] |  | `false` |
 | `force` | When enabled, attribute types not normally present on an entity are forcefully registered, allowing normally incompatible modifiers to be applied. Any attributes added this way will use the attribute's default base value. | Boolean | `false` | `true` |
 | `remove` | Removes attributes instead of applying them when enabled. | Boolean | `false` | `true` |
 | `toggle` | Toggles the applied modification. | Boolean | `false` | `true` |

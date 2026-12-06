@@ -28,8 +28,8 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `y-spread` | Y axis spread. Takes priority over `vert-spread`. | Double | `vert-spread` |
 | `z-spread` | Z axis spread. Takes priority over `horiz-spread`. | Double | `horiz-spread` |
 | `force` | Whether to send the particle to players within an extended range and encourage their client to render it regardless of settings. Normally it's within 32 blocks, with this enabled it's within 512 blocks. | Boolean | `False` |
-| `yaw` | | [Angle](Other-Data-Types#angle) | `~0` |
-| `pitch` | | [Angle](Other-Data-Types#angle) | `~0` |
+| `yaw` | Yaw of the effect location, which orients the particles. `~` makes it relative to the current yaw. | [Angle](Other-Data-Types#angle) | `~0` |
+| `pitch` | Pitch of the effect location, which orients the particles. `~` makes it relative to the current pitch. | [Angle](Other-Data-Types#angle) | `~0` |
 
 
 <details>

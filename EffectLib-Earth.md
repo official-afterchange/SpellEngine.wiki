@@ -28,8 +28,8 @@ This effect creates a sphere that resembles the Earth.
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `particleLand` |  | [Particle](Registry#particle) | `"villager_happy"` |
-| `particleOcean` |  | [Particle](Registry#particle) | `"drip_water"` |
+| `particleLand` | Particle used for the land. | [Particle](Registry#particle) | `"villager_happy"` |
+| `particleOcean` | Particle used for the oceans. | [Particle](Registry#particle) | `"drip_water"` |
 | `colorLand`/`colorOcean` |  | [Color](Effectlib-Effect#color) |  |
 | `particlesLand`/`particlesOcean` |  | Integer | `3` |
 | `speedLand`/`speedOcean` |  | Float | `0` |

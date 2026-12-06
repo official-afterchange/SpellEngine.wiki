@@ -29,7 +29,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `radius` | Radius of the spell. | Float | `10` | `true` |
-| `power-affects-radius` | | Boolean | `true` | `true` |
+| `power-affects-radius` | Whether the spell's power multiplies the radius. | Boolean | `true` | `true` |
 | `point-blank` | When `true`, the spell will be cast on the caster's location. When `false`, the spell will be cast on the [targeted block](Spell-Configuration#block-target). | Boolean | `false` | `true` |
 | `mark-spell` | Internal name of the mark spell. | String |  | `false` |
 

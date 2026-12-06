@@ -1,4 +1,4 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spelleffects/effecttypes/FireworksEffect.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spelleffects/effecttypes/ExperienceEffect.java)
 
 ```yml
 effect: experience
@@ -19,9 +19,9 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `level` |  | Integer |  |
+| `level` | The experience level shown to the player. Their real level does not change. | Integer |  |
 | `progress` | `[0, 100]` | Integer |  |
-| `reset` |  | Boolean | `false` |
+| `reset` | Shows the player's real level and progress again, undoing a previous fake change. | Boolean | `false` |
 
 
 

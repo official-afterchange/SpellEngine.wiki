@@ -42,8 +42,8 @@ Buff spell [Uses](Buff-Spell#uses) increment on `tick-interval`.
 | `fire-ticks` | How long the fire should last, in ticks. | Integer | `80` | `true` |
 | `constant-fire-ticks` | Defines expression evaluation behaviour. | Boolean | `true` | `true` |
 | `tick-interval` | How often to set new fires. | Integer | `100` | `false` |
-| `check-plugins` |  | Boolean | `true` | `true` |
-| `power-affects-fire-ticks` |  | Boolean | `true` | `true` |
+| `check-plugins` | Whether to check that other plugins (such as protection plugins) allow the caster to damage each target before setting it on fire. | Boolean | `true` | `true` |
+| `power-affects-fire-ticks` | Whether the spell's power multiplies the fire ticks. | Boolean | `true` | `true` |
 
 
 

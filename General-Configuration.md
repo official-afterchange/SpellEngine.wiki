@@ -112,7 +112,7 @@ The options below must be under a `glow-spell-scoreboard-teams` section. They ar
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `see-friendly-invisibles` |  | Boolean | `false` |
+| `see-friendly-invisibles` | Whether players on the same team see each other when invisible. | Boolean | `false` |
 | `name-tag-visibility` | May be `always`, `never`, `hideForOtherTeams`, or `hideForOwnTeam`. | String | `always` |
 | `collision-rule` | May be `always`, `never`, `pushOtherTeams`, or `pushOwnTeam`. | String | `always` |
 

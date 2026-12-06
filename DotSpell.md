@@ -40,7 +40,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `damage` | Defines the amount of damage per hit. | Float | `2` |
 | `ignore-armor` | If `true`, damage is done by directly modifying the target's health, ignoring armor and resistances. | Boolean | `false` |
 | `check-plugins` | Alert all plugins that this damage happened, allowing them to modify the event. | Boolean | `true` |
-| `power-affects-damage` | | Boolean | `true` |
+| `power-affects-damage` | Whether the spell's power multiplies the damage. | Boolean | `true` |
 | `avoid-damage-modification` | Defines if other plugins may modify the damage amount. | Boolean | `true` |
 | `try-avoiding-anticheat-plugins` | Bypasses Anti-Cheat if necessary. | Boolean | `false` |
 | `spell-damage-type` | This custom damage type can be used with the [`ResistSpell`](ResistSpell). | String |  |

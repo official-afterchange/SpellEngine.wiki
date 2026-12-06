@@ -23,7 +23,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `entity-type` | Can be either `player`, `player:<playerName>`, or [entity type](Registry#entity-type) to find. | String |  | `false` |
 | `str-not-found` | The message that is displayed when the block is not found. | [Rich Text](Expression#rich-text) | `"No dowsing target found."` | `true` |
 | `radius` | The search radius. Affected by Spell Power | Integer | `4` | `true` |
-| `power-affects-radius` | | Boolean | `true` | `true` |
+| `power-affects-radius` | Whether the spell's power multiplies the radius. | Boolean | `true` | `true` |
 | `set-compass` | Whether to set the compass target to the found block/entity. | Boolean | `true` | `true` |
 | `rotate-player` | Whether to rotate the player to face the found block/entity. | Boolean | `true` | `true` |
 

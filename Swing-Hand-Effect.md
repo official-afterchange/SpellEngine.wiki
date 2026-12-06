@@ -19,7 +19,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `hand` |  | `mainhand` or `offhand` | `mainhand` |
+| `hand` | Which hand swings. | `mainhand` or `offhand` | `mainhand` |
 
 
 

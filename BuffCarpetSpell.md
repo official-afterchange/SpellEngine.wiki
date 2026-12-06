@@ -31,7 +31,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `platform-block` | What [material](https://jasperlorelai.eu/paperdocs/-/org/bukkit/Material.html) the platform is made of. | String | `"glass"` |
-| `size` |  | Integer | `2` |
+| `size` | Radius of the platform, in blocks. | Integer | `2` |
 
 
 

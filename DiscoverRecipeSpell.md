@@ -30,4 +30,4 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `discover` | When `true`, the player will discover the recipe. When `false`, they will un-discover it. | Boolean | `true` |
-| `recipe` |  | [Namespace Key](https://minecraft.wiki/w/Resource_location) |  |
+| `recipe` | Key of the recipe the target discovers. | [Namespace Key](https://minecraft.wiki/w/Resource_location) |  |

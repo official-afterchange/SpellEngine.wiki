@@ -32,13 +32,13 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `max-uses` | This helps clip pass uses down to a maximum value. | Integer | `5` | `true` |
 | `default-uses` | Defines the number of uses this tome has to teach players its spell. This amount may be negative to define an infinite amount of uses. | Integer | `-1` | `true` |
 | `str-usage` | Sent if no spell cast arguments are passed. | [Rich Text](Expression#rich-text) | `"Usage: While holding a written book, /cast tome <spell> [uses]"` | `true` |
-| `str-no-book` |  | [Rich Text](Expression#rich-text) | `"You must be holding a written book."` | `true` |
-| `str-no-spell` |  | [Rich Text](Expression#rich-text) | `"You do not know a spell with that name."` | `true` |
-| `str-learned` |  | [Rich Text](Expression#rich-text) | `"You have learned the %s spell."` | `true` |
-| `str-cant-learn` |  | [Rich Text](Expression#rich-text) | `"You cannot learn the spell in this tome."` | `true` |
-| `str-cant-teach` |  | [Rich Text](Expression#rich-text) | `"You cannot create a tome with that spell."` | `true` |
-| `str-already-known` |  | [Rich Text](Expression#rich-text) | `"You already know the %s spell."` | `true` |
-| `str-already-has-spell` |  | [Rich Text](Expression#rich-text) | `"That book already contains a spell."` | `true` |
+| `str-no-book` | Sent when the caster is not holding a written book. | [Rich Text](Expression#rich-text) | `"You must be holding a written book."` | `true` |
+| `str-no-spell` | Sent when the caster does not know the spell given. | [Rich Text](Expression#rich-text) | `"You do not know a spell with that name."` | `true` |
+| `str-learned` | Sent when a player learns the spell from a tome. | [Rich Text](Expression#rich-text) | `"You have learned the %s spell."` | `true` |
+| `str-cant-learn` | Sent when the player is not allowed to learn the spell. | [Rich Text](Expression#rich-text) | `"You cannot learn the spell in this tome."` | `true` |
+| `str-cant-teach` | Sent when the spell cannot be put in a tome. | [Rich Text](Expression#rich-text) | `"You cannot create a tome with that spell."` | `true` |
+| `str-already-known` | Sent when the player already knows the spell. | [Rich Text](Expression#rich-text) | `"You already know the %s spell."` | `true` |
+| `str-already-has-spell` | Sent when the book already holds a spell. | [Rich Text](Expression#rich-text) | `"That book already contains a spell."` | `true` |
 
 
 ## Additional Placeholders:

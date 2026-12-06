@@ -37,7 +37,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `block-type` | [Block data](Other-Data-Types#block-data) used for the tomb. | String | `"glass"` | `true` |
 | `duration` | Duration of the entomb (in ticks). | Integer | `20` | `true` |
-| `power-affects-duration` | | Boolean | `true` | `true` |
+| `power-affects-duration` | Whether the spell's power multiplies the duration. | Boolean | `true` | `true` |
 | `allow-breaking` | If the target is allowed to break the tomb. | Boolean | `true` | `false` |
 | `close-top-and-bottom` | Determines if the top and bottom of the tomb are open or not. | Boolean | `true` | `true` |
 | `block-destroy-message` | Message to send when someone tries to break the entomb. | String |  | `false` |

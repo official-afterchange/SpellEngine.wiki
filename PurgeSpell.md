@@ -29,7 +29,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `radius` | Radius of the spell. | Double | `15` | `true` |
-| `power-affects-radius` | | Boolean | `true` | `true` |
+| `power-affects-radius` | Whether the spell's power multiplies the radius. | Boolean | `true` | `true` |
 | `entities` | You can optionally restrict the spell to a list of [entity types](Registry#entity-type). | String List |  | `false` |
 
 

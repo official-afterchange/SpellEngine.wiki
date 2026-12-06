@@ -39,7 +39,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `give-type` | Defines what type should be given to the caster. | [Drain Type](#drain-types) | `health_points` | `true` |
 | `take-amt` | Amount to take from the target. | Float | `2` | `true` |
 | `give-amt` | The amount to give to the caster. | Float | `2` | `true` |
-| `power-affects-amount` | | Boolean | `true` | `true` |
+| `power-affects-amount` | Whether the spell's power multiplies the amount taken. | Boolean | `true` | `true` |
 | `instant` | Defines if the caster should receive the effect instantly or wait until the animation brings them to the caster. | Boolean | `true` | `true` |
 | `animation-speed` | The speed of the spell effect. A smaller number is faster. | Integer | `2` | `true` |
 | `show-spell-effect` | Whether to show the animated smoke moving from target to caster. | Boolean | `true` | `true` |

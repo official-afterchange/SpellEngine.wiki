@@ -28,7 +28,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `target-state` |  | [Boolean State](Other-Data-Types#boolean-state) | `"toggle"` |
+| `target-state` | Whether flight is turned on, turned off, or toggled. | [Boolean State](Other-Data-Types#boolean-state) | `"toggle"` |
 | `set-flying` | Sets the target in flight state. When false, it will just allow the target to fly on demand. | Boolean | `false` |
 
 

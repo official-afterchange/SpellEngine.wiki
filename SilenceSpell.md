@@ -38,7 +38,7 @@ A targeted spell that takes away the target's ability to cast spells.
 | `spell-on-denied-chat` | [Sub-spell](Spell-chaining#sub-spells) to cast whenever the target's chat was silenced. | String |  | `false` |
 | `spell-on-denied-command` | [Sub-spell](Spell-chaining#sub-spells) to cast whenever the target's command was silenced. | String |  | `false` |
 | `duration` | How long, in ticks, the silence spell lasts. | Integer | `200` | `true` |
-| `power-affects-duration` | | Boolean | `true` | `true` |
+| `power-affects-duration` | Whether the spell's power multiplies the duration. | Boolean | `true` | `true` |
 | `str-silenced` | String message sent to any player who is silenced. | [Rich Text](Expression#rich-text) | `"You are silenced!"` | `true` |
 
 

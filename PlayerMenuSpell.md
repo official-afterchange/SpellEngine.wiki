@@ -35,12 +35,12 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 | Options | Description | Type | Default | Supports expressions |
 |:--------|:------------|:----:|:-------:|:--------------------:|
-| `title` |  | [Rich Text](Expression#rich-text) | `"PlayerMenuSpell '<internalName>'"` | `true` |
-| `skull-name` |  | [Rich Text](Expression#rich-text) | `"&6%t"` | `true` |
+| `title` | Title of the menu. | [Rich Text](Expression#rich-text) | `"PlayerMenuSpell '<internalName>'"` | `true` |
+| `skull-name` | Name of the head of each online player. | [Rich Text](Expression#rich-text) | `"&6%t"` | `true` |
 | `variable-target` | Stores the selected player's username in this variable. | String |  | `true` |
 | `skull-name-radius` | Skull name displayed if the player is outside of the radius if `radius` is used. | [Rich Text](Expression#rich-text) |  | `true` |
-| `skull-name-offline` |  | [Rich Text](Expression#rich-text) |  | `true` |
-| `skull-lore` |  | List of [Rich Text](Expression#rich-text) |  | `true` |
+| `skull-name-offline` | Name of the head of a player who went offline while the menu was open. | [Rich Text](Expression#rich-text) |  | `true` |
+| `skull-lore` | Lore of the player heads. | List of [Rich Text](Expression#rich-text) |  | `true` |
 | `delay` | Delay in server ticks. | Integer | `1` | `true` |
 | `radius` | When set to 0, shows all online players, otherwise all in radius. | Double | `0` | `true` |
 | `stay-open` | When a player is selected in the menu, this defines if the menu should close. | Boolean | `false` | `true` |

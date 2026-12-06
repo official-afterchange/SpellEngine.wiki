@@ -29,8 +29,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 | Option | Description | Type | Supports expressions |
 |:-------|:------------|:----:|:--------------------:|
-| `title` |  | [Rich Text](Expression#rich-text) | `true` |
-| `variable-name` |  | **String [Variable](Variables)** name | `false` |
+| `title` | Title of the anvil menu. | [Rich Text](Expression#rich-text) | `true` |
+| `variable-name` | Variable that stores the text the player typed. | **String [Variable](Variables)** name | `false` |
 | `spell-on-close` | Cast whenever the menu is closed, including when the player quits the server. Menus are closed on plugin reload, so this spell is cast then too. | [Sub-spell](Spell-chaining#sub-spells) | `false` |
 
 

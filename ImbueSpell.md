@@ -24,8 +24,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `str-usage` | Sent if no spell cast arguments are passed. | [Rich Text](Expression#rich-text) | `"Usage: /cast imbue <spell> [uses]"` | `true` |
 | `str-item-name` | Defines what to rename the item to. | [Rich Text](Expression#rich-text) |  | `true` |
 | `str-item-lore` | Defines what to set the lore of the item to. | [Rich Text](Expression#rich-text) | `"Imbued: %s"` | `true` |
-| `str-cant-imbue-item` |  | [Rich Text](Expression#rich-text) | `"You can't imbue that item."` | `true` |
-| `str-cant-imbue-spell` |  | [Rich Text](Expression#rich-text) | `"You can't imbue that spell."` | `true` |
+| `str-cant-imbue-item` | Sent when the held item cannot be imbued. | [Rich Text](Expression#rich-text) | `"You can't imbue that item."` | `true` |
+| `str-cant-imbue-spell` | Sent when the spell cannot be imbued. | [Rich Text](Expression#rich-text) | `"You can't imbue that spell."` | `true` |
 | `consume-item` | Defines whether to remove the item once its uses are depleted. | Boolean | `false` | `false` |
 | `left-click-cast` | Defines whether to allow left-click cast. | Boolean | `true` | `false` |
 | `right-click-cast` | Defines whether to allow right-click cast. | Boolean | `false` | `false` |

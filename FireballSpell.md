@@ -37,9 +37,9 @@ These options support dynamic values through [numeric](Expression#function) or [
 |:-------|:------------|:----:|:-------:|
 | `explosion-size` | How large the explosion should be. Typical use won't require a number higher than 3. | Float | `0` |
 | `damage-multiplier` | Defines how much damage the fireball should do. Not a set number, the actual amount of damage scales exponentially with the number. | Double | `0` |
-| `power-affects-damage-multiplier` | | Boolean | `true` |
+| `power-affects-damage-multiplier` | Whether the spell's power multiplies the damage multiplier. | Boolean | `true` |
 | `no-explosion-damage` | Defines how much damage to do if the explosion has been disabled. | Double | `5` |
-| `power-affects-no-explosion-damage` | | Boolean | `true` |
+| `power-affects-no-explosion-damage` | Whether the spell's power multiplies `no-explosion-damage`. | Boolean | `true` |
 | `no-explosion-damage-range` | The area to deal the damage of the no-explosion-damage option. | Double | `3` |
 | `no-fire` | Whether the fireball should cause fires where it hits. | Boolean | `true` |
 | `no-explosion` | Whether the fireball should cause an explosion where it hits. | Boolean | `true` |

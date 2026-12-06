@@ -30,7 +30,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
-| `minion` | | [[Entity Data]] config section | | `true` |
+| `minion` | The entity spawned as the minion. | [[Entity Data]] config section | | `true` |
 | `mob-chances` | A list of the possible entity types and a chance to spawn them, in the format `type chance`:<br>- `type` must be an [Entity Type](Registry#entity-type)<br>- `chance` must be an integer from 0 to 100 | String List | `[zombie 100]` | `false` |
 | `potion-effects` | A list of potion effects to apply to the summoned minion. Follows the format: `potionType duration strength ambient`.<br>- `potionType` should be a [potion effect type](Registry#potion-effect-type)<br>- `duration` should be an integer for server ticks duration. It is optional with a default value of 600 ticks.<br>- `strength` should be an integer. It is optional with a default value of 0.<br>- `ambient` is for ambient particles and it is also optional. To enable it you write `ambient` at that parameter position, and omit it to disable it. | String List |  | `false` |
 | `attributes` | [[Attributes]] to apply to the summoned minion. |  |  | `false` |

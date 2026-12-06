@@ -20,13 +20,13 @@ Some of these options support dynamic values through [numeric](Expression#functi
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `bindable-items` | Items this spell may be bound to. | [[Magic Item String]] List |  | `false` |
 | `allowed-spells` | Spells allowed to be bound by this Bind spell. | String List |  | `false` |
-| `allow-bind-to-fist` |  | Boolean | `false` | `true` |
+| `allow-bind-to-fist` | Whether a spell can be bound to an empty hand. | Boolean | `false` | `true` |
 | `check-can-cast-with-item` | When `false`, the `can-cast-with-item` option will no longer prevent binding. | Boolean | `true` | `true` | 
 | `str-usage` | Message sent if no cast arguments were passed. | [Rich Text](Expression#rich-text) | `"You must specify a spell name and hold an item in your hand."` | `true` |
-| `str-no-spell` |  | [Rich Text](Expression#rich-text) | `"You do not know a spell by that name."` | `true` |
-| `str-cant-bind-item` |  | [Rich Text](Expression#rich-text) | `"That spell cannot be bound to that item."` | `true` |
-| `str-cant-bind-spell` |  | [Rich Text](Expression#rich-text) | `"That spell cannot be bound to an item."` | `true` |
-| `str-spell-cant-bind` |  | [Rich Text](Expression#rich-text) | `"That spell cannot be bound like this."` | `true` |
+| `str-no-spell` | Sent when the player does not know the spell given. | [Rich Text](Expression#rich-text) | `"You do not know a spell by that name."` | `true` |
+| `str-cant-bind-item` | Sent when the held item cannot have spells bound to it. | [Rich Text](Expression#rich-text) | `"That spell cannot be bound to that item."` | `true` |
+| `str-cant-bind-spell` | Sent when the spell cannot be cast with an item at all (with `check-can-cast-with-item`). | [Rich Text](Expression#rich-text) | `"That spell cannot be bound to an item."` | `true` |
+| `str-spell-cant-bind` | Sent when the spell is not in this spell's `allowed-spells`. | [Rich Text](Expression#rich-text) | `"That spell cannot be bound like this."` | `true` |
 
 
 ## Additional Placeholders:

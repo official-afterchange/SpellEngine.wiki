@@ -28,13 +28,13 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `effect-strength` |  | Integer | `5` |
-| `effect-duration` |  | Integer | `100` |
+| `effect-strength` | Amplifier of the Slowness effect. | Integer | `5` |
+| `effect-duration` | Duration of the Slowness effect, in ticks. | Integer | `100` |
 | `portal-cooldown-ticks` | The number of ticks to set the target entity's portal cooldown to. This will not be used if it is less than the target's existing portal cooldown. | Integer | `100` |
 | `use-slowness-effect` | When set to true, the target will receive a slowness effect. | Boolean | `true` |
 | `apply-portal-cooldown` | When set to true, this spell will set the portal cooldown field of the target, if the duration of the new cooldown is longer than the existing cooldown. | Boolean | `false` |
-| `power-affects-duration` |  | Boolean | `true` |
-| `power-affects-portal-cooldown` |  | Boolean | `true` |
+| `power-affects-duration` | Whether the spell's power multiplies the effect duration. | Boolean | `true` |
+| `power-affects-portal-cooldown` | Whether the spell's power multiplies the portal cooldown. | Boolean | `true` |
 
 
 

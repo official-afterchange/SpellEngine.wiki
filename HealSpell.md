@@ -29,7 +29,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `heal-amount` | Defines the amount of health to heal. | Double | `10` | `true` |
-| `power-affects-heal-amount` | | Boolean | `true` | `true` |
+| `power-affects-heal-amount` | Whether the spell's power multiplies the heal amount. | Boolean | `true` | `true` |
 | `heal-percent` | Defines the percentage of health to heal. | Double | `0` | `true` |
 | `check-plugins` | Defines if the spell should emit events for other plugins to check. | Boolean | `true` | `true` |
 | `cancel-if-full` | Defines if the spell should heal even if full health. | Boolean | `true` | `true` |

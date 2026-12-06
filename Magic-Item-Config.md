@@ -40,7 +40,7 @@ To use this format, set `type` to `external::vanilla`.
 | Option | Description | Type |
 |:-------|:------------|:----:|
 | `data` | [Data like it is passed to the `/give` command.](https://minecraft.wiki/w/Argument_types#item_stack) | String |
-| `amount` |  | Integer |
+| `amount` | Number of items in the stack. | Integer |
 
 
 
@@ -67,9 +67,9 @@ When options specify a format, arguments indicated with angle brackets (`<>`) ar
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `type` | Material name, as listed [here](https://jasperlorelai.eu/paperdocs/-/org/bukkit/Material.html). As mentioned above, `type` can also be the the name of a different item-reading format. | String |  |
-| `name` |  | [Formatted Text](Expression#formatted-text) |  |
+| `name` | Display name of the item. | [Formatted Text](Expression#formatted-text) |  |
 | `amount` | The amount of the item. | Integer | `1` |
-| `lore` |  | [Formatted Text](Expression#formatted-text) List |  |
+| `lore` | Lore of the item, one entry per line. | [Formatted Text](Expression#formatted-text) List |  |
 | `enchants` | List of enchantment lines in the format: <code>[(enchantment)](Registry#enchantments) (level)</code>. | String List |  |
 | `custom-model-data` | The item's custom model data. | Integer | `0` |
 | `item-model` | Identifier referencing the item model. Referencing a nonexistant model causes the missing model (purple/black) to render. | [Identifier](https://minecraft.wiki/w/Identifier) | |
@@ -77,7 +77,7 @@ When options specify a format, arguments indicated with angle brackets (`<>`) ar
 | `fake-glint` | Applies a fake enchantment glint to the item if it has no enchantments. | Boolean | `false` |
 | `repair-cost` | The item's repair cost. | Integer | `0` |
 | `unbreakable` | Whether the item is unbreakable. | Boolean | `false` |
-| `attributes` |  | [[Attributes]] |  |
+| `attributes` | Attribute modifiers of the item. | [[Attributes]] |  |
 | `block-data` | [Block States](https://minecraft.wiki/w/Block_states) key-value pairs, stored in square brackets list. | String |  |
 
 ### Items with Durability:
@@ -101,7 +101,7 @@ magic-items:
 |:-------|:------------|:----:|
 | `potion-effects` | A list of potion effects in the format: <code>[\<type\>](Registry#potion-effect-type) [strength] [duration] [ambient] [particles] [icon]</code><br>- Only `type` is required.<br>- `duration` is `600` ticks, by default.<br>- `amplifier` is at `0` by default.<br>- `ambient`, `particles`, and `icon` are `false` by default, but may be `true`. | List |
 | `color` | Color (hex code) of the potion. | String |
-| `potion-type` | | [Potion type](https://jasperlorelai.eu/paperdocs/-/org/bukkit/potion/PotionType.html) |
+| `potion-type` | Base type of the potion. | [Potion type](https://jasperlorelai.eu/paperdocs/-/org/bukkit/potion/PotionType.html) |
 
 ```yml
 magic-items:

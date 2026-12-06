@@ -34,7 +34,7 @@ Buff spell [Uses](Buff-Spell#uses) increment whenever a spell's power is modifie
 | `power-multiplier` | The amount to multiply spell power by. 1 means the spell power stays the same. | Float | `1.5` |
 | `max-power-multiplier` | The maximum you can multiply your spell power to. Useful to prevent stacking. | Float | `1.5` |
 | `constant-multiplier` | Defines expression evaluation behaviour. | Boolean | `true` |
-| `power-affects-multiplier` |  | Boolean | `true` |
+| `power-affects-multiplier` | Whether the spell's power multiplies the multiplier. | Boolean | `true` |
 
 
 

@@ -61,8 +61,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `forward-offset` | Same as above, but for the X-axis. | Double | `0` | `true` |
 | `offset` | Vector offset instead of the above properties. | [Vector](Other-Data-Types#vector) | `"0,0,0"` | `true` |
 | `relative-offset` | Same as above, but it's relative. | [Vector](Other-Data-Types#vector) | `"0,0,0"` | `true` |
-| `yaw` | | [Angle](Other-Data-Types#angle) | `~0` | `true` |
-| `pitch` | | [Angle](Other-Data-Types#angle) | `~0` | `true` |
+| `yaw` | Yaw of the effect location. `~` makes it relative to the current yaw. | [Angle](Other-Data-Types#angle) | `~0` | `true` |
+| `pitch` | Pitch of the effect location. `~` makes it relative to the current pitch. | [Angle](Other-Data-Types#angle) | `~0` | `true` |
 | `modifiers` | [[Modifiers]] which determine whether the spell effect should be played or not. |  |  | `false` |
 | `caster-modifiers` | Same as above, but it exclusively checks against the caster of the spell. |  |  | `false` |
 | `target-modifiers` | Same as above, but it exclusively checks against the target of the spell. |  |  | `false` |
@@ -107,8 +107,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 |:--------|:------------|:----:|:-------:|:--------------------:|
 | `max-distance` | If the distance between the two points is greater than the distance defined by this option the effect will not play. | Double | `100` | `true` |
 | `distance-between` | Defines the distance before the next effect should be played - until the second point is reached. | Double | `1` | `true` |
-| `start-location-height-offset` | | Double | `0` | `true` |
-| `end-location-height-offset` | | Double | `0` | `true` |
+| `start-location-height-offset` | Height offset added to the start point of the line. | Double | `0` | `true` |
+| `end-location-height-offset` | Height offset added to the end point of the line. | Double | `0` | `true` |
 
 
 ### Buff position-specific options:

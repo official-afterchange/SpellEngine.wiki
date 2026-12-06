@@ -178,10 +178,10 @@ When looking for a block target, along with other [targeting options](#targeting
 |:-------|:------------|:----:|:--------------------:|
 | `cast-item` | Casts the spell whenever it is left-clicked. | [Cast Item](Other-Data-Types#cast-items) | `false` |
 | `cast-items` | Same as above. | [Cast Item](Other-Data-Types#cast-items) List | `false` |
-| `left-click-cast-item` |  | [Cast Item](Other-Data-Types#cast-items) | `false` |
-| `left-click-cast-items` |  | [Cast Item](Other-Data-Types#cast-items) List | `false` |
-| `right-click-cast-item` |  | [Cast Item](Other-Data-Types#cast-items) | `false` |
-| `right-click-cast-items` |  | [Cast Item](Other-Data-Types#cast-items) List | `false` |
+| `left-click-cast-item` | Casts the spell when the player left-clicks with this item, without binding it. The player must know the spell. | [Cast Item](Other-Data-Types#cast-items) | `false` |
+| `left-click-cast-items` | Same as above. | [Cast Item](Other-Data-Types#cast-items) List | `false` |
+| `right-click-cast-item` | Casts the spell when the player right-clicks with this item, without binding it. The player must know the spell. | [Cast Item](Other-Data-Types#cast-items) | `false` |
+| `right-click-cast-items` | Same as above. | [Cast Item](Other-Data-Types#cast-items) List | `false` |
 | `consume-cast-item` | Casts the spell whenever it is consumed. Examples of these items are potions, food, etc. | [Cast Item](Other-Data-Types#cast-items) | `false` |
 | `consume-cast-items` | Same as above. | [Cast Item](Other-Data-Types#cast-items) List | `false` |
 | `cast-with-left-click` | Defines whether the spell is castable on left click with the cast item thereof or on the bound item. Default value is defined in `general.yml`. | Boolean | `false` |

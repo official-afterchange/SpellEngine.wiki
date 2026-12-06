@@ -10,11 +10,11 @@ Custom goals are removed from entities during server restart and sometimes durin
 
 | Option | Description | Type |
 |:-------|:------------|:----:|
-| `remove-all` |  | Boolean |
-| `remove-types` | | List of [GoalType](https://jasperlorelai.eu/paperdocs/-/com/destroystokyo/paper/entity/ai/GoalType.html) |
+| `remove-all` | Whether every goal of the mob is removed. | Boolean |
+| `remove-types` | Removes the goals of these types. | List of [GoalType](https://jasperlorelai.eu/paperdocs/-/com/destroystokyo/paper/entity/ai/GoalType.html) |
 | `remove-vanilla` | While you could use `remove` with the appropriate [namespaced key](https://minecraft.wiki/w/Resource_location) (`minecraft:...`), the key sometimes differs from the `VanillaGoal` field name. | List of [VanillaGoal](https://jasperlorelai.eu/paperdocs/-/com/destroystokyo/paper/entity/ai/VanillaGoal.html) |
 | `remove` | `spellengine` is the default namespace if left unspecified. | List of [Namespaced Keys](https://minecraft.wiki/w/Resource_location) |
-| `add` |  | List of [Goal Data](#goal-data) |
+| `add` | Goals to add to the mob. | List of [Goal Data](#goal-data) |
 
 
 ## Goal Data:
@@ -22,7 +22,7 @@ Custom goals are removed from entities during server restart and sometimes durin
 | Option | Description | Type |
 |:-------|:------------|:----:|
 | `goal` | Required name of goal to add. | String |
-| `priority` |  | Integer, `0` by default |
+| `priority` | Lower numbers run first. | Integer, `0` by default |
 | `data` | Pass possibly required additional data to a goal. | Config section | 
 
 

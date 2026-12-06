@@ -21,13 +21,13 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `predefined-scrolls` | This is an optional way to associate a scroll with a specific item configuration. List of formatted strings: `<durability> <spell> <uses>`. `uses` are optional, since `default-uses` will be used instead. | String List |  | `false` |
 | `item-id` | Defines a material that must be held for it to be turned into a scroll item. | [Material](https://jasperlorelai.eu/paperdocs/-/org/bukkit/Material.html) | `"paper"` | `false` |
 | `str-usage` | Sent if no spell cast arguments are passed. | [Rich Text](Expression#rich-text) | `"You must hold a single blank paper \nand type /cast scroll <spell> <uses>."` | `true` |
-| `str-on-use` |  | [Rich Text](Expression#rich-text) | `"Spell Scroll: %s used. %u uses remaining."` | `true` |
-| `str-no-spell` |  | [Rich Text](Expression#rich-text) | `"You do not know a spell by that name."` | `true` |
-| `str-use-fail` |  | [Rich Text](Expression#rich-text) | `"Unable to use this scroll right now."` | `true` |
-| `str-cant-teach` |  | [Rich Text](Expression#rich-text) | `"You cannot create a scroll with that spell."` | `true` |
-| `str-scroll-name` |  | [Rich Text](Expression#rich-text) | `"Magic Scroll: %s"` | `true` |
-| `str-scroll-subtext` |  | [Rich Text](Expression#rich-text) | `"Uses remaining: %u"` | `true` |
-| `str-console-usage` |  | [Rich Text](Expression#rich-text) | `"Invalid arguments defined!\nValid arguments: <playerName> <spell> <scrollUses>"` | `true` |
+| `str-on-use` | Sent when a scroll is used. | [Rich Text](Expression#rich-text) | `"Spell Scroll: %s used. %u uses remaining."` | `true` |
+| `str-no-spell` | Sent when the caster does not know the spell given. | [Rich Text](Expression#rich-text) | `"You do not know a spell by that name."` | `true` |
+| `str-use-fail` | Sent when the scroll cannot be used. | [Rich Text](Expression#rich-text) | `"Unable to use this scroll right now."` | `true` |
+| `str-cant-teach` | Sent when the spell cannot be put on a scroll. | [Rich Text](Expression#rich-text) | `"You cannot create a scroll with that spell."` | `true` |
+| `str-scroll-name` | Name of the scroll item. | [Rich Text](Expression#rich-text) | `"Magic Scroll: %s"` | `true` |
+| `str-scroll-subtext` | Lore of the scroll item. | [Rich Text](Expression#rich-text) | `"Uses remaining: %u"` | `true` |
+| `str-console-usage` | Sent to the console when the spell is cast with invalid arguments. | [Rich Text](Expression#rich-text) | `"Invalid arguments defined!\nValid arguments: <playerName> <spell> <scrollUses>"` | `true` |
 | `max-uses` | This helps clip pass uses down to a maximum value. | Integer | `10` | `false` |
 | `default-uses` | If no uses are passed with spell cast arguments, this is how many are used. | Integer | `5` | `false` |
 | `cast-for-free` | Defines whether reagents are checked for this spell. | Boolean | `false` | `false` |

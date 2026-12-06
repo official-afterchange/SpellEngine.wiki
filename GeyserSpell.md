@@ -30,9 +30,9 @@ These options support dynamic values through [numeric](Expression#function) or [
 |:-------|:------------|:----:|:-------:|
 | `geyser-type` | [Block data](Other-Data-Types#block-data) | String | `"water"` |
 | `damage` | Damage dealt by the geyser. | Double | `0` |
-| `power-affects-damage` | | Boolean | `true` |
+| `power-affects-damage` | Whether the spell's power multiplies the damage. | Boolean | `true` |
 | `velocity` | Velocity applied to the entity. | Double | `10` |
-| `power-affects-velocity` | | Boolean | `true` |
+| `power-affects-velocity` | Whether the spell's power multiplies the velocity. | Boolean | `true` |
 | `geyser-height` | Height of the geyser. | Integer | `4` |
 | `animation-speed` | The animated speed of the geyser. | Integer | `2` |
 | `ignore-armor` | Should the spell's damage ignore armor? | Boolean | `false` |

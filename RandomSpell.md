@@ -21,8 +21,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `pseudo-random` | When enabled, the same option won't be picked in sequence. | Boolean | `true` | `false` |
 | `spells` | List of [sub-spells](Spell-chaining#sub-spells) to be picked. Must include probability weight (int) greater than 0 separated by a space. | String List |  | `false` |
-| `check-individual-cooldowns` |  | Boolean | `true` | `true` |
-| `check-individual-modifiers` |  | Boolean | `true` | `true` |
+| `check-individual-cooldowns` | Whether spells on cooldown are left out of the random pick. | Boolean | `true` | `true` |
+| `check-individual-modifiers` | Whether spells whose modifiers fail are left out of the random pick. | Boolean | `true` | `true` |
 
 
 

@@ -20,7 +20,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `text` | Text of the toast. | [Rich Text](Expression#rich-text) |  | `true` |
-| `frame` |  | [Frame](https://jasperlorelai.eu/paperdocs/-/io/papermc/paper/advancement/AdvancementDisplay.Frame.html) | `"task"` | `true` |
+| `frame` | Frame of the toast icon: `task`, `goal` or `challenge`, like advancements. | [Frame](https://jasperlorelai.eu/paperdocs/-/io/papermc/paper/advancement/AdvancementDisplay.Frame.html) | `"task"` | `true` |
 | `icon` | Since `1.20.5` it is invalid to use empty Item stacks (air) as advancement icons. | [[Magic Item String]] | `"paper"`  | `false` |
 | `broadcast` | Determines whether the toast should be broadcast to all players. | Boolean | `false` | `true` |
 | `use-viewer-as-target` | Determines whether the viewer of the toast should be used for targeted replacement. | Boolean | `false` | `true` |

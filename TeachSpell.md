@@ -18,14 +18,14 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `require-known-spell` |  | Boolean | `true` |
+| `require-known-spell` | Whether the caster must know a spell to teach it. | Boolean | `true` |
 | `str-usage` | Sent if no spell cast arguments are passed. | [Rich Text](Expression#rich-text) | `"Usage: /cast teach <target> <spell>"` |
-| `str-no-spell` |  | [Rich Text](Expression#rich-text) | `"You do not know a spell by that name."` |
-| `str-no-target` |  | [Rich Text](Expression#rich-text) | `"No such player."` |
-| `str-cant-teach` |  | [Rich Text](Expression#rich-text) | `"You can't teach that spell."` |
-| `str-cant-learn` |  | [Rich Text](Expression#rich-text) | `"That person cannot learn that spell."` |
+| `str-no-spell` | Sent when the caster does not know the spell given. | [Rich Text](Expression#rich-text) | `"You do not know a spell by that name."` |
+| `str-no-target` | Sent when the player given is not found. | [Rich Text](Expression#rich-text) | `"No such player."` |
+| `str-cant-teach` | Sent when the caster is not allowed to teach the spell. | [Rich Text](Expression#rich-text) | `"You can't teach that spell."` |
+| `str-cant-learn` | Sent when the target is not allowed to learn the spell. | [Rich Text](Expression#rich-text) | `"That person cannot learn that spell."` |
 | `str-cast-target` | Sent to the target if `str-on-teach` is `null`, which it is by default. | [Rich Text](Expression#rich-text) | `"%a has taught you the %s spell."` |
-| `str-already-known` |  | [Rich Text](Expression#rich-text) | `"That person already knows that spell."` |
+| `str-already-known` | Sent when the target already knows the spell. | [Rich Text](Expression#rich-text) | `"That person already knows that spell."` |
 
 
 ## Additional Placeholders:

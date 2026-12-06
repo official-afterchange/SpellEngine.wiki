@@ -47,7 +47,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `special-effect-interval` | Defines how often to play the particle effects. Note that this interval is every `tick-interval * special-effect-interval` ticks. | Integer | `0` | `true` |
 | `intermediate-special-effect-locations` | How often to play the particle effects between travelled locations (in ticks) | Integer | `0` | `true` |
 | `velocity` | The velocity of the missile. | Float | `1` | `true` |
-| `power-affects-velocity` | | Boolean | `true` | `true` |
+| `power-affects-velocity` | Whether the spell's power multiplies the velocity. | Boolean | `true` | `true` |
 | `hit-radius` | How far from the center of the missile to look for entities to hit. | Float | `2` | `true` |
 | `vertical-hit-radius` | How far vertically from the center of the missile to look for entities to hit. | Float | `2` | `true` |
 | `visible` | Toggles projectile's visibility by default. | Boolean | `true` | `true` |

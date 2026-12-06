@@ -30,7 +30,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 |:-------|:------------|:----:|:-------:|
 | `spell-damage-type` | This is a custom damage type which can be used together with the [`ResistSpell`](ResistSpell). It's very optional. | String |  |
 | `damage` | Defines how much damage should be dealt to. | Float | `4` |
-| `power-affects-damage` | | Boolean | `true` |
+| `power-affects-damage` | Whether the spell's power multiplies the damage. | Boolean | `true` |
 | `ignore-armor` | Whether or not the spell should ignore armor that the target is wearing, ignores resistance. | Boolean | `false` |
 | `check-plugins` | Alert all plugins that this damage happened, allowing them to modify the event. | Boolean | `true` |
 | `avoid-damage-modification` | Defines if other plugins may modify the damage amount. | Boolean | `true` |

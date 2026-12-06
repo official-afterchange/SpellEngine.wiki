@@ -17,9 +17,9 @@ Buff spell [Uses](Buff-Spell#uses) increment whenever the entity is targeted.
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `variable-name` |  | String |  |
+| `variable-name` | Variable that stores the internal name of the last spell that hit the player. | String |  |
 | `record-cancelled` | Defines whether the spell should record cancelled spells too. | Boolean | `false` |
-| `filter` | | [Spell Filter Config](Spell-Filter#config) and, [Spell Filter String](Spell-Filter#string) | |
+| `filter` | Which spells are recorded. | [Spell Filter Config](Spell-Filter#config) and, [Spell Filter String](Spell-Filter#string) | |
 
 # Example:
 ```yml

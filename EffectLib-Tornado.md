@@ -31,7 +31,7 @@ This effect creates a swirling tornado of particles.
 | `sphereColor` | Tornado color. | [Color](Effectlib-Effect#color) |  |
 | `cloudParticle` | Particle of the cloud. | [Particle](Registry#particle) | `"cloud"` |
 | `cloudColor` | Color of the cloud. | [Color](Effectlib-Effect#color) |  |
-| `cloudSpeed` |  | Float | `0` |
+| `cloudSpeed` | Speed of the cloud particles. | Float | `0` |
 | `cloudSize` | Size of the cloud. | Float | `2.5` |
 | `yOffset` | Y-Offset from location. | Double | `0.8` |
 | `tornadoHeight` | Height of the Tornado. | Float | `5` |

@@ -35,7 +35,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `speed` | The speed of the velocity. | Float | `40` |
-| `power-affects-speed` | | Boolean | `true` |
+| `power-affects-speed` | Whether the spell's power multiplies the speed. | Boolean | `true` |
 | `cancel-damage` | Defines if the velocity change should cause fall damage. | Boolean | `true` |
 | `add-velocity-instead` | Whether the velocity should be added instead of set. | Boolean | `false` |
 

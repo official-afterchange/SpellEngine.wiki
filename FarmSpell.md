@@ -31,7 +31,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `crop-type` | The [crop type](Other-Data-Types#block-data) to grow if the farmland is empty. | String | `"wheat"` |
 | `resolve-crop-type-per-crop` | Defines expression evaluation behaviour. | Boolean | `false` |
 | `radius` | Radius of the growth. | Integer | `3` |
-| `power-affects-radius` | | Boolean | `true` |
+| `power-affects-radius` | Whether the spell's power multiplies the radius. | Boolean | `true` |
 | `growth` | Growth value. | Integer | `1` |
 | `resolve-growth-per-crop` | Defines expression evaluation behaviour. | Boolean | `false` |
 | `targeted` | If `false`, the growth location will be set to the player's current location. If `true`, the spell will look for a [targeted block](Spell-Configuration#block-target). | Boolean | `false` |

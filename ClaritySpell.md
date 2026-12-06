@@ -31,7 +31,7 @@ Buff spell [Uses](Buff-Spell#uses) increment whenever a spell is cast with the b
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `multiplier` | A number to multiply spell costs by. If you want to reduce spell costs, this number should be less than 1. | Float | `0.5` |
-| `power-affects-multiplier` |  | Boolean | `true` |
+| `power-affects-multiplier` | Whether the spell's power multiplies the multiplier. | Boolean | `true` |
 | `constant-multiplier` | Defines expression evaluation behaviour. | Boolean | `true` |
 
 

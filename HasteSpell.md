@@ -45,7 +45,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `icon` | Toggles effect icon visibility. | Boolean | `true` |
 | `hidden` | Toggles particle visibility. | Boolean | `false` |
 | `ambient` | Toggles ambient particle visibility. | Boolean | `false` |
-| `power-affects-strength` |  | Boolean | `true` |
+| `power-affects-strength` | Whether the spell's power multiplies the strength. | Boolean | `true` |
 
 
 

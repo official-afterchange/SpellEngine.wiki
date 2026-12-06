@@ -34,9 +34,9 @@ If you want to add URLs to the Server Links button in the pause menu (a button w
 
 | Option | Description | Type | Required | Supports expressions |
 |:-------|:------------|:----:|:--------:|:--------------------:|
-| `copy-from` |  | [Namespaced ID](https://minecraft.wiki/w/Identifier) | `false` | `true` |
-| `base` |  | [Base Config](#base-config) | `true` |  |
-| `dialog-type` |  | [Dialog Type](#dialog-type) | `true` |  |
+| `copy-from` | ID of an existing dialog (from Minecraft or a datapack) to start from. `base` and `dialog-type` still apply over it. | [Namespaced ID](https://minecraft.wiki/w/Identifier) | `false` | `true` |
+| `base` | What every dialog type shares: title, body, inputs... | [Base Config](#base-config) | `true` |  |
+| `dialog-type` | The type of dialog, and its buttons. | [Dialog Type](#dialog-type) | `true` |  |
 
 
 
@@ -45,11 +45,11 @@ If you want to add URLs to the Server Links button in the pause menu (a button w
 
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
-| `title` |  | [Rich Text](Expression#rich-text) |  | `true` | `true` |
-| `can-close-with-escape` |  | Boolean | `true` | `false` | `true` |
+| `title` | Title shown at the top of the dialog. | [Rich Text](Expression#rich-text) |  | `true` | `true` |
+| `can-close-with-escape` | Whether the player can close the dialog with Escape. | Boolean | `true` | `false` | `true` |
 | `after-action` | `wait_for_response` waits for 5s before fully closing the dialog. It is useful when your dialog leads to another dialog, to ensure the game doesn't allow head movement between dialogs, breaking immersion. | [DialogAfterAction](https://jasperlorelai.eu/paperdocs/-/io/papermc/paper/registry/data/dialog/DialogBase.DialogAfterAction.html) | `close` | `false` | `true` |
-| `body` |  | List of [Body Elements](#body-element) | `false` |  |
-| `inputs` |  | List of [Body Inputs](#body-input) | `false` |  |
+| `body` | Items and messages shown in the dialog, from top to bottom. | List of [Body Elements](#body-element) | `false` |  |
+| `inputs` | Fields the player can fill in, shown under the body. | List of [Body Inputs](#body-input) | `false` |  |
 
 
 ### Body Element:
@@ -80,10 +80,10 @@ body:
 
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
-| `item` |  | [Vanilla item format](https://minecraft.wiki/w/Argument_types#item_stack) or [[Magic Item String]] |  | `true` | `false` |
-| `description` |  | [Plain Message](#plain-message) |  | `false` |  |
+| `item` | The item shown. | [Vanilla item format](https://minecraft.wiki/w/Argument_types#item_stack) or [[Magic Item String]] |  | `true` | `false` |
+| `description` | Message shown next to the item. | [Plain Message](#plain-message) |  | `false` |  |
 | `show-decorations` | Defines whether the item count and damage count are rendered. | Boolean | `true` | `false` | `true` |
-| `show-tooltip` |  | Boolean | `true` | `false` | `true` |
+| `show-tooltip` | Whether the item tooltip is shown when hovering it. | Boolean | `true` | `false` | `true` |
 | `width` | Within `[1, 256]` | Integer | `16` | `false` | `true` |
 | `height` | Within `[1, 256]` | Integer | `16` | `false` | `true` |
 
@@ -92,7 +92,7 @@ body:
 
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
-| `message` |  | [Rich Text](Expression#rich-text) |  | `true` | `true` |
+| `message` | The text shown. | [Rich Text](Expression#rich-text) |  | `true` | `true` |
 | `width` | Within `[1, 1024]` | Integer | `200` | `false` | `true` |
 
 
@@ -108,8 +108,8 @@ body:
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
 | `key` | Can be `_`, letters, or digits. | String |  | `true` | `true` |
-| `label` |  | [Rich Text](Expression#rich-text) |  | `true` | `true` |
-| `initial` |  | Boolean | `false` | `false` | `true` |
+| `label` | Text shown next to the checkbox. | [Rich Text](Expression#rich-text) |  | `true` | `true` |
+| `initial` | Whether the checkbox starts checked. | Boolean | `false` | `false` | `true` |
 | `on-true` | The text stored in the input when true. | String | `"true"` | `false` | `true` |
 | `on-false` | The text stored in the input when false. | String | `"false"` | `false` | `true` |
 
@@ -133,11 +133,11 @@ inputs:
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
 | `key` | Can be `_`, letters, or digits. | String |  | `true` | `true` |
-| `label` |  | [Rich Text](Expression#rich-text) |  | `true` | `true` |
+| `label` | Text shown on the slider. | [Rich Text](Expression#rich-text) |  | `true` | `true` |
 | `width` | Within `[1, 1024]` | Integer | `200` | `false` | `true` |
 | `label-format` | [Java string Format](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Formatter.html#syntax) is used for building the label. The first argument is the contents of the `label` field, the second argument is the current value. Instead of a format, this can be a translation component, as it is by default. By default, the component holds the format `"%s: %s"` (e.g. `"FOV: 90"`, as seen in settings), where arguments are passed to the format in order.<br/><br/>You could also use `%%` to display a (single) percentage sing. This is useful in case your `start`/`end` range is `[0, 100]` and you want the user to input a percentage, you could make the label display a percentage as such - `"%s: %s%%"`.<br/><br/>With the default format, if your `label` is empty, the label will still print something like `": 10"`. You can use a format such as `"%2$s"` to only select the second argument - the current value.  | String | `"options.generic_value"` | `false` | `true` |
-| `start` |  | Float | `0` | `false` | `true` |
-| `end` |  | Float | `0` | `false` | `true` |
+| `start` | Value at the left end of the slider. | Float | `0` | `false` | `true` |
+| `end` | Value at the right end of the slider. | Float | `0` | `false` | `true` |
 | `initial` | Within `[start, end]`. | Float | `0` | `false` | `true` |
 | `step` | Must be `null` (any step) or `> 0` (only allows jumping by `step`). | Float | `1` | `false` | `true` |
 
@@ -164,9 +164,9 @@ inputs:
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
 | `key` | Can be `_`, letters, or digits. | String |  | `true` | `true` |
-| `label` |  | [Rich Text](Expression#rich-text) |  | `true` | `true` |
+| `label` | Text shown on the button that cycles the options. | [Rich Text](Expression#rich-text) |  | `true` | `true` |
 | `width` | Within `[1, 1024]` | Integer | `200` | `false` | `true` |
-| `label-visible` |  | Boolean | `true` | `false` | `true` |
+| `label-visible` | Whether the label is shown. | Boolean | `true` | `false` | `true` |
 | `entries` | Entries must not be empty. | List of [Single Option Entries](#single-option-entry) |  | `true` |  |
 
 ```yml
@@ -195,7 +195,7 @@ inputs:
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
 | `id` | Value to be sent on submit | String |  | `true` | `true` |
-| `display` |  | [Rich Text](Expression#rich-text) |  | `false` | `true` |
+| `display` | Text shown for this option. Defaults to the `id`. | [Rich Text](Expression#rich-text) |  | `false` | `true` |
 | `initial` | Only one option may be initially selected. | Boolean | `false` | `false` | `true` |
 
 
@@ -204,12 +204,12 @@ inputs:
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
 | `key` | Can be `_`, letters, or digits. | String |  | `true` | `true` |
-| `label` |  | [Rich Text](Expression#rich-text) |  | `true` | `true` |
+| `label` | Text shown above the text field. | [Rich Text](Expression#rich-text) |  | `true` | `true` |
 | `width` | Within `[1, 1024]` | Integer | `200` | `false` | `true` |
-| `label-visible` |  | Boolean | `true` | `false` | `true` |
+| `label-visible` | Whether the label is shown. | Boolean | `true` | `false` | `true` |
 | `initial` | Must be within `max-length`. | String | `""` | `false` | `true` |
 | `max-length` | Must be `> 0`. | Integer | `32` | `false` | `true` |
-| `multiline-options` |  | [Text Multiline Options](#text-multiline-options) |  | `false` |  |
+| `multiline-options` | Makes the text field multiline. Leave it out for a single line. | [Text Multiline Options](#text-multiline-options) |  | `false` |  |
 
 ```yml
 # Example:
@@ -267,7 +267,7 @@ dialog-type:
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
 | `dialogs` | List of [Namespaced IDs](https://minecraft.wiki/w/Identifier). Direct IDs should refer to a singular dialog, but IDs prefixed with `#` should refer to a [Dialog tag](https://minecraft.wiki/w/Dialog_tag_(Java_Edition)) (group of dialogs). Dialogs with their own Namespaced IDs can be registered by data packs or some PaperMC plugins. | List of Dialogs |  | `true` | `false` |
-| `exit` |  | [Action Button](#action-button) |  | `false` |  |
+| `exit` | Button at the bottom of the dialog, to leave it. | [Action Button](#action-button) |  | `false` |  |
 | `columns` | Must be `> 0`. | Integer | `2` | `false` | `true` |
 | `button-width` | Must be within `[1, 1024]`. | Integer | `150` | `false` | `true` |
 
@@ -289,7 +289,7 @@ A dialog with multiple scrollable action buttons.
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
 | `actions` | Cannot be empty. | List of [Action Buttons](#action-button) including an optional `modifiers` ([[Modifiers]]) list to control if the buttons appear. |  | `true` |  |
-| `exit` |  | [Action Button](#action-button) |  | `false` |  |
+| `exit` | Button at the bottom of the dialog, to leave it. | [Action Button](#action-button) |  | `false` |  |
 | `columns` | Must be `> 0`. | Integer | `2` | `false` | `true` |
 
 ```yml
@@ -334,7 +334,7 @@ A dialog with a scrollable list of [Server Links](#server-links). An optional `e
 
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
-| `exit` |  | [Action Button](#action-button) |  | `false` |  |
+| `exit` | Button at the bottom of the dialog, to leave it. | [Action Button](#action-button) |  | `false` |  |
 | `columns` | Must be `> 0`. | Integer | `2` | `false` | `true` |
 | `button-width` | Must be within `[1, 1024]`. | Integer | `150` | `false` | `true` |
 
@@ -352,10 +352,10 @@ dialog-type:
 
 | Option | Description | Type | Default | Required | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------:|:--------------------:|
-| `label` |  | [Rich Text](Expression#rich-text) |  | `true` | `true` |
-| `tooltip` |  | [Rich Text](Expression#rich-text) |  | `false` | `true` |
+| `label` | Text on the button. | [Rich Text](Expression#rich-text) |  | `true` | `true` |
+| `tooltip` | Text shown when hovering the button. | [Rich Text](Expression#rich-text) |  | `false` | `true` |
 | `width` | Within `[1, 1024]` | Integer | `150` | `false` | `true` |
-| `action` |  | [Button Action](#button-action) |  | `false` | `true` |
+| `action` | What happens when the button is clicked. Without it, the button only closes the dialog. | [Button Action](#button-action) |  | `false` | `true` |
 
 
 ### Button Action:
@@ -462,7 +462,7 @@ Useful for other plugins being able to capture the action.
 
 | Option | Description | Type | Required | Supports expressions |
 |:-------|:------------|:----:|:--------:|:--------------------:|
-| `id` |  | [Namespaced ID](https://minecraft.wiki/w/Identifier) | `true` | `true` |
+| `id` | ID of the custom payload sent to the server, for other plugins to handle. | [Namespaced ID](https://minecraft.wiki/w/Identifier) | `true` | `true` |
 | `additions` | SNBT formatted fields to be added to payload. | String | `false` | `true` |
 
 ```yml
@@ -477,7 +477,7 @@ click:
 
 | Option | Description | Type | Required | Supports expressions |
 |:-------|:------------|:----:|:--------:|:--------------------:|
-| `spell` |  | [Sub-spell](Spell-chaining#sub-spells) | `true` | `true` |
+| `spell` | Spell cast by the player who clicked the button. | [Sub-spell](Spell-chaining#sub-spells) | `true` | `true` |
 | `variables` | With this option, you can map values from user `inputs` to be stored in SpellEngine [[Variables]]. This is an optional list of `key` strings and `variable` variable names. The `key` must refer to a `key` from `inputs`. Note that for numeric SpellEngine variables, bool input values will resolve into `0`/`1`, while text inputs will attempt to be parsed, but otherwise will return `0`. | String List | `false` | `true` |
 
 ```yml

@@ -29,7 +29,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `additional-damage` | The amount of damage to deal on the secondary hit that comes with vanilla lightning strikes. | Double | `0` |
-| `power-affects-additional-damage` | | Boolean | `true` |
+| `power-affects-additional-damage` | Whether the spell's power multiplies the additional damage. | Boolean | `true` |
 | `zap-pigs` | Defines whether the bolt should be able to turn pigs into zombie pig men. | Boolean | `true` |
 | `no-damage` | Defines whether the lightning effect should only be an effect. | Boolean | `false` |
 | `check-plugins` | Defines whether the spell should check damage-related plugins. | Boolean | `true` |

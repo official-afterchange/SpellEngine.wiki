@@ -20,10 +20,10 @@ Some of these options support dynamic values through [numeric](Expression#functi
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `allowed-spells` | Spells allowed to be unbound by this Unbind spell. | String List |  | `false` |
 | `str-usage` | Message sent if no cast arguments were passed. | [Rich Text](Expression#rich-text) | `"You must specify a spell name."` | `true` |
-| `str-no-spell` |  | [Rich Text](Expression#rich-text) | `"You do not know a spell by that name."` | `true` |
-| `str-not-bound` |  | [Rich Text](Expression#rich-text) | `"That spell is not bound to that item."` | `true` |
-| `str-unbind-all` |  | [Rich Text](Expression#rich-text) | `"All spells from your item were cleared."` | `true` |
-| `str-cant-unbind` |  | [Rich Text](Expression#rich-text) | `"You cannot unbind this spell"` | `true` |
+| `str-no-spell` | Sent when the caster does not know the spell given. | [Rich Text](Expression#rich-text) | `"You do not know a spell by that name."` | `true` |
+| `str-not-bound` | Sent when the spell is not bound to the held item. | [Rich Text](Expression#rich-text) | `"That spell is not bound to that item."` | `true` |
+| `str-unbind-all` | Sent after every spell is unbound from the held item. | [Rich Text](Expression#rich-text) | `"All spells from your item were cleared."` | `true` |
+| `str-cant-unbind` | Sent when the spell cannot be unbound. | [Rich Text](Expression#rich-text) | `"You cannot unbind this spell"` | `true` |
 
 
 ## Additional Placeholders:

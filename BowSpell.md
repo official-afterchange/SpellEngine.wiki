@@ -29,7 +29,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `bow-names` | When defined, only bows with names contained in this list can trigger the bow spell. | String List of [Formatted Text](Expression#formatted-text) |  | `false` |
 | `bow-name` | When defined, only bows with names that match this value exactly can trigger the bow spell. | [Formatted Text](Expression#formatted-text) |  | `false` |
 | `disallowed-bow-names` | When defined, any bows with names contained in this list cannot trigger the bow spell. | String List of [Formatted Text](Expression#formatted-text) |  | `false` |
-| `can-trigger` |  | [Target list](Valid-Target-List#mixed) | `"players"` | `false` |
+| `can-trigger` | Which entities shooting a bow can trigger the spell. | [Target list](Valid-Target-List#mixed) | `"players"` | `false` |
 | `bow-items` | When defined, only bows that match one of the listed items (using the [[Magic Item String]] format) can trigger the spell. | String List |  | `false` |
 | `ammo-items` | When defined, only ammo (items used to fire a projectile) that match one of the listed magic items can trigger the spell. | String List |  | `false` |
 | `disallowed-bow-items` | When defined, only bows that do not match one of the list items (using the [[Magic Item String]] format) can trigger the spell. This option takes precedence over the option `bow-items`. | String List |  | `false` |

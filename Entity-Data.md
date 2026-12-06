@@ -448,11 +448,11 @@ Use these options in the `armor-stand` section. They are supported in the base s
 
 | Option | Description | Type |
 |:-------|:------------|:----:|
-| `immovable` |  | Boolean |
+| `immovable` | Whether the mannequin cannot be pushed. | Boolean |
 | `description` | Defaults to `null` instead of the vanilla "NPC" text (`</lang:entity.minecraft.mannequin.label>` component) to avoid nameplate shifting when `custom-name` is used and visible. | [Rich Text](Expression#rich-text) |
-| `main-hand` |  | [MainHand](https://jasperlorelai.eu/paperdocs/-/org/bukkit/inventory/MainHand.html) |
+| `main-hand` | Which hand is the mannequin's main hand. | [MainHand](https://jasperlorelai.eu/paperdocs/-/org/bukkit/inventory/MainHand.html) |
 | `skin-parts` |  Config section with boolean toggles for `cape`, `jacket`, `left-sleeve`, `right-sleeve`, `left-pants`, `right-pants`, and `hats`. | Config section |
-| `profile` |  | [Profile](#mannequin-profile) config section |
+| `profile` | Skin of the mannequin. | [Profile](#mannequin-profile) config section |
 
 
 ### `mannequin` profile:
@@ -461,10 +461,10 @@ If the texture fields are used, they will override the profile fields. Otherwise
 
 | Option | Description | Type |
 |:-------|:------------|:----:|
-| `name` |  | String |
-| `uuid` |  | UUID formatted String |
+| `name` | Name of the player whose skin is used. | String |
+| `uuid` | UUID of the player whose skin is used. | UUID formatted String |
 | `body`, `cape`, or `elytra` | Path to a `textures` folder in a resourcepack. | [Namespaced Key](https://minecraft.wiki/w/Resource_location) |
-| `model` |  | [SkinModel](https://jasperlorelai.eu/paperdocs/-/org/bukkit/profile/PlayerTextures.SkinModel.html) |
+| `model` | Arm width of the skin: `classic` or `slim`. | [SkinModel](https://jasperlorelai.eu/paperdocs/-/org/bukkit/profile/PlayerTextures.SkinModel.html) |
 
 </details>
 

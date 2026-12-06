@@ -18,7 +18,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `message` |  | [Rich Text](Expression#rich-text) |  |
+| `message` | The text shown in the action bar. | [Rich Text](Expression#rich-text) |  |
 | `broadcast` | Defines if this message should be broadcast to all players. | Boolean | `false` |
 
 

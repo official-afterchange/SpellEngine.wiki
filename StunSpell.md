@@ -37,7 +37,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | Option | Description | Type | Default | Supports Expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `duration` | Duration of the stun defined in server ticks. | Integer | `200` | `true` |
-| `power-affects-duration` | | Boolean | `true` | `true` |
+| `power-affects-duration` | Whether the spell's power multiplies the duration. | Boolean | `true` | `true` |
 | `stun-monitor` | Defines if the stun spell should stun the target's monitor movement. | Boolean | `true` | `true` |
 | `stun-body` | Defines if the stun spell should stun the target's body movement. | Boolean | `true` | `true` |
 | `use-target-location` | Defines whether the target should be teleported to the location they were at when they were targeted (true) or if the location they moved from (false). | Boolean | `true` | `true` |

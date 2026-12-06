@@ -29,8 +29,8 @@ These options (except for `namespace-key` before `4.0-Beta-13-patch-1`) support 
 | `progress` | Progress of the boss bar. | Double | `1` |
 | `max-value` | Max value for the bossbar. | Double | `100` |
 | `max-variable` | Max value fetched from a variable. | [Variable name](Variables) |  |
-| `color` |  | [Bar Color](https://jasperlorelai.eu/paperdocs/-/org/bukkit/boss/BarColor.html) | `"red"` |
-| `style` |  | [Bar Style](https://jasperlorelai.eu/paperdocs/-/org/bukkit/boss/BarStyle.html) | `"solid"` |
+| `color` | Color of the boss bar. | [Bar Color](https://jasperlorelai.eu/paperdocs/-/org/bukkit/boss/BarColor.html) | `"red"` |
+| `style` | Style of the boss bar: solid, or split in segments. | [Bar Style](https://jasperlorelai.eu/paperdocs/-/org/bukkit/boss/BarStyle.html) | `"solid"` |
 | `variable` | Name of the variable to display on the boss bar. | [Variable name](Variables) |  |
 
 

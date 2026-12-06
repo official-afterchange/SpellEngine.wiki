@@ -41,7 +41,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `use-gravity` | Defines whether the cloud should respect gravity. | Boolean | `false` | `true` |
 | `can-target-entities` | Defines whether the spell should only spawn on a targeted entity. This is checked before `can-target-location`. | Boolean | `true` | `true` |
 | `can-target-location` | Defines whether this spell should only spawn on a [targeted location](Spell-Configuration#block-target). This is checked after `can-target-entities`. | Boolean | `true` | `true` |
-| `potion-effects` | | [[Potion Effect List]] | | `true` |
+| `potion-effects` | Potion effects applied to entities inside the cloud. | [[Potion Effect List]] | | `true` |
 
 
 ## Particle-specific options:

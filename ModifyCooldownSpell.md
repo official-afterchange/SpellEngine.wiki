@@ -30,9 +30,9 @@ A targeted spell that changes the cooldown of specified spells.
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `seconds` | Amount of seconds to remove from cooldowns. This applies before the multiplier is used. | Float | `1` |
-| `power-affects-seconds` | | Boolean | `true` |
+| `power-affects-seconds` | Whether the spell's power multiplies `seconds`. | Boolean | `true` |
 | `multiplier` | A number to multiply the cooldown by. Accepts decimal inputs. Applied after the seconds have been removed from the cooldown. | Float | `0` |
-| `power-affects-multiplier` | | Boolean | `true` |
+| `power-affects-multiplier` | Whether the spell's power multiplies the multiplier. | Boolean | `true` |
 
 
 

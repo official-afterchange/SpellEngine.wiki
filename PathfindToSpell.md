@@ -29,8 +29,8 @@ These options support dynamic values through [numeric](Expression#function) or [
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `position` |  | [Vector](Other-Data-Types#vector) |  |
-| `speed` |  | Double | `1` |
+| `position` | Coordinates the mob walks to, in the mob's world. | [Vector](Other-Data-Types#vector) |  |
+| `speed` | Speed multiplier of the mob while walking. | Double | `1` |
 | `distance-allowed` | Defines how close the entity may be to the destination before the spell is considered complete. |  | `1` |
 | `allow-interrupt` | Whether the entity may decide to break away from the pathfinding to do its own Vanilla movement. | Boolean | `true` |
 | `force-caster-navigator` | If the spell is cast at an entity target, when `false`, the target will go to `position`, when `true`, the caster, if a Mob, will go to the target's location instead. | Boolean | `false` |

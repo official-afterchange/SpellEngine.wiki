@@ -53,21 +53,21 @@
 | `meta_bed_location_x` | Location of last bed | `false` |
 | `meta_bed_location_y` | Location of last bed | `false` |
 | `meta_bed_location_z` | Location of last bed | `false` |
-| `meta_freeze_ticks` |  | `true` |
-| `meta_max_freeze_ticks` |  | `false` |
-| `meta_max_fire_ticks` |  | `false` |
+| `meta_freeze_ticks` | Ticks the player has spent freezing in powder snow. | `true` |
+| `meta_max_freeze_ticks` | Freeze ticks needed for the player to be fully frozen. | `false` |
+| `meta_max_fire_ticks` | Ticks the player can stand in fire before burning. | `false` |
 | `meta_forwards_movement` | Forwards movement direction of an entity.<br/>For players, this is only updated when riding another entity.<br/>Returns values in range `[-1, 1]`:<br/>- `-1` means backwards.<br/>- `1` means forwards. | `false` |
 | `meta_sideways_movement` | Sideways movement direction of an entity.<br/>For players, this is only updated when riding another entity.<br/>Returns values in range `[-1, 1]`:<br/>- `-1` means right.<br/>- `1` means left. | `false` |
-| `meta_respawn_location_x` |   | `true` |
-| `meta_respawn_location_y` |   | `true` |
-| `meta_respawn_location_z` |   | `true` |
+| `meta_respawn_location_x` | Respawn location (bed or respawn anchor), or the world spawn if the player has none. | `true` |
+| `meta_respawn_location_y` | Respawn location (bed or respawn anchor), or the world spawn if the player has none. | `true` |
+| `meta_respawn_location_z` | Respawn location (bed or respawn anchor), or the world spawn if the player has none. | `true` |
 | `meta_exhaustion` | [Hunger Mechanics] | `true` |
 | `meta_starvation_rate` | [Hunger Mechanics] | `true` |
 | `meta_saturated_regen_rate` | [Hunger Mechanics] | `true` |
 | `meta_unsaturated_regen_rate` | [Hunger Mechanics] | `true` |
 | `meta_attack_cooldown` | Gets the current cooldown for a player's attack, with `1.0` representing a fully charged attack. | `false` |
-| `meta_current_tick` |  | `true` |
-| `meta_body_yaw` |  | `true` |
+| `meta_current_tick` | Ticks since the server started. | `false` |
+| `meta_body_yaw` | Yaw of the player's body, which can differ from the head's. | `true` |
 | `meta_held_item_slot` | Selected hotbar slot, from `0` to `8`. Setting a value outside that range does nothing. | `true` |
 
 

@@ -44,10 +44,10 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `str-selector-not-allowed` | Sent to a player whose arguments contain a target selector when `allow-target-selectors` is off. | String | `"&4You cannot use target selectors (@) here."` | `false` |
 | `block-chat-output` | Blocks the chat messages sent to the player while the commands run (action bar messages are not affected). | Boolean | `false` | `false` |
 | `store-chat-output` | String variable name to store the chat output of the commands in. Lines are separated by `\n`. The variable is set on the next tick. | String | | `false` |
-| `require-player-target` |  | Boolean | `false` | `false` |
+| `require-player-target` | Whether the spell needs a targeted player, who is then the target of the commands. Such a spell cannot be cast from the console. | Boolean | `false` | `false` |
 | `do-variable-replacement` | Lets you use [string expressions](Expression#string) in commands. | Boolean | `false` | `true` |
 | `execute-as-target-instead` | Executes specified commands as the targeted player if `require-player-target` is set to true. | Boolean | `false` | `true` |
-| `execute-on-console-instead` |  | Boolean | `false` | `true` |
+| `execute-on-console-instead` | Whether the console runs the commands instead of the caster. | Boolean | `false` | `true` |
 | `use-target-variables-instead` | If `do-variable-replacement` and `require-player-target` are set to true, it will parse the targeted player's variable values for the `%var` parameter. | Boolean | `false` | `true` |
 | `str-blocked-output` | `block-chat-output` describes when this message will be sent. Due to a limitation, it has to be sent even if it's an empty line. | String |  | `false` |
 | `str-cant-use-command` | The message sent when the player attempts to execute a command from `command-to-block`. | [Rich Text](Expression#rich-text) | `"&4You don't have permission to do that."` | `true` |

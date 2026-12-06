@@ -38,9 +38,9 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `gravity` | Defines whether the dropped item should float. | Boolean | `true` |
 | `open-instead` | Whether the book should be opened when the spell is cast. If this option is set to `true`, the book will not be added to the caster's inventory or dropped. | Boolean | `false` |
 | `add-to-inventory` | Defines if the book should be dropped or spawned in the next free slot. | Boolean | `true` |
-| `title` |  | [Rich Text](Expression#rich-text) | `"Book"` |
-| `author` |  | [Rich Text](Expression#rich-text) | `"Steve"` |
-| `pages` |  | String list of [Rich Text](Expression#rich-text) |  |
+| `title` | Title of the book. | [Rich Text](Expression#rich-text) | `"Book"` |
+| `author` | Author of the book. | [Rich Text](Expression#rich-text) | `"Steve"` |
+| `pages` | Pages of the book, one entry per page. | String list of [Rich Text](Expression#rich-text) |  |
 | `lore` | Item's lore. | String list of [Rich Text](Expression#rich-text) |  |
 
 

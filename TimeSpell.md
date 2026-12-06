@@ -28,7 +28,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 |:-------|:------------|:----:|:-------:|
 | `time` **as an alternative** | This is a number from `0` to `24000`. Some approximate values are: `0` is dawn, `6000` is noon, `12000` is dusk, and `18000` is midnight. | Integer | `0` |
 | `str-announce` | The message to send to all players in the world when the time is changed. | [Rich Text](Expression#rich-text) | `""` |
-| `add-time` | | Boolean | `false` |
+| `add-time` | Whether the time is added to the current time of the world instead of replacing it. | Boolean | `false` |
 | `set-player-time` | To reset player time, and sync it with world time, use `time: 0` with this enabled. | Boolean | `false` |
 
 
