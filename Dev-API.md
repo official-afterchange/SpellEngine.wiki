@@ -34,13 +34,19 @@ Packages and classes annotated `@ApiStatus.Internal` are not part of the API and
 
 # Adding the dependency
 
-Build SpellEngine (`./gradlew build`, see the [repository README](https://github.com/official-afterchange/SpellEngine#building)) and add the core jar to your project as a compile-only dependency. Your plugin must `depend` or `softdepend` on `SpellEngine` in its `plugin.yml`.
+SpellEngine is available through [JitPack](https://jitpack.io/#official-afterchange/SpellEngine). Use a release tag as version (such as `1.0`), or `main-SNAPSHOT` for the latest commit. Add it as a compile-only dependency, next to the Paper API: the server provides SpellEngine at runtime. Your plugin must `depend` or `softdepend` on `SpellEngine` in its `plugin.yml`.
+
+The artifact is the jar servers install: SpellEngine's own dependencies (EffectLib, cloud...) are inside it, relocated under `me.afterchange.spellengine.shaded`, so it brings no other dependency.
 
 ## Gradle:
 
 ```groovy
+repositories {
+    maven { url = "https://jitpack.io" }
+}
+
 dependencies {
-    compileOnly(files("libs/SpellEngine-<version>.jar"))
+    compileOnly("com.github.official-afterchange:SpellEngine:1.0")
 }
 ```
 
@@ -48,12 +54,18 @@ dependencies {
 ## Maven:
 
 ```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
 <dependency>
-    <groupId>local</groupId>
-    <artifactId>spellengine</artifactId>
+    <groupId>com.github.official-afterchange</groupId>
+    <artifactId>SpellEngine</artifactId>
     <version>1.0</version>
-    <scope>system</scope>
-    <systemPath>${project.basedir}/libs/SpellEngine-version.jar</systemPath>
+    <scope>provided</scope>
 </dependency>
 ```
 
