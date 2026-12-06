@@ -1,8 +1,8 @@
 SpellEngine supports the following [PaperMC](https://papermc.io/) versions:
 
-- `26.1.2`
-- `26.2`
 - `26.3`
+
+Older Paper versions refuse to load the plugin.
 
 Java 25 is required.
 
