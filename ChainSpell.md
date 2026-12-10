@@ -29,7 +29,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `spell` | [Sub-spell](Spell-chaining#sub-spells) to cast on each target. | String | `"heal"` | `false` |
-| `bounces` | Number of times this spell should bounce. | Integer | `3` | `true` |
+| `bounces` | Number of targets the spell reaches, the first one included: `3` casts the spell on the target and bounces twice. | Integer | `3` | `true` |
 | `interval` | The interval between bounces, in server ticks. | Integer | `10` | `true` |
 | `bounce-range` | How far to look for a bounce target. | Double | `8` | `true` |
 
