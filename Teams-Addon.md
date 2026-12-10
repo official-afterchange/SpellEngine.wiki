@@ -8,7 +8,7 @@ It requires SpellEngine. Its configuration is in `plugins/SpellEngineTeams/confi
 
 # How targeting works:
 
-When a spell targets a player:
+When a spell targets another player (a spell a player casts on themselves, such as with `target-self: true`, is never blocked):
 - If the caster or the target is not in a team, targeting is allowed.
 - If both are in the same team, targeting is allowed only if the team has `friendly-fire: true`.
 - If they are in different teams, the caster's team `can-target` and `cant-target` lists decide.

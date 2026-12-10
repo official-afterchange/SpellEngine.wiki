@@ -18,7 +18,9 @@ spell-class: ".targeted.ConversationSpell"
 
 # Description:
 
-Opens a chat prompt that can be used to store the target's response in a variable. This is a targeted spell, so remember to use `target-self: true` to capture the caster's response instead.
+Asks the target a question in chat and stores their answer in a variable. This is a targeted spell, so remember to use `target-self: true` to capture the caster's response instead.
+
+While the player has a question to answer, their next chat message is the answer: it is not sent to the chat. An answer that is not valid for the prompt asks the question again. A player asked several questions answers them in order. The question ends when the player quits.
 
 
 
@@ -33,10 +35,10 @@ Opens a chat prompt that can be used to store the target's response in a variabl
 
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
-| `prefix` | Accepts a string. | String |  |
+| `prefix` | Text put before the question and the echoed answer. | String |  |
 | `local-echo` | Whether or not to let the player see their responses in chat. | Boolean | `true` |
-| `timeout-seconds` | The amount of time until the conversation automatically closes. | Integer | `30` |
-| `escape-sequence` | The string (**in quotes**) the player can send to exit the conversation spell. | String |  |
+| `timeout-seconds` | Seconds without an answer before the question ends. Each invalid answer restarts the timer. `0` for no timeout. | Integer | `30` |
+| `escape-sequence` | The exact message (**in quotes**) the player can send to end the question without answering. | String |  |
 | `first-prompt` | Name is misleading - you can only have one prompt. Starts a section with several options. It will fail if not defined. | [Prompt Options](#prompt-options) |  |
 
 
@@ -45,13 +47,13 @@ Opens a chat prompt that can be used to store the target's response in a variabl
 | Option | Description |
 |:-------|:------------|
 | `prompt-type` | Accepts the values `regex`, `fixed-set`, or `enum`. |
-| `prompt-text` | Accepts a string. The message that will be sent to the player upon the spell being cast. |
+| `prompt-text` | The question, sent to the player when the spell is cast and again after an invalid answer. Supports [Rich Text](Expression#rich-text) and variable placeholders. |
 | `variable-name` | The variable to save the response to. |
 
 Expand that same section with the prompt type's specific options. For:
 - `regex` - add `regexp` option which accepts a valid RegExp string. To capture any chat message, set this to `.*`
-- `fixed-set` - add an `options` string list for valid expected responses.
-- `enum` - add `enum-class` string with the full qualified class name of an enum. For example, limit valid responses to [Paper's potion effect types](https://jasperlorelai.eu/paperdocs/-/org/bukkit/potion/PotionEffectType.html) by setting the string to the package and class name: `org.bukkit.potion.PotionEffectType`.
+- `fixed-set` - add an `options` string list for valid expected responses (case sensitive).
+- `enum` - add `enum-class` string with the fully qualified class name of a Java enum. Valid responses are the names of its constants, in upper case. For example, `org.bukkit.GameMode` accepts `SURVIVAL`, `CREATIVE`, `ADVENTURE` and `SPECTATOR`. Classes that are not enums, such as `org.bukkit.potion.PotionEffectType`, are refused when the spell loads.
 
 
 
