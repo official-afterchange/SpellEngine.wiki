@@ -1,9 +1,8 @@
 SpellEngine supports the following [PaperMC](https://papermc.io/) versions:
 
 - `26.3`
-- `26.4`
 
-The same jar works on both.
+Paper 26.4 is not supported yet: SpellEngine's commands do not register on it.
 
 Older Paper versions refuse to load the plugin.
 
