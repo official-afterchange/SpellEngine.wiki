@@ -6,9 +6,9 @@ The section covers all base (general) spell options. For individual spell option
 
 You can configure spells in spell configuration files. A spell file is any file in the `SpellEngine` plugin folder which has a name that starts with `spell` and ends with `.yml` (A [[YAML\|YAML Guide]] file, like `spells-regular.yml`).
 
-You can also put spell files in any folder in the `SpellEngine` folder which has a name that starts with `spells` (e.g. `spellsFireMagic`). Subfolders are supported 
+You can also put spell files in any folder in the `SpellEngine` folder which has a name that starts with `spells` (e.g. `spellsFireMagic`). Subfolders are supported.
 
-
+Files are read in alphabetical order, the files of a folder before its subfolders. When two files define a spell with the same name, the one read last is used: a spell in `spells-mine.yml` replaces the default one of the same name in `spells-regular.yml`.
 ## Mini Spell Files:
 
 You can also make something called "mini spell config", but it's highly restrictive. With this method, mini configs are loaded from any file in `spellconfig` and any folder within it. Mini config files are files where you can only store one spell per file. The file name dictates the spell name, but they have to end with `.yml`. Inside the mini config file, the spell configuration is not under a "spell name" configuration section, but top-level. Only spell configuration is loaded (no variable declaration, etc.).
