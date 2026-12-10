@@ -22,6 +22,14 @@
 
 
 
+## Statistics and update check:
+
+SpellEngine sends anonymous usage statistics to [bStats](https://bstats.org/plugin/bukkit/SpellEngine/35973): how many servers use SpellEngine, with their SpellEngine, Paper, Minecraft and Java versions, operating system, core count, player count, online mode and country. No player names or other player data. The charts are public. To turn it off, set `enabled: false` in `plugins/bStats/config.yml` (it applies to every plugin using bStats).
+
+It also checks GitHub for a newer release, see [`update-checker`](General-Configuration).
+
+
+
 ## License:
 
 SpellEngine is an independent fork of [MagicSpells](https://github.com/TheComputerGeek2/MagicSpells), created by Nisovin and maintained by TheComputerGeek2, Chronoken, tonythemacaroni, JasperLorelai and their contributors. This wiki is based on the MagicSpells community wiki.
