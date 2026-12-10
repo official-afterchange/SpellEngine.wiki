@@ -22,6 +22,7 @@ Mana ranks can be assigned using the permission `spellengine.rank.(rank)`.
 | `spellengine.nocasttime` | OPs, depending on `ops-cast-times` in `general.yml`, which defaults to `true`. | Allows casting without being affected by cast times. |
 | `spellengine.notarget` | `false` | Prevents being targeted by any targeted spells. |
 | `spellengine.silent` | `false` | Prevents cast messages from being broadcast to players (e.g. `str-cast-self`, `str-cast-others`, etc.) |
+| `spellengine.update` | OPs | Shows that a newer SpellEngine release is available, when [`update-checker`](General-Configuration) finds one and when joining. |
 
 
 
