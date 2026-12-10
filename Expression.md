@@ -26,7 +26,7 @@ Here's a list of SpellEngine placeholders:
 | `%papi:<placeholder>%` | For [PlaceholderAPI](https://wiki.placeholderapi.com/) placeholders ([list](https://wiki.placeholderapi.com/users/placeholder-list/minecraft/)). Returns the placeholder's value parsed against the [recipient](#recipient). Supports inner PAPI placeholders with `{}` (e.g. `%papi:animations_<appear>{player_name}</appear>%`). |
 | `%casterpapi:<placeholder>%` | Same as above, but for the caster. |
 | `%targetpapi:<placeholder>%` | Same as above, but for the target. |
-| `%playerpapi:<player>:<placeholder>%` | `player` can be a player's username. |
+| `%playerpapi:<player>:<placeholder>%` | `player` can be a player's username. Only players who have already joined the server are found: for any other name, the placeholder is parsed without a player. |
 
 
 
