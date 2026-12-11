@@ -6,6 +6,8 @@ spell-class: ".command.KeybindSpell"
 
 > [!NOTE]
 > This spell is relatively unreliable at the moment as it relies on usernames being constant.
+>
+> For a hotbar of spells that leaves your items alone, see [`SpellBarSpell`](SpellBarSpell).
 
 
 

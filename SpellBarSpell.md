@@ -1,0 +1,58 @@
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/command/SpellBarSpell.java)
+
+```yml
+spell-class: ".command.SpellBarSpell"
+```
+
+
+
+# Description:
+
+A spell bar: a mode that shows the spells a player assigned in place of their hotbar.
+
+* **Assigning spells:** casting the spell opens a menu. Click one of your spells, then one of the 8 bar slots on the last row to place it there. Right click a bar slot to empty it. Only spells you know and that can be cast with an item are listed. The first slot of the last row gives you the toggle item if you have none.
+* **Entering the bar:** right click while holding the toggle item. It is a normal item: it can be anywhere in your inventory. With `toggle-with-swap-hands`, the swap hands key (`F` by default) toggles the bar too, for players who know the spell.
+* **On the bar:** the first hotbar slot shows the toggle item and the 8 others your spells. Select a spell to hold it, then cast it like a [cast item](Spell-Configuration): a left click, or an arm swing with `cast-on-animate`. The `global-cooldown` and `can-cast-with-item` rules apply.
+* **Leaving the bar:** click (left or right) with the toggle item, which is on the first slot. You get your hotbar back, and the slot you were holding before.
+
+You can also toggle the bar with [the cast command](Commands#se-cast-self) or [subspell `args`](Cast-arguments#args) by passing `toggle`.
+
+Your inventory is never changed: the bar only shows fake items to your client. While it is shown, the hidden items cannot be used, dropped, moved from or to the hotbar, or used to break, place or attack. The bar is sent again whenever the server may have sent your real items back (inventory closed, item picked up, respawn, world change...), and every `refresh-interval` ticks to be safe.
+
+Assignments are saved per player and per spell bar spell in `plugins/SpellEngine/spellbar/<player uuid>.yml`.
+
+Bar icons use the spell's `spell-icon` (see [[Spell Configuration]]), named after the spell unless the icon has its own name.
+
+
+
+# Configuration:
+
+| Option | Description | Type | Default |
+|:-------|:------------|:----:|:-------:|
+| `toggle-item` | Item that enters and leaves the bar. Shown on the first hotbar slot while on the bar. | [[Magic Item String]] or section | `"nether_star"` |
+| `toggle-with-swap-hands` | Whether the swap hands key also toggles the bar. Players who know the spell then can no longer swap their hands with it. | Boolean | `false` |
+| `default-spell-icon` | Icon of the spells that have no `spell-icon`. | [[Magic Item String]] or section | `"redstone"` |
+| `empty-slot-item` | Item shown on the bar slots with no spell. Empty by default. | [[Magic Item String]] or section | |
+| `refresh-interval` | Ticks between two sends of the bar, in case something sent the real items back. `0` disables it. | Integer | `20` |
+| `menu-title` | Title of the assignment menu. | [Rich Text](Expression#rich-text) | `"Spell bar"` |
+| `menu-separator-item` | Item filling the row between the spells and the bar in the menu. | [[Magic Item String]] or section | `"gray_stained_glass_pane"` |
+| `str-menu-select` | Lore of the spells in the menu. | [Rich Text](Expression#rich-text) | `"<gray>Click to select this spell."` |
+| `str-menu-selected` | Lore of the selected spell. | [Rich Text](Expression#rich-text) | `"<green>Selected: click a bar slot below."` |
+| `str-menu-assign` | Lore of the bar slots. | [Rich Text](Expression#rich-text) | `"<gray>Left click: place the selected spell here."` |
+| `str-menu-clear` | Lore of the bar slots that have a spell. | [Rich Text](Expression#rich-text) | `"<gray>Right click: empty this slot."` |
+| `str-menu-empty-slot` | Name of the empty bar slots. | [Rich Text](Expression#rich-text) | `"<dark_gray>Empty slot"` |
+| `str-menu-get-toggle-item` | Lore of the toggle item in the menu. | [Rich Text](Expression#rich-text) | `"<gray>Click to get the toggle item."` |
+| `str-menu-previous-page` | Name of the previous page button. | [Rich Text](Expression#rich-text) | `"<yellow>Previous page"` |
+| `str-menu-next-page` | Name of the next page button. | [Rich Text](Expression#rich-text) | `"<yellow>Next page"` |
+
+
+
+# Example:
+
+```yml
+spellbar:
+    spell-class: ".command.SpellBarSpell"
+    toggle-item: 'nether_star{name:"<gold>Spell bar"}'
+    toggle-with-swap-hands: true
+    menu-title: "<dark_purple>Spell bar"
+```

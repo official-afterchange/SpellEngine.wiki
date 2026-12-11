@@ -40,6 +40,7 @@
 * [`KeybindSpell`](KeybindSpell)
 * [`ListSpell`](ListSpell)
 * [`ScrollSpell`](ScrollSpell)
+* [`SpellBarSpell`](SpellBarSpell)
 * [`SpellbookSpell`](SpellbookSpell)
 * [`SublistSpell`](SublistSpell)
 * [`TeachSpell`](TeachSpell)
