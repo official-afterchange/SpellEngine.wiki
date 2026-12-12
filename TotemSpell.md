@@ -55,6 +55,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `only-count-on-success` | If true, only successfully cast spells (requiring targets, as an example) will count towards `total-pulses`. Useful in making trap-style spells. | Boolean | `false` | `true` |
 | `center-stand` | Defines whether the armor stand should be centered within its block location. | Boolean | `true` | `true` |
 | `allow-caster-target` | Defines whether the caster should be able to target the totem with his spells. | Boolean | `false` | `true` |
+| `independent` | If true, the totem is no longer tied to the player who placed it: it casts its spells as itself (the armor stand), so the player's silence does not stop it, and it stays when the player dies, leaves, goes past `max-distance` or is cleansed. It still counts towards `cap-per-player`. | Boolean | `false` | `true` |
 | `silenced` | Defines if the armor stand should be silent. | Boolean | `false` | `true` |
 | `str-at-cap` | String message for if the player has the maximum amount of totems out already. | [Rich Text](Expression#rich-text) | `"You have too many effects at once."` | `true` |
 | `totem-name` | The entity's custom name. | [Rich Text](Expression#rich-text) |  | `true` |
@@ -67,6 +68,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 # Hitting the caster:
 
 The totem casts its `spells` as its caster, so by default they skip the caster like any other spell does. To let the totem hit the player who placed it, add `self` to the `can-target` of the sub-spells that pick and affect the targets, for example `can-target: players,nonplayers,self` on both `AOE_TOTEM` and `DOT_TOTEM` below. See [valid target list](Valid-Target-List).
+
+An `independent` totem casts as itself instead: the player who placed it is then a target like any other player, without `self`.
 
 
 
