@@ -64,6 +64,12 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 
 
+# Hitting the caster:
+
+The totem casts its `spells` as its caster, so by default they skip the caster like any other spell does. To let the totem hit the player who placed it, add `self` to the `can-target` of the sub-spells that pick and affect the targets, for example `can-target: players,nonplayers,self` on both `AOE_TOTEM` and `DOT_TOTEM` below. See [valid target list](Valid-Target-List).
+
+
+
 # Example:
 
 ```yml
