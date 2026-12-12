@@ -38,6 +38,8 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `power-affects-speed` | Whether the spell's power multiplies the speed. | Boolean | `true` |
 | `cancel-damage` | Defines if the velocity change should cause fall damage. | Boolean | `true` |
 | `add-velocity-instead` | Whether the velocity should be added instead of set. | Boolean | `false` |
+| `blocked-directions` | Directions the spell cannot push towards: `up`, `down`, `north`, `south`, `east`, `west`. The part of the velocity going that way is removed, so with `up` blocked, a caster looking up is pushed horizontally. Not an expression. | String List |  |
+| `keep-speed` | With `blocked-directions`, whether the velocity left keeps the full speed. If false, it keeps only what remains once the blocked part is removed. | Boolean | `true` |
 
 
 
@@ -48,4 +50,9 @@ velocity:
     spell-class: ".instant.VelocitySpell"
     speed: 40
     cancel-damage: false
+
+dash:
+    spell-class: ".instant.VelocitySpell"
+    speed: 30
+    blocked-directions: [up]
 ```
