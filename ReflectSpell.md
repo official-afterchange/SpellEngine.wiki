@@ -14,17 +14,20 @@ This spell can be cast by/on all living entities.
 
 # Description:
 
-A buff spell that allows the entity to reflect spells in two different ways:
-- Whenever an entity targets another target with a spell:
-  - The caster-target relationship will be reversed for the targeted spell.
-- Whenever **specific** projectile-like spells are about to target an entity that has `ReflectSpell` active (and the projectile is listed in `delayed-reflection-spells`), the caster-target relationship will be reversed, and the projectile will be redirected. The certain projectile spells this applies to:
-  - [`BeamSpell`](BeamSpell), [`BlockBeamSpell`](BlockBeamSpell), [`ProjectileSpell`](ProjectileSpell), [`HomingMissileSpell`](HomingMissileSpell), [`HomingProjectileSpell`](HomingProjectileSpell), [`ItemProjectileSpell`](ItemProjectileSpell), [`ParticleProjectileSpell`](ParticleProjectileSpell), and [`VolleySpell`](VolleySpell).
+A buff spell that sends the spells aimed at the entity back to their caster, whatever kind of spell they are:
+
+- **Spells targeting the entity** (Damage, Pain, Stun, spells cast by an area spell on each target...): the caster and the target are swapped, so the spell hits its caster.
+- **Projectiles and beams** ([`BeamSpell`](BeamSpell), [`BlockBeamSpell`](BlockBeamSpell), [`ProjectileSpell`](ProjectileSpell), [`HomingMissileSpell`](HomingMissileSpell), [`HomingProjectileSpell`](HomingProjectileSpell), [`ItemProjectileSpell`](ItemProjectileSpell), [`ParticleProjectileSpell`](ParticleProjectileSpell), [`VolleySpell`](VolleySpell)): redirected towards their caster on impact.
+- **Spells aimed at a location** within `location-radius` of the entity (lightning, explosions, spells cast at a block...): the location is moved next to the caster, at the same offset. A spell the caster aims at their own feet (an aura, a nova) is left alone.
+- **Spell damage that reaches the entity any other way** (an explosion, a falling block...): the entity takes nothing and the caster takes the damage instead. See `reflect-damage`.
+
+Spells the entity casts itself, spells cast without a caster and the reflect spell itself are never reflected. Beneficial spells (`beneficial: true`) are not reflected unless `reflect-beneficial` is true.
 
 
 
 # Buff Uses:
 
-Buff spell [Uses](Buff-Spell#uses) increment whenever a spell is successfully reflected.
+Buff spell [Uses](Buff-Spell#uses) increment whenever a spell is reflected.
 
 
 
@@ -34,12 +37,17 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
-| `shield-breakers` | List of spell names that, if targeted by, will cause Reflect to turn off instead of redirecting. | String List |  | `false` |
-| `delayed-reflection-spells` | List of projectile spells that are allowed to initially target entities because their redirection will be handled separately, on inpact, and in an animated manner (literal redirection). | String List |  | `false` |
-| `reflected-spell-power-multiplier` | Power multiplier for the reflected spell. | Float | `1` | `true` |
-| `constant-reflected-spell-power-multiplier` | Defines expression evaluation behaviour. | Boolean | `true` | `true` |
-| `spell-power-affects-reflected-power` | Whether the reflected targeted spell power should be multiplied by the Reflect's power. | Boolean | `false` | `true` |
-| `delayed-reflection-spells-use-payload-shield-breaker` | Defines whether projectile spells listed in `shield-breakers` should be able to break the shield on impact, separately from the projectile targeting the entity initially. | Boolean | `true` | `true` |
+| `reflectable-spells` | [Spell filter](Spell-Filter) of the spells that can be reflected. Leave it out to reflect every spell. | [Spell Filter](Spell-Filter) |  | `false` |
+| `shield-breakers` | List of spell names that, if aimed at the entity, turn the reflect off instead of being reflected. | String List |  | `false` |
+| `delayed-reflection-spells` | List of spells that are let through when they target the entity, to be reflected on impact instead. `HomingMissileSpell` and `HomingProjectileSpell` spells are always handled this way. | String List |  | `false` |
+| `delayed-reflection-spells-use-payload-shield-breaker` | Whether a projectile listed in `shield-breakers`, or carrying a spell that is, turns the reflect off on impact. | Boolean | `true` | `true` |
+| `location-radius` | How close to the entity a spell's target location must be to be reflected. `0` turns off the reflection of location spells. | Double | `2` | `true` |
+| `reflect-damage` | Whether spell damage that reaches the entity without targeting it is dealt to the caster instead. | Boolean | `true` | `true` |
+| `reflect-beneficial` | Whether beneficial spells are reflected too. | Boolean | `false` | `true` |
+| `reflected-spell-power-multiplier` | Power multiplier for the reflected spell. For reflected damage, multiplies the damage. | Float | `1` | `true` |
+| `constant-reflected-spell-power-multiplier` | If false, `reflected-spell-power-multiplier` is evaluated again at each reflection, with the spell's caster as the target. | Boolean | `true` | `true` |
+| `spell-power-affects-reflected-power` | Whether the reflected spell power should be multiplied by the Reflect's power. | Boolean | `false` | `true` |
+| `spell-on-reflect` | [Sub-spell](Spell-chaining#sub-spells) cast by the entity at the caster each time a spell is reflected. | String |  | `false` |
 
 
 
@@ -48,7 +56,11 @@ Some of these options support dynamic values through [numeric](Expression#functi
 ```yml
 reflect:
     spell-class: ".buff.ReflectSpell"
+    duration: 10
     num-uses: 5
+    reflected-spell-power-multiplier: 0.75
     shield-breakers: [shield_breaker]
-    delayed-reflection-spells: [missile]
+    spell-on-reflect: reflect_sound
+    reflectable-spells:
+        denied-spells: [ultimate]
 ```
