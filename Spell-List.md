@@ -193,6 +193,7 @@
 * [`SpawnEntitySpell`](SpawnEntitySpell)
 * [`SpawnTntSpell`](SpawnTntSpell)
 * [`SprintSpell`](SprintSpell)
+* [`StealItemSpell`](StealItemSpell)
 * [`StructureSpell`](StructureSpell)
 * [`StunSpell`](StunSpell)
 * [`SummonSpell`](SummonSpell)
