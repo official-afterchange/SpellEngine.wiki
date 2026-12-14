@@ -6,6 +6,7 @@ Use it when several spells share the same structure and only differ by a few val
 - [Writing a template](#writing-a-template)
 - [Using a template](#using-a-template)
 - [Parameters](#parameters)
+- [Presets](#presets)
 - [Overriding the template](#overriding-the-template)
 - [Templates that use templates](#templates-that-use-templates)
 - [Errors](#errors)
@@ -92,9 +93,42 @@ The other parameters are replaced wherever they appear in the template's spells,
 `${...}` is only replaced inside templates. A spell that does not use a template keeps its text as written.
 
 ---
+## Presets:
+
+Since `1.0-Beta-8.5`. A template can name sets of parameters in `presets`, such as one palette per school of magic. A spell picks one with `preset`:
+
+```yml
+templates:
+    bolt:
+        params:
+            color: FF0000
+            speed: 20
+        presets:
+            fire:
+                color: FF8000
+            frost:
+                color: 80D0FF
+                speed: 30
+        spells:
+            ...
+
+fire-bolt:
+    template: bolt
+    preset: fire
+
+fast-fire-bolt:
+    template: bolt
+    preset: fire
+    params:
+        speed: 40          # the spell's params win over the preset's
+```
+
+A parameter takes, in this order: the spell's `params`, then the preset's, then the template's defaults. An unknown preset is an [error](#errors). A spell of a template that uses a template can pick a preset too, and the preset's name can be a parameter (`preset: "${school}"`).
+
+---
 ## Overriding the template:
 
-Every key of the spell other than `template` and `params` is merged over the template's `"${id}"` spell:
+Every key of the spell other than `template`, `preset` and `params` is merged over the template's `"${id}"` spell:
 - a section is merged key by key, so only the keys written change;
 - any other value (text, number, list) replaces the template's.
 
@@ -138,6 +172,7 @@ A template cannot use itself, directly or through other templates.
 
 These errors are written in the console when the configuration loads. Only the spell that uses the template is not loaded, the others load normally:
 - the template does not exist;
+- the template has no preset of that name;
 - a parameter has no value (no default, and not given by the spell);
 - a list or section parameter is used inside a text;
 - the template uses itself;

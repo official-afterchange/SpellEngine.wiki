@@ -1086,6 +1086,10 @@ Old option names/paths for backward support.
 | `billboard` | Can be [one of these](https://jasperlorelai.eu/paperdocs/-/org/bukkit/entity/Display.Billboard.html). |
 | `glow-color-override` | [ARGB Color](Other-Data-Types#argb-color) |
 | `brightness` | Config section with Integer options `block` & `sky`. |
+| `spin` | Turns the display on itself without end. See [Display animations](#display-animations). Since `1.0-Beta-8.5`. |
+| `animate-to` | Takes the display to another transformation over a duration. See [Display animations](#display-animations). Since `1.0-Beta-8.5`. |
+| `frames` | Plays numbered items or blocks, like a flipbook. See [Display animations](#display-animations). Since `1.0-Beta-8.5`. |
+| `pivot` | The point of the model that stays in place while the display turns or is scaled by `spin` and `animate-to`: a string `"x,y,z"`. Defaults to `0.5,0.5,0.5` (the center of the block) for a `block_display`, and `0,0,0` otherwise. Since `1.0-Beta-8.5`. |
 
 
 ## Transformation config:
@@ -1111,6 +1115,98 @@ Either in:
   | `axis` | [3D unit vector](https://en.wikipedia.org/wiki/Unit_vector); either a string `"x,y,z"` or a config section with those keys. |
 
 * **Quaternion form**: Accepts a string `"x,y,z,w"`, a config section with those keys, or a list with 4 items.
+
+
+## Display animations:
+
+Since `1.0-Beta-8.5`. These options animate a display entity after it spawns, without writing each step in [`delayed-entity-data`](#delayed-modification). They can be combined: a display can spin while it shrinks and plays frames.
+
+While the display turns or is scaled, its `pivot` stays in place: by default the center of the block of a `block_display`, so a cube centered with its `translation` keeps turning on itself.
+
+### `spin`:
+
+Turns the display on itself, around its pivot, until it is removed. The server sends a new angle every `interval` ticks, and the client turns smoothly in between.
+
+| Option | Description | Type | Default |
+|:-------|:------------|:----:|:-------:|
+| `speed` | Degrees per second. Negative turns the other way. | Float | `180` |
+| `speed-variation` | A random amount up to this value is added to or taken from `speed`, for each display. | Float | `0` |
+| `axis` | The axis to turn around: a string `"x,y,z"`. | Vector | `0,1,0` |
+| `random-axis` | Whether each display turns around its own random axis, instead of `axis`. | Boolean | `false` |
+| `interval` | Ticks between two angles sent to the client. It is shortened when the display would turn more than 170 degrees in one interval (the client would turn the other way). | Integer | `2` |
+
+### `animate-to`:
+
+Takes the display from its `transformation` to another one, interpolated by the client. Parts left out keep their value.
+
+| Option | Description | Type | Default |
+|:-------|:------------|:----:|:-------:|
+| `scale` | A number for the same scale on every axis, or a string `"x,y,z"`. | Vector |  |
+| `translation` | A string `"x,y,z"`. When it is left out, the pivot stays in place; when it is given, it is used as is. | Vector |  |
+| `left-rotation` | [Rotation config](#rotation-config). | Rotation |  |
+| `right-rotation` | [Rotation config](#rotation-config). | Rotation |  |
+| `duration` | Ticks to reach the target. | Integer | `10` |
+| `delay` | Ticks before it starts (at least `1`, so that the client sees the starting transformation). | Integer | `0` |
+
+### `frames`:
+
+Goes through numbered items (`item_display`) or blocks (`block_display`): `%frame%` in `item` or `block` is replaced by the frame's number. The first frame shows at once, and the display stays on the last one, unless `loop` is enabled.
+
+| Option | Description | Type | Default |
+|:-------|:------------|:----:|:-------:|
+| `count` | Number of frames. | Integer |  |
+| `start` | Number of the first frame. | Integer | `0` |
+| `digits` | Pads the number with zeros to this many digits (`2`: `00`, `01`...). `0` does not pad. | Integer | `0` |
+| `interval` | Ticks between two frames. | Integer | `1` |
+| `delay` | Ticks before the first frame changes. | Integer | `0` |
+| `loop` | Whether it starts again after the last frame. | Boolean | `false` |
+
+Each frame is read once, when the spell loads: an invalid item or block is reported then.
+
+### Example:
+
+```yml
+effects:
+    orb:
+        position: projectile
+        effect: entity
+        entity:
+            entity: block_display
+            block: red_stained_glass
+            transformation:
+                translation: "-0.2,-0.2,-0.2"   # centers the cube
+                scale: "0.4,0.4,0.4"
+            spin:
+                speed: 700
+                speed-variation: 150
+                random-axis: true
+    trail:
+        position: special
+        effect: entity
+        entity:
+            entity: block_display
+            block: red_stained_glass
+            duration: 7
+            transformation:
+                translation: "-0.13,-0.13,-0.13"
+                scale: "0.26,0.26,0.26"
+            animate-to:
+                scale: 0.02                       # shrinks around its center
+                duration: 6
+    impact:
+        position: target
+        effect: entity
+        entity:
+            entity: item_display
+            duration: 17
+            billboard: center
+            item: 'paper[item_model="my_pack:fx/impact/f%frame%"]'
+            frames:
+                count: 16
+                digits: 2                         # f00 ... f15, one per tick
+```
+
+When a display rides an entity through [`mount-entity`](Spell-Effects#mount-options), the mount moves it: its `spin` and `animate-to` are not played, its `frames` are.
 
 
 ## Display Specific Options:
