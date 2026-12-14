@@ -13,6 +13,7 @@
 * [[No Magic Zones]]
 * [[Spell List]]
 * [[Spell Chaining]]
+* [[Spell Templates]]
 * [Cast Arguments (`mode`, `delay`, etc.)](Cast-arguments)
 * [[Modifiers]]
 * [[Spell Effects]]
