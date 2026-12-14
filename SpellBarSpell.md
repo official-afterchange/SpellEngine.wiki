@@ -67,6 +67,20 @@ public void onToggle(SpellBarToggleEvent event) {
 if (SpellEngine.getSpellByInternalName("spellbar") instanceof SpellBarSpell bar) bar.toggle(player);
 ```
 
+Since `1.0-Beta-8.2`, `SpellBarIconEvent` is called when the open bar shows the icon of a spell on one of its slots (1 to 8): on opening, after anything that may send the real items back, and every `refresh-interval` ticks. It gives the slot, the spell (`getSlotSpell()`), the icon and the item held when the bar was opened (`getHeldItem()`). `setIcon` changes the item shown. For example, with a resource pack whose icon model shows another model when held (`display_context`), a plugin can copy the held item's `custom_model_data` onto the icon, so the spell looks like the player's own item in hand. `SpellBarSpell#getDefaultSpellIcon()` gives the `default-spell-icon`.
+
+```java
+@EventHandler
+public void onIcon(SpellBarIconEvent event) {
+    ItemStack held = event.getHeldItem();
+    if (held == null || !held.hasData(DataComponentTypes.CUSTOM_MODEL_DATA)) return;
+
+    ItemStack icon = event.getIcon();
+    icon.setData(DataComponentTypes.CUSTOM_MODEL_DATA, held.getData(DataComponentTypes.CUSTOM_MODEL_DATA));
+    event.setIcon(icon);
+}
+```
+
 See [[Dev API]] to add SpellEngine as a dependency.
 
 
