@@ -30,6 +30,8 @@ Bar icons use the spell's `spell-icon` (see [[Spell Configuration]]), named afte
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `toggle-item` | Item that enters and leaves the bar. Shown on the first hotbar slot while on the bar. | [[Magic Item String]] or section | `"nether_star"` |
+| `show-held-item` | Whether the first hotbar slot of the open bar shows the item held when the bar was opened (it stays in its slot, hidden by the bar), instead of the toggle item. A click on it still leaves the bar. Since `1.0-Beta-8.1`. | Boolean | `false` |
+| `menu-toggle-item` | Whether the menu shows and gives the toggle item. With `false`, its slot shows the separator item. Since `1.0-Beta-8.1`. | Boolean | `true` |
 | `toggle-with-swap-hands` | Whether the swap hands key also toggles the bar. Players who know the spell then can no longer swap their hands with it. | Boolean | `false` |
 | `default-spell-icon` | Icon of the spells that have no `spell-icon`. | [[Magic Item String]] or section | `"redstone"` |
 | `empty-slot-item` | Item shown on the bar slots with no spell. Empty by default. | [[Magic Item String]] or section | |
@@ -44,6 +46,28 @@ Bar icons use the spell's `spell-icon` (see [[Spell Configuration]]), named afte
 | `str-menu-get-toggle-item` | Lore of the toggle item in the menu. | [Rich Text](Expression#rich-text) | `"<gray>Click to get the toggle item."` |
 | `str-menu-previous-page` | Name of the previous page button. | [Rich Text](Expression#rich-text) | `"<yellow>Previous page"` |
 | `str-menu-next-page` | Name of the next page button. | [Rich Text](Expression#rich-text) | `"<yellow>Next page"` |
+
+
+
+# Controlling the bar from another plugin:
+
+Since `1.0-Beta-8.1`, another plugin can decide who opens a spell bar (e.g. only the owner of some item):
+
+* `SpellBarToggleEvent` (cancellable) is called before a player opens or closes a bar. `isOpening()` tells which, and `getCause()` how: `ITEM` (the toggle item, or a click on the first slot of the open bar), `SWAP_HANDS`, `CAST` (the `toggle` argument) or `API`. Cancelling it keeps the bar as it is. It is not called when the bar is closed by force (the player no longer knows the spell, the spells are reloaded).
+* `SpellBarSpell#toggle(Player)`, `#open(Player)` and `#close(Player)` open and close the bar, and return whether it changed. `toggle` ignores a second toggle within a few ticks, like a click. `#isOpenFor(Player)` and the static `SpellBarSpell.isActive(Player)` tell whether a bar is open.
+
+```java
+@EventHandler
+public void onToggle(SpellBarToggleEvent event) {
+    // Only this plugin opens the bar, through SpellBarSpell#toggle; closing it stays free.
+    if (event.isOpening() && event.getCause() != SpellBarToggleEvent.Cause.API) event.setCancelled(true);
+}
+
+// On a right click with the right item:
+if (SpellEngine.getSpellByInternalName("spellbar") instanceof SpellBarSpell bar) bar.toggle(player);
+```
+
+See [[Dev API]] to add SpellEngine as a dependency.
 
 
 
