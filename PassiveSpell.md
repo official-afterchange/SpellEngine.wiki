@@ -99,6 +99,7 @@ passive:
 - [`anvil`](Passive-Listener-Anvil)
 - [`blockbreak`](Passive-Listener-Block-Break)
 - [`blockplace`](Passive-Listener-Block-Place)
+- [`bodyhit`](Passive-Listener-Body-Hit)
 - [`buff`](Passive-Listener-Buff)
 - [`craft`](Passive-Listener-Craft)
 - [`damage`](Passive-Listener-Damage)
