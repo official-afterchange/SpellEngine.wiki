@@ -30,7 +30,6 @@ To mark the entity the caster looks at, use the targeted variant, [`.targeted.Ma
 |:-------|:------------|:----:|:-------:|
 | `permanent-marks` | Whether the marks are permanent. | Boolean | `true` |
 | `enable-default-marks` | Whether to enable default marks. | Boolean | `false` |
-| `mark-entities` | **Deprecated since `1.1.0`, removed in `2.0.0`**: use [`.targeted.MarkSpell`](TargetedMarkSpell). Puts the mark on the entity the caster looks at. | Boolean | `false` |
 | `use-as-respawn-location` | Whether the mark should be used as a respawn location. | Boolean | `false` |
 | `default-mark` | Location of the default mark, format: `world,x,y,z,yaw,pitch`, but `yaw` and `pitch` are optional. | String | `"world,0,0,0"` |
 

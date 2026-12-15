@@ -5,7 +5,7 @@ spell-class: ".targeted.WallSpell"
 ```
 
 > [!NOTE]
-> Until `1.1.0`, WallSpell was `.instant.WallSpell`. That name still works, with a deprecation warning, until `2.0.0`.
+> Until `1.1.0`, WallSpell was `.instant.WallSpell`. That name was removed in `2.0.0`: use `.targeted.WallSpell`.
 
 
 
