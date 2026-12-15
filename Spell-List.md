@@ -201,6 +201,7 @@
 * [`SwitchHealthSpell`](SwitchHealthSpell)
 * [`SwitchSpell`](SwitchSpell)
 * [`TagEntitySpell`](TagEntitySpell)
+* [`TempoSpell`](TempoSpell)
 * [`TelekinesisSpell`](TelekinesisSpell)
 * [`TeleportSpell`](TeleportSpell)
 * [`TotemSpell`](TotemSpell)

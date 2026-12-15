@@ -33,6 +33,11 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `block-type` | [Block](Other-Data-Types#block-data) used as the light source. | String | `light` | `true` |
 | `allowed-types` | [Material](https://jasperlorelai.eu/paperdocs/-/org/bukkit/Material.html) list to allow the light block to spawn. | String List | `[air]` | `false` |
 | `y-offset` | Offset of the light block along the y-axis. | Double | `0` | `true` |
+| `visible-to` | `caster`: only the buffed player sees the block. `everyone`: the players within `view-distance` see it too. The block is never placed in the world: it is sent to the clients, who light up around it. Since `1.0-Beta-9.1`. | String | `caster` | `true` |
+| `view-distance` | With `visible-to: everyone`, distance in blocks within which players see the block. Since `1.0-Beta-9.1`. | Double | `48` | `true` |
+| `follow` | `feet`: the block follows the player's position (plus `y-offset`). `look`: it sits in front of the block the player looks at, up to `max-distance` (none if the player looks at the sky), like a torch beam. Since `1.0-Beta-9.1`. | String | `feet` | `true` |
+| `max-distance` | With `follow: look`, the farthest block the light can reach. Since `1.0-Beta-9.1`. | Double | `20` | `true` |
+| `update-interval` | Ticks between two updates of the block, with `visible-to: everyone` (players coming into range) or `follow: look` (the player turning their head). The block also moves at once when the player changes block. Since `1.0-Beta-9.1`. | Integer | `5` | `false` |
 
 
 
@@ -62,4 +67,24 @@ light-walk:
     block-type: light[level=15]
     y-offset: 0
     allowed-types: [air]
+```
+
+A light that everyone sees, and a second one where the player looks (Lumos Maxima):
+
+```yml
+lumos:
+    spell-class: ".buff.LightwalkSpell"
+    block-type: light[level=11]
+    y-offset: 1
+    allowed-types: [air, cave_air]
+    visible-to: everyone
+
+lumos-beam:
+    spell-class: ".buff.LightwalkSpell"
+    block-type: light[level=15]
+    allowed-types: [air, cave_air]
+    follow: look
+    max-distance: 24
+    visible-to: everyone
+    update-interval: 3
 ```

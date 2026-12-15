@@ -124,6 +124,9 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 Options of the `mount` section, used with `mount-entity: true`. `count` and `visible-to` apply to any entity. The other options only work on display entities (`block_display`, `item_display`, `text_display`), which they move through their transformation.
 
+> [!WARNING]
+> Do not combine `offset` (or an orbit) with a `billboard` other than `fixed`: the client turns the whole transformation of a billboarded display towards the camera, its translation included, so the entity would circle around the player as the camera moves. Use `billboard: fixed` with a model that reads from every side.
+
 Positions are relative to the point where passengers sit, just above the head, unless `anchor` moves it. The entity's own `transformation` from its [entity data](Entity-Data) is applied first, so a translation that centers a block display (`-0.5,-0.5,-0.5` at scale `1`) keeps it centered while it rotates and scales.
 
 The effect is updated every `effect-interval` ticks, and the client moves the displays smoothly between two updates. For a fluid animation, use an `effect-interval` of `1` or `2`. Keep each update under half a turn: with a speed of `S` degrees per second (variations and multipliers included), `S * effect-interval / 20` must stay below `180`, or the entity turns the wrong way. Brightness, opacity and glow color are not smoothed by the client: they change at each update.
@@ -314,6 +317,7 @@ These options extend [Buff position options](#buff-position-specific-options).
 * [`floatingtext`](Floating-Text-Effect)
 * [`itemcooldown`](Item-Cooldown-Effect)
 * [`itemspray`](Item-Spray-Effect)
+* [`light`](Light-Effect)
 * [`lightning`](Lightning-Effect)
 * [`nova`](Nova-Effect)
 * [`particles`](Particles-Effect)
