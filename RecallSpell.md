@@ -17,7 +17,7 @@ spell-class: ".instant.RecallSpell"
 
 # Description:
 
-An instant spell that teleports the caster to the location they marked with the Mark Spell. If the player has the permission `spellengine.advanced.<internalSpellName>` and spell cast arguments are passed either with [the cast command](Commands#se-cast-self) or [subspell `args`](Cast-arguments#args) then the player is instead teleported to the player who's name is passed as the first argument.
+An instant spell that teleports the caster to the location they marked with the Mark Spell. To bring the entity the caster looks at to the mark instead, use the targeted variant, [`.targeted.RecallSpell`](TargetedRecallSpell). If the player has the permission `spellengine.advanced.<internalSpellName>` and spell cast arguments are passed either with [the cast command](Commands#se-cast-self) or [subspell `args`](Cast-arguments#args) then the player is instead teleported to the player who's name is passed as the first argument.
 
 
 
@@ -30,7 +30,7 @@ Every option except `mark-spell` supports dynamic values through [numeric](Expre
 | `mark-spell` | Mark Spell that this spell is associated with. | String | `"mark"` | `false` |
 | `max-range` | The max range a player can be from their mark to teleport to it. A value of 0 is infinite range. | Double | `0` |     |
 | `use-respawn-location` is a better-named alias for `use-bed-location`, which still works. | If this is true, the caster will be teleported to their bed location instead of a location marked with the Mark Spell. | Boolean | `false` | |
-| `recall-target` | Whether the spell brings the entity the caster looks at to the caster's mark, instead of the caster. Uses `range` and `can-target`. `max-range` and `allow-cross-world` are checked from the target. | Boolean | `false` |
+| `recall-target` | **Deprecated since `1.1.0`, removed in `2.0.0`**: use [`.targeted.RecallSpell`](TargetedRecallSpell). Brings the entity the caster looks at to the caster's mark. | Boolean | `false` |
 | `allow-cross-world` | Whether a player can recall to a mark in a different world than the one they are currently in. | Boolean | `true` |     |
 | `str-no-mark` | Message that appears if the caster has no mark to teleport to. | [Rich Text](Expression#rich-text) | `"You have no mark to recall to."` |     |
 | `str-too-far` | Message that appears if the `max-range` is greater than 0 and the player is too far away from their mark. | [Rich Text](Expression#rich-text) | `"Your mark is too far away."` |     |

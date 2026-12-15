@@ -75,7 +75,7 @@ Note that these are general spell options. Some spells extend from [[Instant spe
 | `variable-mods-cast` | Variables are modified for the caster whether the spell failed to cast or not. [Learn how to modify variables here](Variable-Modification#variable-mods-type). | String List |  | `false` |
 | `variable-mods-casted` | Variables are modified only if the spell is cast successfully. [Learn how to modify variables here](Variable-Modification#variable-mods-type). | String List |  | `false` |
 | `variable-mods-target` | Can be used in targeted spells to change variable values of targets. [Learn how to modify variables here](Variable-Modification#variable-mods-type). | String List |  | `false` |
-| `tags` | This is a list of strings which some spells support to refer to a group of spells that are tagged with a specific tag. This is most commonly used in a [[Spell Filter]] which some spells like the [`SilenceSpell`](SilenceSpell) or [[No Magic Zones]] use. | String List |  | `false` |
+| `tags` | This is a list of strings which some spells support to refer to a group of spells that are tagged with a specific tag. This is most commonly used in a [[Spell Filter]] which some spells like the [`SilenceSpell`](SilenceSpell) or [[No Magic Zones]] use. Since `1.1.0`, [tag modifiers](Modifiers#tag-modifiers) add modifiers to every spell with a tag. | String List |  | `false` |
 
 
 #### [**Back To Top**](#general-spell-options)

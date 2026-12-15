@@ -34,6 +34,38 @@ Some conditions do not have a dualistic sibling (e.g. night and day), an inverte
 
 
 
+## Tag modifiers:
+
+Since `1.1.0`. Modifiers written once for a [spell tag](Spell-Filter#description) and added to every spell that has the tag, in the `tag-modifiers` section of any spell file. A rule that concerns a whole group of spells, such as "control spells are weaker against a giant", is then written in one place instead of in each spell, and a new spell of the group follows it as soon as it has the tag.
+
+```yml
+tag-modifiers:
+    control:
+        target-modifiers:
+            - "variablestringequals race:giant power 0.5"
+    healing:
+        modifiers:
+            - buffactive rage deny$$You are too angry to heal.
+
+stun:
+    spell-class: ".targeted.StunSpell"
+    tags: [control, duel]
+```
+
+| Key | Description |
+|:----|:------------|
+| `modifiers` | Added to the [`modifiers`](Spell-Configuration#configuration) of every spell with the tag. |
+| `target-modifiers` | Added to its `target-modifiers`. |
+| `location-modifiers` | Added to its `location-modifiers`. |
+
+- A tag's modifiers come after the spell's own modifiers. A spell with several tags gets the modifiers of each, in the order the tags are written in `tag-modifiers`.
+- The predefined tags work too, quoted: `"spellengine:beneficial"`, `"spellengine:helper-spell"`. Tags used in `tag-modifiers` cannot contain a dot.
+- `tag-modifiers` can be written in several files: each tag is added once (the last file read wins for the same tag). `tag-modifiers` is a reserved name, like `templates` or `variables`: no spell can be called this way.
+- A tag in `tag-modifiers` that no spell has is reported as an unused option when the spells load, so a typo in a tag name does not go unnoticed.
+- A [spell template](Spell-Templates) can give tags to all the spells it creates, so that a whole family of spells follows the same rules.
+
+
+
 # Conditions:
 
 ## String Format Condition:

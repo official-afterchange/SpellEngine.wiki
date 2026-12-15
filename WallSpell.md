@@ -1,8 +1,11 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/instant/WallSpell.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/targeted/WallSpell.java)
 
 ```yml
-spell-class: ".instant.WallSpell"
+spell-class: ".targeted.WallSpell"
 ```
+
+> [!NOTE]
+> Until `1.1.0`, WallSpell was `.instant.WallSpell`. That name still works, with a deprecation warning, until `2.0.0`.
 
 
 
@@ -54,7 +57,7 @@ A spell used to create walls. The spell determines that a wall can be made if th
 
 ```yml
 wall:
-    spell-class: ".instant.WallSpell"
+    spell-class: ".targeted.WallSpell"
     description: Creates a temporary wall to block your enemies.
     cast-item: stick
     cooldown: 15
