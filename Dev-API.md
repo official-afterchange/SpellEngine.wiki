@@ -10,6 +10,7 @@ Jump to a section:
 * [Expressions](#expressions)
 * [Custom modifier **conditions**, passive **listeners**, **variables**, and **spell effects**](#spell-addons)
 * [Custom **No Magic Zone** types](#custom-no-magic-zone-types)
+* [Migrating to **2.0.0**](#migrating-to-200)
 * [Custom **CleanseSpell** cleansers](#custom-cleansers)
 * [Custom **MobGoalEditSpell** goals](#custom-mob-goals)
 
@@ -22,11 +23,26 @@ From 1.0, SpellEngine follows semantic versioning for its API: a minor or patch 
 The API is what this page documents, and the public classes they rely on:
 - the base classes and interfaces of spells (`Spell`, `InstantSpell`, `TargetedSpell`, `BuffSpell`, `PassiveSpell`, `TargetedEntitySpell`, `TargetedLocationSpell`...), conditions (`Condition`), passive listeners (`PassiveListener`), spell effects (`SpellEffect`), variables (`Variable`), no magic zones (`NoMagicZone`), cleansers and mob goals;
 - the events in `me.afterchange.spellengine.events`;
-- the static accessors of `SpellEngine` and the managers they return;
-- `SpellData`, `CastResult`, `TargetInfo`, `ConfigData`, `MagicConfig`, `MessageUtil`, `SharedResource` and the other utilities in `me.afterchange.spellengine.util`;
+- the static accessors of `SpellEngine` and what they return: the managers, `SpellEngine.getSettings()` (the options of `general.yml`, a `GeneralSettings`) and `SpellEngine.getSpellRegistry()` (the loaded spells, a `SpellRegistry`);
+- `SpellData`, `CastResult`, `SpellFilter`, `SpellReagents` and `SpellCooldowns` in `me.afterchange.spellengine`;
+- `MagicScheduler` (tasks) and `ErrorReporter` (errors) in `me.afterchange.spellengine.runtime`;
+- the utilities in `me.afterchange.spellengine.util` and its packages by topic: `util.text` (`MessageUtil`, `ComponentUtil`...), `util.item`, `util.entity` (`TargetInfo`, `MobUtil`, `PlayerUtil`...), `util.world`, `util.config` (`ConfigData`, `MagicConfig`, `@Name`, `@DependsOn`...);
 - the mana system (`ManaHandler`) and spellbook storage (`StorageHandler`, `AsyncStorageHandler`, `SpellbookData`).
 
 Packages and classes annotated `@ApiStatus.Internal` are not part of the API and may change in any version: the commands, SpellEngine's own listeners, handlers, the access to server internals (`volatilecode`), generated parsers, trackers and the storage implementations. Your IDE flags their use.
+
+#### [Back to top](#description)
+
+
+
+# Migrating to 2.0.0:
+
+2.0.0 reorganized the Java API. The [changelog](https://github.com/official-afterchange/SpellEngine/blob/main/CHANGELOG.md) lists every change; the main ones:
+- Classes of `me.afterchange.spellengine.util` moved to packages by topic (`SpellData` and `CastResult` to `me.afterchange.spellengine`, `MagicConfig`, `@Name` and `@DependsOn` to `util.config`, `TargetInfo` to `util.entity`...): update your imports.
+- The methods of `Util` moved to the class of their topic (`ComponentUtil.getMiniMessage`, `LocationUtil.rotateVector`, `PlayerUtil.matchSinglePlayer`...).
+- `SpellEngine.scheduleDelayedTask`, `scheduleRepeatingTask` and `cancelTask` became `MagicScheduler.runLater`, `runRepeating` and `cancel`; `SpellEngine.handleException` became `ErrorReporter.report`.
+- The `general.yml` getters of `SpellEngine` moved to `SpellEngine.getSettings()`, for example `SpellEngine.getSettings().getGlobalRadius()`.
+- `SpellEngine.getSpells()` became `SpellEngine.spells()`; tags, names and incantations are on `SpellEngine.getSpellRegistry()`.
 
 #### [Back to top](#description)
 
@@ -88,9 +104,9 @@ package com.example.instant;
 import org.bukkit.entity.Player;
 
 import me.afterchange.spellengine.PostCastAction;
-import me.afterchange.spellengine.util.SpellData;
-import me.afterchange.spellengine.util.CastResult;
-import me.afterchange.spellengine.util.MagicConfig;
+import me.afterchange.spellengine.SpellData;
+import me.afterchange.spellengine.CastResult;
+import me.afterchange.spellengine.util.config.MagicConfig;
 import me.afterchange.spellengine.spells.InstantSpell;
 
 public class HelloWorldSpell extends InstantSpell {
@@ -129,10 +145,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.LivingEntity;
 
 import me.afterchange.spellengine.PostCastAction;
-import me.afterchange.spellengine.util.SpellData;
-import me.afterchange.spellengine.util.CastResult;
-import me.afterchange.spellengine.util.TargetInfo;
-import me.afterchange.spellengine.util.MagicConfig;
+import me.afterchange.spellengine.SpellData;
+import me.afterchange.spellengine.CastResult;
+import me.afterchange.spellengine.util.entity.TargetInfo;
+import me.afterchange.spellengine.util.config.MagicConfig;
 import me.afterchange.spellengine.spells.TargetedSpell;
 import me.afterchange.spellengine.spells.TargetedEntitySpell;
 
@@ -180,9 +196,9 @@ package com.example.instant;
 import org.bukkit.entity.Player;
 
 import me.afterchange.spellengine.PostCastAction;
-import me.afterchange.spellengine.util.CastResult;
-import me.afterchange.spellengine.util.SpellData;
-import me.afterchange.spellengine.util.MagicConfig;
+import me.afterchange.spellengine.CastResult;
+import me.afterchange.spellengine.SpellData;
+import me.afterchange.spellengine.util.config.MagicConfig;
 import me.afterchange.spellengine.spells.InstantSpell;
 
 public class RollDiceSpell extends InstantSpell {
@@ -278,14 +294,14 @@ public void onConditionLoad(ConditionsLoadingEvent event) {
 
 # Custom No Magic Zone types:
 
-A class extending `NoMagicZone` can be added to the no magic zone `type` list. The class must be annotated with `@Name` holding its name, and may be annotated with `@DependsOn` listing required plugins that need to be loaded before the zone is:
+A class extending `NoMagicZone` can be added to the no magic zone `type` list, from `NoMagicZonesLoadingEvent` (since 2.0.0), fired on each load before `zones.yml` is read. The class must be annotated with `@Name` holding its name, and may be annotated with `@DependsOn` listing required plugins that need to be loaded before the zone is:
 ```java
 @Name("cuboid")
 public class NoMagicZoneCuboid extends NoMagicZone { . . . }
 . . .
 @EventHandler
-public void onLoading(SpellEngineLoadingEvent event) {
-	SpellEngine.getNoMagicZoneManager().addZoneType(NoMagicZoneCuboid.class);
+public void onZonesLoading(NoMagicZonesLoadingEvent event) {
+	event.getZoneManager().addZoneType(NoMagicZoneCuboid.class);
 }
 ```
 
