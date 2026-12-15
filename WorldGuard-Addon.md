@@ -2,6 +2,8 @@
 
 **SpellEngineWorldGuard** (`SpellEngineWorldGuard-<version>.jar`) adds [WorldGuard](https://enginehub.org/worldguard) region flags to allow or block spells.
 
+Since 2.0.0 it also provides the WorldGuard [conditions](Modifiers) ([`inregion`](Condition-In-Region), [`worldguardbooleanflag`](Condition-World-Guard-Boolean-Flag), [`worldguardmembership`](Condition-World-Guard-Membership), [`worldguardstateflag`](Condition-World-Guard-State-Flag)) and the [`worldguard` no-magic zone type](No-Magic-Zones). Before 2.0.0 they were part of the main plugin.
+
 It requires SpellEngine and WorldGuard. Its configuration is in `plugins/SpellEngineWorldGuard/config.yml`.
 
 A blocked spell behaves like a spell cast in a [No Magic Zone](No-Magic-Zones): it fails, no cooldown is applied and no reagents are taken.

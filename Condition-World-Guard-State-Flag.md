@@ -1,6 +1,9 @@
-[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/core/src/main/java/me/afterchange/spellengine/castmodifiers/conditions/WorldGuardStateFlagCondition.java)
+[Source Code](https://github.com/official-afterchange/SpellEngine/tree/main/worldguard/src/main/java/me/afterchange/spellengine/worldguard/conditions/WorldGuardStateFlagCondition.java)
 
 [Modifier](Modifiers) condition: `worldguardstateflag`
+
+> [!IMPORTANT]
+> Requires [**WorldGuard**](https://dev.bukkit.org/projects/worldguard) and the [WorldGuard addon](WorldGuard-Addon) (`SpellEngineWorldGuard`, since 2.0.0).
 
 
 

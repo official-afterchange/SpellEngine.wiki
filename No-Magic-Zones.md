@@ -37,7 +37,7 @@ Steps done:
 ### `worldguard`:
 
 > [!IMPORTANT]
-> Requires [**WorldGuard**](https://dev.bukkit.org/projects/worldguard).
+> Requires [**WorldGuard**](https://dev.bukkit.org/projects/worldguard) and the [WorldGuard addon](WorldGuard-Addon) (`SpellEngineWorldGuard`, since 2.0.0).
 
 | Option | Description | Type |
 |:-------|:------------|:----:|
