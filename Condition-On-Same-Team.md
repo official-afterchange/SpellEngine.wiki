@@ -18,6 +18,8 @@
 Passes if the player is in the same scoreboard team as the targeted player.
 
 
+For the teams of the [Teams addon](Teams-Addon), use [`sameteam`](Condition-Same-Team).
+
 ## [String Format](Modifiers#string-format-condition) Options:
 
 ```yml

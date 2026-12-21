@@ -17,7 +17,7 @@
 
 
 ## Addons:
-- [[Teams Addon]] - friendly fire and targeting rules between teams.
+- [[Teams Addon]] - teams for spells: friendly fire, allies, join and leave commands, and team conditions.
 - [[WorldGuard Addon]] - WorldGuard region flags to allow or block spells.
 
 

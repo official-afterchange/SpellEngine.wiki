@@ -18,6 +18,8 @@
 Passes if the player is in the scoreboard team.
 
 
+For the teams of the [Teams addon](Teams-Addon), use [`inteam`](Condition-In-Team).
+
 ## [String Format](Modifiers#string-format-condition) Options:
 
 ```yml
