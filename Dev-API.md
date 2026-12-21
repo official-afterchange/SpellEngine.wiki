@@ -10,6 +10,7 @@ Jump to a section:
 * [Expressions](#expressions)
 * [Custom modifier **conditions**, passive **listeners**, **variables**, and **spell effects**](#spell-addons)
 * [Custom **No Magic Zone** types](#custom-no-magic-zone-types)
+* [Migrating to **3.0.0**](#migrating-to-300)
 * [Migrating to **2.0.0**](#migrating-to-200)
 * [Custom **CleanseSpell** cleansers](#custom-cleansers)
 * [Custom **MobGoalEditSpell** goals](#custom-mob-goals)
@@ -24,7 +25,7 @@ From 1.0, SpellEngine follows semantic versioning for its API: a minor or patch 
 The API is what this page documents, and the public classes they rely on:
 - the base classes and interfaces of spells (`Spell`, `InstantSpell`, `TargetedSpell`, `BuffSpell`, `PassiveSpell`, `TargetedEntitySpell`, `TargetedLocationSpell`...), conditions (`Condition`), passive listeners (`PassiveListener`), spell effects (`SpellEffect`), variables (`Variable`), no magic zones (`NoMagicZone`), cleansers and mob goals;
 - the events in `me.afterchange.spellengine.events`;
-- the static accessors of `SpellEngine` and what they return: the managers, `SpellEngine.getSettings()` (the options of `general.yml`, a `GeneralSettings`) and `SpellEngine.getSpellRegistry()` (the loaded spells, a `SpellRegistry`);
+- `SpellEngine.services()` and what it gives (since 3.0.0): the managers, `getSettings()` (the options of `general.yml`, a `GeneralSettings`) and `getSpellRegistry()` (the loaded spells, a `SpellRegistry`);
 - `SpellData`, `CastResult`, `SpellFilter`, `SpellReagents` and `SpellCooldowns` in `me.afterchange.spellengine`;
 - `MagicScheduler` (tasks) and `ErrorReporter` (errors) in `me.afterchange.spellengine.runtime`;
 - the utilities in `me.afterchange.spellengine.util` and its packages by topic: `util.text` (`MessageUtil`, `ComponentUtil`...), `util.item`, `util.entity` (`TargetInfo`, `MobUtil`, `PlayerUtil`...), `util.world`, `util.config` (`ConfigData`, `MagicConfig`, `@Name`, `@DependsOn`...);
@@ -36,7 +37,35 @@ Packages and classes annotated `@ApiStatus.Internal` are not part of the API and
 
 
 
+# Migrating to 3.0.0:
+
+3.0.0 moved what a load of SpellEngine makes into a `SpellEngineServices`, and removed the static getters of `SpellEngine`. The [changelog](https://github.com/official-afterchange/SpellEngine/blob/main/CHANGELOG.md#300---2026-12-21) lists every change; the main ones:
+- The options of `general.yml`, the spells, the spellbooks and the managers are on `SpellEngine.services()`, with the same names: `SpellEngine.getSettings()` becomes `SpellEngine.services().getSettings()`, `SpellEngine.getConditionManager()` becomes `SpellEngine.services().getConditionManager()`, and so on for `getSpellbook(...)`, `getManaHandler()`, `getVariableManager()`, `getBuffManager()`, `getPassiveManager()`, `getCleanserManager()`, `getCustomGoalsManager()`...
+- In a spell, a condition, a passive listener, a spell effect, a variable or a subspell, use its `services` field: the services of the load it was made in.
+- `SpellEngine.spells()`, `getSpellByInternalName(...)`, `getSpellByInGameName(...)` and `getSpellByName(...)` are `getSpells()`, `getByInternalName(...)`, `getByInGameName(...)` and `getByName(...)` of `SpellEngine.services().getSpellRegistry()`.
+- `SpellEngine.log(...)`, `error(...)` and `debug(...)` moved to `MagicLog` (`me.afterchange.spellengine.runtime`), `SpellEngine.registerEvents(...)` to `MagicEvents.register(...)`.
+- The public field `SpellEngine.plugin` is private: use `SpellEngine.getInstance()`.
+- Each load makes new services: do not keep them, or what they give, across a `/se reload`. Get them again from `SpellEngine.services()`, or listen to `SpellEngineLoadedEvent`.
+
+```java
+// 2.0.0
+double radius = SpellEngine.getSettings().getGlobalRadius();
+Spell spell = SpellEngine.getSpellRegistry().getByInternalName("fireball");
+
+// 3.0.0
+SpellEngineServices services = SpellEngine.services();
+double radius = services.getSettings().getGlobalRadius();
+Spell spell = services.getSpellRegistry().getByInternalName("fireball");
+```
+
+#### [Back to top](#description)
+
+
+
 # Migrating to 2.0.0:
+
+In 3.0.0, the `SpellEngine` getters below moved to `SpellEngine.services()`: see [Migrating to 3.0.0](#migrating-to-300).
+
 
 2.0.0 reorganized the Java API. The [changelog](https://github.com/official-afterchange/SpellEngine/blob/main/CHANGELOG.md) lists every change; the main ones:
 - Classes of `me.afterchange.spellengine.util` moved to packages by topic (`SpellData` and `CastResult` to `me.afterchange.spellengine`, `MagicConfig`, `@Name` and `@DependsOn` to `util.config`, `TargetInfo` to `util.entity`...): update your imports.
@@ -51,7 +80,7 @@ Packages and classes annotated `@ApiStatus.Internal` are not part of the API and
 
 # Adding the dependency
 
-SpellEngine is available through [JitPack](https://jitpack.io/#official-afterchange/SpellEngine). Use a release tag as version (such as `2.0.0`, listed on the [releases page](https://github.com/official-afterchange/SpellEngine/releases)), or `main-SNAPSHOT` for the latest commit. Add it as a compile-only dependency, next to the Paper API: the server provides SpellEngine at runtime. Your plugin must `depend` or `softdepend` on `SpellEngine` in its `plugin.yml`.
+SpellEngine is available through [JitPack](https://jitpack.io/#official-afterchange/SpellEngine). Use a release tag as version (such as `3.0.0`, listed on the [releases page](https://github.com/official-afterchange/SpellEngine/releases)), or `main-SNAPSHOT` for the latest commit. Add it as a compile-only dependency, next to the Paper API: the server provides SpellEngine at runtime. Your plugin must `depend` or `softdepend` on `SpellEngine` in its `plugin.yml`.
 
 The artifact is the jar servers install: SpellEngine's own dependencies (EffectLib, cloud...) are inside it, relocated under `me.afterchange.spellengine.shaded`, so it brings no other dependency.
 
@@ -63,7 +92,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.github.official-afterchange:SpellEngine:2.0.0")
+    compileOnly("com.github.official-afterchange:SpellEngine:3.0.0")
 }
 ```
 
@@ -81,7 +110,7 @@ dependencies {
 <dependency>
     <groupId>com.github.official-afterchange</groupId>
     <artifactId>SpellEngine</artifactId>
-    <version>2.0.0</version>
+    <version>3.0.0</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -278,14 +307,14 @@ public CastResult cast(SpellData data) {
 * If you would like to add these features, you can use the API from your custom plugin. However, if you don't want to add a separate plugin, you could utilise a custom spell class to achieve this.
 * The plugin must depend or soft depend on `SpellEngine`.
 * Annotate your class with `@Name` holding its config name. You can also annotate it with `@DependsOn`, passing a plugin or an array of plugins required to be enabled before this addon is loaded.
-* Create an event handler for the module you want to add, then add it through its manager there. The events are: `ConditionsLoadingEvent`, `PassiveListenersLoadingEvent`, `VariablesLoadingEvent`, and `SpellEffectsLoadingEvent`. You can fetch the specific manager from static methods in the `SpellEngine` class or from the event getters.
+* Create an event handler for the module you want to add, then add it through its manager there. The events are: `ConditionsLoadingEvent`, `PassiveListenersLoadingEvent`, `VariablesLoadingEvent`, and `SpellEffectsLoadingEvent`. You can fetch the specific manager from the event getters, or from `SpellEngine.services()`.
 ```java
 @Name("always")
 public class AlwaysCondition extends Condition { . . . }
 . . .
 @EventHandler
 public void onConditionLoad(ConditionsLoadingEvent event) {
-	SpellEngine.getConditionManager().addCondition(AlwaysCondition.class);
+	event.getConditionManager().addCondition(AlwaysCondition.class);
 }
 ```
 
@@ -317,7 +346,7 @@ Registering custom cleansers for the [Cleanse Spell](CleanseSpell) to list under
 ```java
 @EventHandler
 public void onLoading(SpellEngineLoadingEvent event) {
-	SpellEngine.getCleanserManager().addCleanser(/* <Class which extends Cleanser>*/);
+	SpellEngine.services().getCleanserManager().addCleanser(/* <Class which extends Cleanser>*/);
 }
 ```
 
@@ -332,7 +361,7 @@ You can find some examples of how to implement a mob goal [here](https://github.
 ```java
 @EventHandler
 public void onLoading(SpellEngineLoadingEvent event) {
-	SpellEngine.getCustomGoalsManager().addGoal(/* <Class which extends CustomGoal>*/);
+	SpellEngine.services().getCustomGoalsManager().addGoal(/* <Class which extends CustomGoal>*/);
 }
 ```
 
