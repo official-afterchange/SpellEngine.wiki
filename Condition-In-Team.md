@@ -3,7 +3,7 @@
 [Modifier](Modifiers) condition: `inteam`
 
 > [!IMPORTANT]
-> Requires the [Teams addon](Teams-Addon) (`SpellEngineTeams`, since 2.1.0).
+> Requires the [Teams addon](Teams-Addon) (`SpellEngineTeams`, since 3.0.0).
 
 
 

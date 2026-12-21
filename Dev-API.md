@@ -13,6 +13,7 @@ Jump to a section:
 * [Migrating to **2.0.0**](#migrating-to-200)
 * [Custom **CleanseSpell** cleansers](#custom-cleansers)
 * [Custom **MobGoalEditSpell** goals](#custom-mob-goals)
+* [The **Teams addon**](#teams-addon)
 
 
 
@@ -334,5 +335,37 @@ public void onLoading(SpellEngineLoadingEvent event) {
 	SpellEngine.getCustomGoalsManager().addGoal(/* <Class which extends CustomGoal>*/);
 }
 ```
+
+#### [Back to top](#description)
+
+
+
+# Teams addon:
+
+Since 3.0.0, the [Teams addon](Teams-Addon) (`SpellEngineTeams`) has an API, in the `me.afterchange.spellengine.teams` package. Add `depend: [SpellEngineTeams]` (or `softdepend`) to your `plugin.yml`, and compile against the `SpellEngineTeams` jar.
+
+`SpellEngineTeams.teams()` gives the `TeamManager`:
+
+```java
+TeamManager teams = SpellEngineTeams.teams();
+
+Team team = teams.getTeam(player);                    // null if the player is in no team (mobs never are)
+Relation relation = teams.getRelation(caster, target); // NONE, TEAMMATE, ALLY or ENEMY
+boolean blocked = teams.isBlocked(caster, target, spell.isBeneficial());
+
+Team red = teams.getTeam("red");
+boolean changed = teams.setTeam(player.getUniqueId(), red); // null takes the player out; false if cancelled
+```
+
+`TeamChangeEvent` is called before a player joins, leaves or changes team, with `getOldTeam()`, `getNewTeam()` (null for no team) and `getCause()`: `JOIN`, `LEAVE`, `ADD`, `REMOVE` (the commands), `DELETE` (the team was deleted) or `PLUGIN` (`setTeam(...)`). Cancelling it keeps the player in their team, except for `DELETE` (`isCancellable()` is false). `getPlayer()` is an `OfflinePlayer`, since admins can add players who are offline.
+
+```java
+@EventHandler
+public void onTeamChange(TeamChangeEvent event) {
+	if (event.getCause() == TeamChangeEvent.Cause.JOIN && inCombat(event.getPlayer())) event.setCancelled(true);
+}
+```
+
+The command tells the player when the change is cancelled. Teams are changed with the [commands](Teams-Addon#commands), or in `config.yml`.
 
 #### [Back to top](#description)

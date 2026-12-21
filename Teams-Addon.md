@@ -5,7 +5,7 @@
 It requires SpellEngine. Its configuration is in `plugins/SpellEngineTeams/config.yml`, and the team of each player in `plugins/SpellEngineTeams/members.yml`.
 
 > [!IMPORTANT]
-> Since 2.1.0 the addon was rewritten. Players are no longer put in a team by a permission: they join one with [`/seteams join`](#commands), or an admin puts them in one with `/seteams add`. The options `use-cache`, `clear-cache-on-death`, `permission`, `can-target` and `cant-target` are gone, and [`allies`](#team-options) replaces the last two. An old config has to be written again.
+> Since 3.0.0 the addon was rewritten. Players are no longer put in a team by a permission: they join one with [`/seteams join`](#commands), or an admin puts them in one with `/seteams add`. The options `use-cache`, `clear-cache-on-death`, `permission`, `can-target` and `cant-target` are gone, and [`allies`](#team-options) replaces the last two. An old config has to be written again.
 
 The rules only apply to SpellEngine spells. The rest of the PvP (melee, arrows...) is not changed.
 
@@ -35,9 +35,10 @@ The rules are checked each time a spell picks a target:
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `teams` | Config section of teams, keyed by team name. | Config Section | |
+| `change-cooldown` | In seconds, how long a player waits after joining or leaving a team before they can `/seteams join` one again, so they cannot switch to the enemy team in the middle of a fight. `0` turns it off. Admins (`spellengineteams.manage`) and `/seteams add` are not held by it. It starts over when the server restarts. | Integer | `60` |
 | `messages` | The messages of the addon, in [MiniMessage](https://docs.advntr.dev/minimessage/format.html) format. An empty message is not sent. The defaults are in the `config.yml` of the jar. | Config Section | |
 
-A team name uses only `a-z`, `0-9`, `_` and `-`, at most 32 characters. A team with another name is skipped, with a warning in the console.
+A team name uses only `a-z`, `0-9`, `_` and `-`, at most 32 characters, and ignores case. A team with another name, or with the name of a team above it (`Red` after `red`), is skipped, with a warning in the console.
 
 The [commands](#commands) that change teams save `config.yml` at once. After editing the file by hand, run `/seteams reload`.
 
@@ -78,6 +79,8 @@ teams:
     blue:
         display-name: "<blue>Blue"
         friendly-fire: true
+
+change-cooldown: 60
 ```
 
 Here red and orange are allies: their harmful spells spare each other, and they can heal each other. Blue players can hit each other, and nobody outside blue can heal them. Players can join red and orange themselves. Only players with `spellengineteams.join.blue` (or an admin, with `/seteams add`) can put someone in blue.
@@ -103,7 +106,7 @@ Only the messages that are written replace the default ones. Most messages take 
 |:--------|:------------|:--------------------:|
 | `/seteams list` | Lists the teams, with their number of members. | `spellengineteams.use` (everyone) |
 | `/seteams info <team>` | Shows the settings, the allies and the members of a team. | `spellengineteams.use` (everyone) |
-| `/seteams join <team>` | Joins an `open` team, or a team you have `spellengineteams.join.<team>` for. It leaves your current team. | `spellengineteams.use` (everyone) |
+| `/seteams join <team>` | Joins an `open` team, or a team you have `spellengineteams.join.<team>` for. It leaves your current team. After a change of team, you wait [`change-cooldown`](#configuration) before you can join one again. | `spellengineteams.use` (everyone) |
 | `/seteams leave` | Leaves your team. | `spellengineteams.use` (everyone) |
 | `/seteams create <team> [display name]` | Creates a team. | `spellengineteams.manage` (OP) |
 | `/seteams delete <team>` | Deletes a team, takes its members out and ends its alliances. | `spellengineteams.manage` (OP) |
@@ -144,3 +147,9 @@ target-modifiers:
 ```
 
 They are the teams of this addon. For the scoreboard teams of Minecraft (`/team`), use [`onteam`](Condition-On-Team) and [`onsameteam`](Condition-On-Same-Team).
+
+
+
+# For developers:
+
+Other plugins can read the teams and react to changes of team: see [Teams addon](Dev-API#teams-addon) in the Dev API.
