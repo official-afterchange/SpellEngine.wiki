@@ -6,6 +6,7 @@
 
 
 ## Where to start:
+- New to SpellEngine? Follow [[Getting Started]]: from installing it to your first spell.
 - SpellEngine is configured in [[YAML\|YAML-Guide]].
 - Spell files are files in the plugin folder (`plugins/SpellEngine/`) that start with `spell` and end with `.yml`. You can name your own spell files like that or edit the default spells that are created when you first install SpellEngine - the ones saved in `spells-regular.yml`.
 - You can look at the complete [[Spell List]].

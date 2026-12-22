@@ -1,5 +1,6 @@
 # General Links:
 * [Main Page](https://github.com/official-afterchange/SpellEngine/wiki)
+* [[Getting Started]]
 * [[YAML Guide]]
 * [[General Configuration]]
 * [[Mana Configuration]]
