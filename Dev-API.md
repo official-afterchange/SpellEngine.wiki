@@ -10,6 +10,7 @@ Jump to a section:
 * [Expressions](#expressions)
 * [Custom modifier **conditions**, passive **listeners**, **variables**, and **spell effects**](#spell-addons)
 * [Custom **No Magic Zone** types](#custom-no-magic-zone-types)
+* [Migrating to **4.0.0**](#migrating-to-400)
 * [Migrating to **3.0.0**](#migrating-to-300)
 * [Migrating to **2.0.0**](#migrating-to-200)
 * [Custom **CleanseSpell** cleansers](#custom-cleansers)
@@ -32,6 +33,22 @@ The API is what this page documents, and the public classes they rely on:
 - the mana system (`ManaHandler`) and spellbook storage (`StorageHandler`, `AsyncStorageHandler`, `SpellbookData`).
 
 Packages and classes annotated `@ApiStatus.Internal` are not part of the API and may change in any version: the commands, SpellEngine's own listeners, handlers, the access to server internals (`volatilecode`), generated parsers, trackers and the storage implementations. Your IDE flags their use.
+
+#### [Back to top](#description)
+
+
+
+# Migrating to 4.0.0:
+
+4.0.0 changes two methods, so an addon compiled against 3.0.0 that calls them has to be compiled again. The [changelog](https://github.com/official-afterchange/SpellEngine/blob/main/CHANGELOG.md#400---2026-12-22) lists every change.
+- `SteedSpell.getMounted()` maps each player's UUID to the UUID of their steed, instead of its entity id: find the steed with `Bukkit.getEntity(uuid)`.
+- `SpellEngine.load()` returns `false` when the load failed (an error in the configuration files, or no spell), which the log explains.
+
+New in 4.0.0, `Spell.renamedOption(option, oldOption)` reads an option renamed in your spell under its old name too, with a deprecation notice in the log at load:
+
+```java
+radius = getConfigDataInt(renamedOption("vertical-radius", "vert-radius"), 3);
+```
 
 #### [Back to top](#description)
 
@@ -80,7 +97,7 @@ In 3.0.0, the `SpellEngine` getters below moved to `SpellEngine.services()`: see
 
 # Adding the dependency
 
-SpellEngine is available through [JitPack](https://jitpack.io/#official-afterchange/SpellEngine). Use a release tag as version (such as `3.0.0`, listed on the [releases page](https://github.com/official-afterchange/SpellEngine/releases)), or `main-SNAPSHOT` for the latest commit. Add it as a compile-only dependency, next to the Paper API: the server provides SpellEngine at runtime. Your plugin must `depend` or `softdepend` on `SpellEngine` in its `plugin.yml`.
+SpellEngine is available through [JitPack](https://jitpack.io/#official-afterchange/SpellEngine). Use a release tag as version (such as `4.0.0`, listed on the [releases page](https://github.com/official-afterchange/SpellEngine/releases)), or `main-SNAPSHOT` for the latest commit. Add it as a compile-only dependency, next to the Paper API: the server provides SpellEngine at runtime. Your plugin must `depend` or `softdepend` on `SpellEngine` in its `plugin.yml`.
 
 The artifact is the jar servers install: SpellEngine's own dependencies (EffectLib, cloud...) are inside it, relocated under `me.afterchange.spellengine.shaded`, so it brings no other dependency.
 
@@ -92,7 +109,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("com.github.official-afterchange:SpellEngine:3.0.0")
+    compileOnly("com.github.official-afterchange:SpellEngine:4.0.0")
 }
 ```
 
@@ -110,7 +127,7 @@ dependencies {
 <dependency>
     <groupId>com.github.official-afterchange</groupId>
     <artifactId>SpellEngine</artifactId>
-    <version>3.0.0</version>
+    <version>4.0.0</version>
     <scope>provided</scope>
 </dependency>
 ```
