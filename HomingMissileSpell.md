@@ -43,6 +43,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `hit-ground` | Whether the missile should cast `spell-on-hit-ground` upon running into the ground. Without `stop-on-hit-ground`, it casts it once each time the missile gets in the ground. | Boolean | `false` | `true` |
 | `hit-air-during` | Whether the missile should trigger the spell all the way it travels. | Boolean | `false` | `true` |
 | `stop-on-hit-ground` | Whether the missile should stop upon hitting the ground. If this is false, it will pass through the ground and will not stop unless `max-duration` is set. | Boolean | `false` | `true` |
+| `stop-on-hit-target` | Whether the missile stops when it hits its target. If this is false, it keeps going. | Boolean | `true` | `true` |
 | `stop-on-modifier-fail` | Whether the missile should disappear if `homing-modifiers` will fail | Boolean | `true` | `true` |
 | `hit-air-after-duration` | Whether the missile should trigger the spell if it reaches `max-duration` without hitting anything. | Boolean | `false` | `true` |
 | `spell` | The default [sub-spell](Spell-chaining#sub-spells) to cast on hit. Must be a targeted spell that can hit the ground or an entity, depending on how the options above are set up. | String |  | `false` |

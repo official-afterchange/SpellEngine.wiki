@@ -1,3 +1,5 @@
+[Source Code (instant)](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/instant/DummySpell.java) · [Source Code (targeted)](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/targeted/DummySpell.java) · [Source Code (buff)](https://github.com/official-afterchange/SpellEngine/blob/main/core/src/main/java/me/afterchange/spellengine/spells/buff/DummySpell.java)
+
 # Description
 
 These spells have no exclusive configuration options but can be used in a variety of ways because of that (E.g. using the `instant_dummy` spell to change [[variables]]).

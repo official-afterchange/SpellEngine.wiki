@@ -55,6 +55,9 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `follow-speed` | The speed at which the minion will run to the caster when it reaches `max-distance`. | Double | `1` | `false` |
 | `max-distance` | The maximum distance the minion can be from the caster before running to them. | Double | `30` | `false` |
 | `power-affects-health` | Whether to let spell power influence the health option. | Boolean | `true` |     |
+| `teleport-if-far` | Whether the minion is teleported to its owner when it is farther than `teleport-distance`, or cannot find a path to follow them. | Boolean | `false` | `false` |
+| `teleport-distance` | Distance from its owner beyond which the minion is teleported to them, with `teleport-if-far`. | Double | `12` | `false` |
+| `teleport-max-distance` | Beyond this distance, or in another world, the minion is not teleported. `0` means no limit: the minion is teleported from any distance, also from another world. | Double | `0` | `false` |
 | `power-health-factor` | The factor of which to change the mob's health based on spell power. | Double | `1` | `true` |
 | `max-health` | The maximum health the minion is able to have. | Double | `20` | `true` |
 | `health` | The beginning health of the mob on spawning. | Double | `20` | `true` |

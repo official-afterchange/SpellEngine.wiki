@@ -51,6 +51,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `use-target-variables-instead` | If `do-variable-replacement` and `require-player-target` are set to true, it will parse the targeted player's variable values for the `%var` parameter. | Boolean | `false` | `true` |
 | `str-blocked-output` | Sent to the player once the commands have run, when `block-chat-output` is on. Nothing is sent if it is empty. | String |  | `false` |
 | `str-cant-use-command` | The message sent when the player attempts to execute a command from `command-to-block`. | [Rich Text](Expression#rich-text) | `"&4You don't have permission to do that."` | `true` |
+| `str-no-target` | Sent to the caster when the spell finds no target. Unlike most spells, it has a default. | [Rich Text](Expression#rich-text) | `"No target found."` | `false` |
 
 
 ## Additional Placeholders:

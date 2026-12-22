@@ -29,7 +29,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | Option | Description | Type | Default | Supports expressions |
 |:------:|:------------|:----:|:-------:|:--------------------:|
 | `custom-name` | Name that displays above the cloud. | [Rich Text](Expression#rich-text) |  | `true` |
-| `particle-name` | [Particle](Registry#particle) used to make the cloud. | String | `"poof"` | `true` |
+| `particle-name` | [Particle](Registry#particle) used to make the cloud. `particle` also works. | String | `"poof"` | `true` |
 | `wait-time-ticks` | Defines the wait time before the cloud is applied. During this time, the particles only spawn at the center of the cloud. | Integer | `10` | `true` |
 | `duration-ticks` | Defines the maximum cloud age after `wait-time-ticks`. | Integer | `60` | `true` |
 | `duration-ticks-on-use` | Defines the number of ticks the duration of the cloud is reduced when the potion effects are applied. | Integer | `0` | `true` |
@@ -39,6 +39,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `radius-per-tick` | Defines the amount the radius changes per tick. Normally negative. | Float | `0` | `true` |
 | `remove-cloud` | Allows you to remove spawned clouds during plugin reload. | Boolean | `false` | `false` |
 | `use-gravity` | Defines whether the cloud should respect gravity. | Boolean | `false` | `true` |
+| `relative-offset` | Offset of the cloud from the target location, relative to the direction it faces. | [Vector](Other-Data-Types#vector) | `0,0.5,0` | Depends on vector format. |
 | `can-target-entities` | Defines whether the spell should only spawn on a targeted entity. This is checked before `can-target-location`. | Boolean | `true` | `true` |
 | `can-target-location` | Defines whether this spell should only spawn on a [targeted location](Spell-Configuration#block-target). This is checked after `can-target-entities`. | Boolean | `true` | `true` |
 | `potion-effects` | Potion effects applied to entities inside the cloud. | [[Potion Effect List]] | | `true` |

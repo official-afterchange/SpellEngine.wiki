@@ -29,6 +29,7 @@ A targeted spell that changes the target's tempo for a while: with multipliers b
 
 - **Movement**: the `movement_speed` attribute is multiplied by `speed-multiplier`.
 - **Jumps**: `jump_strength` is multiplied by `jump-multiplier` and `gravity` by its square, so a jump keeps its height but takes longer (below `1`, slow motion) or shorter (above `1`, fast motion). Falls follow the same tempo. With `0`, the target cannot jump and gravity is not changed.
+- **Attacks**: a player's `attack_speed` is multiplied by `attack-speed-multiplier`, so their attacks recharge slower or faster. Mobs keep their attack rhythm.
 - **Camera**: not changed. The client turns it from the mouse, so a plugin can only pull it back after the fact, which shakes the view.
 
 The attribute changes are transient modifiers: they are never saved with the entity, so the change never stays after a logout, a restart or a crash. Casting the spell again on the same target starts it over with the new values. Different `TempoSpell` spells multiply each other.
@@ -44,6 +45,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `duration` | Duration of the change, in ticks. | Integer | `100` | `true` |
 | `speed-multiplier` | Multiplies the movement speed: below `1` slower, above `1` faster. `1` does not change it. | Double | `0.4` | `true` |
 | `jump-multiplier` | Tempo of the jumps (same height): jump strength times this value, gravity times its square. Below `1` slow motion, above `1` fast motion, `1` unchanged, `0` prevents jumping. | Double | `0.5` | `true` |
+| `attack-speed-multiplier` | Multiplies how fast a player's attacks recharge: below `1` slower, above `1` faster. `1` does not change it. Mobs keep their attack rhythm. | Double | `1` | `true` |
 | `power-affects-duration` | Whether the spell's power multiplies the duration. | Boolean | `true` | `true` |
 
 

@@ -30,7 +30,11 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description |
 |:-------|:-----------:|
 | `variable-world` | **String [Variable](Variables)** name |
-| `variable-[x,y,z,yaw,pitch]` | **Numeric/String [Variable](Variables)** name |
+| `variable-x` | **Numeric/String [Variable](Variables)** name |
+| `variable-y` | **Numeric/String [Variable](Variables)** name |
+| `variable-z` | **Numeric/String [Variable](Variables)** name |
+| `variable-yaw` | **Numeric/String [Variable](Variables)** name |
+| `variable-pitch` | **Numeric/String [Variable](Variables)** name |
 
 
 

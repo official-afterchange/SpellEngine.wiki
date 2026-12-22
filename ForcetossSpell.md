@@ -29,6 +29,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `damage` | Defines the damage. | Integer | `0` |
+| `power-affects-damage` | Whether the spell's power multiplies the damage. | Boolean | `true` |
 | `vertical-force` | Defines the vertical force. | Float | `10` |
 | `horizontal-force` | Defines horizontal force. | Float | `20` |
 | `rotation` | Defines the degrees to rotate the target. | Float | `0` |

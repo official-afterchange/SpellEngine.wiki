@@ -49,6 +49,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `retarget-range` | When the mob's target dies, range in which it looks for a new target. | Double | `50` | `true` |
 | `location` | Location where the mob should be spawned. May be: `casteroffset:<y>`, `offset:<y>`, `caster`, `target`, `focus` (for a target location spell, the location will be the target), or `random` (will spawn the mob randomly in a radius determined by spell power). | String | `target` | `true` |
 | `nameplate-text` | Custom name shown above the entity. | [Rich Text](Expression#rich-text) |  | `true` |
+| `set-owner` | Whether the caster becomes the owner of a tamed entity it spawns (`tamed: true` in its entity data). | Boolean | `true` | `true` |
 | `no-ai` | Whether the entity's AI is turned off. Unlike `remove-ai`, it ignores `add-look-at-player-ai`. | Boolean | `false` |
 | `gravity` | Defines if the mob should obey gravity. | Boolean | `true` | `true` |
 | `remove-ai` | Defines if the mob's ai be removed on spawn. | Boolean | `false` | `true` |

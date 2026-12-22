@@ -52,6 +52,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `use-absolute-cast-location-offset` | Whether or not to use absolute cast position. | Boolean | `false` |
 | `relative-cast-position-offset` | The offset of the fireball relative to the caster. | [Vector](Other-Data-Types#vector) |  |
 | `absolute-cast-position-offset` | Absolute offset of the fireball from the caster. | [Vector](Other-Data-Types#vector) |  |
+| `do-offset-targeting-corrections` | When the cast position is offset and the fireball has a target, whether it is aimed from its offset position at the target. | Boolean | `true` |
 
 
 

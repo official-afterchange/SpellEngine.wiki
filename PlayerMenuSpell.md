@@ -43,6 +43,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `skull-lore` | Lore of the player heads. | List of [Rich Text](Expression#rich-text) |  | `true` |
 | `delay` | Delay in server ticks. | Integer | `1` | `true` |
 | `radius` | When set to 0, shows all online players, otherwise all in radius. | Double | `0` | `true` |
+| `add-opener` | Whether the player who opens the menu is listed in it too. | Boolean | `false` | `true` |
+| `cast-spells-on-target` | If `true`, the click sub-spells target the selected player. If `false`, they are cast like a spell of the player who opened the menu, without that target. | Boolean | `true` | `true` |
 | `stay-open` | When a player is selected in the menu, this defines if the menu should close. | Boolean | `false` | `true` |
 | `spell-range` | [Sub-spell](Spell-chaining#sub-spells) casted if selected player is out of range. | String |  | `false` |
 | `spell-on-left` | [Sub-spell](Spell-chaining#sub-spells) casted when skull is left-clicked. If they are targeted spells, they will target the selected player. Otherwise, they'll be cast normally. | String |  | `false` |
@@ -50,6 +52,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `spell-on-right` | Same as above, but for right-click. | String |  | `false` |
 | `spell-on-sneak-left` | Same as above, but for sneak left click. | String |  | `false` |
 | `spell-on-sneak-right` | Same as above, but for sneak right click. | String |  | `false` |
+| `spell-on-drop` | Same as above, but for the drop key (`Q`). | String |  | `false` |
+| `spell-on-swap` | Same as above, but for the swap hands key (`F`). | String |  | `false` |
 | `spell-drop` | Same as above, but for when the item is dropped with the drop key. | String | | `false` |
 | `spell-swap` | Same as above, but for when the item is swapped offhand with the swap key. | String | | `false` |
 | `player-modifiers` | If these [[modifiers]] don't pass, the player won't be shown in the menu. | String List |  | `false` |

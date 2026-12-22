@@ -16,11 +16,11 @@ This spell lists the player's known spells, which may be filtered with options. 
 
 Some of these options support dynamic values through [numeric](Expression#function) or [string](Expression#string) expressions.
 
-| Option | Type | Default | Supports expressions |
-|:-------|:----:|:-------:|:--------------------:|
-| `spells-to-hide` | String List |  | `false` |
-| `reload-granted-spells` | Boolean | `true` | `true` |
-| `only-show-castable-spells` | Boolean | `false` | `true` |
-| `str-prefix` | [Rich Text](Expression#rich-text) | `"Known spells:"` | `true` |
-| `str-no-spells` | [Rich Text](Expression#rich-text) | `"You do not know any spells."` | `true` |
-| `filter` | [Spell Filter Config](Spell-Filter#config) and, [Spell Filter String](Spell-Filter#string) | | `false` |
+| Option | Description | Type | Default | Supports expressions |
+|:-------|:------------|:----:|:-------:|:--------------------:|
+| `spells-to-hide` | Internal names of spells never listed. | String List |  | `false` |
+| `reload-granted-spells` | Whether the player gets the spells they are granted (by permission or `always-granted`) before the list is made. | Boolean | `true` | `true` |
+| `only-show-castable-spells` | Whether only the spells the player can cast are listed: passive spells and spells they cannot cast are left out. | Boolean | `false` | `true` |
+| `str-prefix` | Shown before the spell names. | [Rich Text](Expression#rich-text) | `"Known spells:"` | `false` |
+| `str-no-spells` | Sent when there is no spell to list. | [Rich Text](Expression#rich-text) | `"You do not know any spells."` | `true` |
+| `filter` | Which spells are listed. | [Spell Filter Config](Spell-Filter#config) or [Spell Filter String](Spell-Filter#string) |  | `false` |

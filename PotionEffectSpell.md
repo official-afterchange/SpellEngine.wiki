@@ -47,6 +47,7 @@ In this variant only one potion effect can be applied.
 | `strength` | The level of potion to apply. This starts at 0, meaning `strength: 0` will give a level 1 potion effect. `strength: 1` will apply level 2, and so on. | Integer | `0` | `true` |
 | `hidden` | Makes the potion swirls invisible if turned on. | Boolean | `false` | `true` |
 | `ambient` | Makes the potion swirls more translucent if turned on. | Boolean | `false` | `true` |
+| `icon` | Whether the effect shows its icon to the player. | Boolean | `true` | `true` |
 
 Example:
 ```yml
@@ -63,4 +64,4 @@ Potion:
 
 ### Variant 2:
 
-You can alternatively provide a [[Potion Effect List]].
+You can alternatively provide a [[Potion Effect List]] under `potion-effects`.

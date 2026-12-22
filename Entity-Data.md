@@ -569,7 +569,7 @@ See [**Collar Colorable**](#collar-colorable).
 
 | Option | Description | Default |
 |:-------|:------------|:-------:|
-| `anrgy` | Boolean | `false` |
+| `angry` | Boolean | `false` |
 | `variant` | [Wolf Variant](Registry#wolf-variants) |  |
 
 
@@ -579,7 +579,7 @@ Old option names/paths for backward support.
 
 | Option | Description | Default |
 |:-------|:------------|:-------:|
-| `anrgy` | Boolean | `false` |
+| `angry` | Boolean | `false` |
 | `color` | Old name for [**Collar Colorable** entities' `collar-color` option](#collar-colorable) |  |
 | `wolf-variant` | [Wolf Variant](Registry#wolf-variants) |  |
 </details>

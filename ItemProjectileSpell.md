@@ -52,6 +52,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `vertical-hit-radius` | The vertical-hit-radius of the projectile. | Float | `1.5` | `true` |
 | `rotation-offset` | Turns the start location around a specified angle. | Float | `0` | `true` |
 | `stop-on-hit-ground` | Whether the projectile should stop when it hits the ground. | Boolean | `true` | `true` |
+| `stop-on-hit-entity` | Whether the projectile should stop when it hits an entity. | Boolean | `true` | `true` |
+| `check-plugins` | Alerts other plugins about this projectile moving, so that they can stop it. | Boolean | `true` | `true` |
 | `gravity` | Whether or not the item eventually falls to the ground. | Boolean | `true` | `true` |
 | `relative-offset` | Relative offset applied at the start location. | [Vector](Other-Data-Types#vector) | `"0,0,0"` | `true` |
 | `item-name` | Name of the item. | [Rich Text](Expression#rich-text) |  | `true` |

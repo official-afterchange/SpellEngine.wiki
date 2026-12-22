@@ -42,6 +42,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `targeted` | If `true`, depending on `require-entity-target` and `point-blank`, the loop will target an entity or location. If `false`, spells will be cast without an entity or location target. | Boolean | `true` | `true` |
 | `point-blank` | When `true` and `require-entity-target: false`, the spell will be cast on the caster's location. When `false`, the spell will be cast on the [targeted block](Spell-Configuration#block-target). | Boolean | `false` | `true` |
 | `stop-on-fail` | If `true`, if a spell fails to cast, the loop will stop. | Boolean | `false` | `true` |
+| `stop-on-success` | If `true`, the loop stops once a spell casts successfully. | Boolean | `false` | `true` |
 | `only-count-on-success` | If `true`, an iteration of the loop only counts towards `iterations` if all of the subspells in `spells` succeed. | Boolean | `false` | `true` |
 | `pass-targeting` | When `false`, sub-spells will recheck their individual `can-target` lists. | Boolean | `true` | `true` |
 | `cancel-on-death` | If `true`, dying will cancel the loop. Will always cancel if targeting a non-player entity. | Boolean | `false` | `true` |

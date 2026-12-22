@@ -48,6 +48,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `prevent-landing-blocks` | If this is true, blocks will disappear rather than land on the ground. | Boolean | `false` | `false` |
 | `block-types-to-throw` | A list of [block materials](https://jasperlorelai.eu/paperdocs/-/org/bukkit/Material.html) to throw. If this is not defined, it will throw all solid blocks except bedrock. | String |  | `false` |
 | `block-types-to-remove` | A list of [block materials](https://jasperlorelai.eu/paperdocs/-/org/bukkit/Material.html) to remove completely. If this is not defined, it will remove all non-solid blocks. | String |  | `false` |
+| `check-plugins` | When a player casts the spell, whether a block break event is called for each block, so that protection plugins can keep blocks from being destroyed. | Boolean | `true` | `true` |
 
 
 
