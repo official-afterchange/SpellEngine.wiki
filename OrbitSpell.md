@@ -36,7 +36,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 | Option | Description | Type | Default | Supports expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
-| `can-hit` | Target list. | [Valid Target List](Valid-Target-List#mixed) |  | `false` |
+| `can-hit` | What the orbit hits. Without it, the orbit hits what `can-target` allows. | [Valid Target List](Valid-Target-List#mixed) |  | `false` |
 | `max-duration` | Max duration, in seconds, of the orbit. | Double | `20` | `true` |
 | `tick-interval` | Defines how often, in ticks, to play the particle effect and check hitboxes. | Integer | `2` | `true` |
 | `vert-expand-delay` | Defines how often, in ticks, to expand the orbit vertically. (requires `vert-expand-radius`) | Integer | `0` | `true` |

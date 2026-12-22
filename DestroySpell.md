@@ -35,11 +35,11 @@ Some of these options support dynamic values through [numeric](Expression#functi
 
 | Option | Description | Type | Default | Supports Expressions |
 |:-------|:------------|:----:|:-------:|:--------------------:|
-| `vert-radius` | Vertical radius | Integer | `3` | `true` |
-| `horiz-radius` | Horizontal radius | Integer | `3` | `true` |
+| `vertical-radius` | Vertical radius. Its old name, `vert-radius`, still works. | Integer | `3` | `true` |
+| `horizontal-radius` | Horizontal radius. Its old name, `horiz-radius`, still works. | Integer | `3` | `true` |
 | `falling-block-damage` | The amount of damage caused when a falling block lands on a player. | Float | `0` | `true` |
 | `resolve-damage-per-block` | Defines expression evaluation behaviour. | Boolean | `false` | `true` |
-| `falling-block-max-height` | The maximum amount of damage caused. | Integer | `0` | `true` |
+| `falling-block-max-damage` | The maximum damage a falling block deals. `0` means no cap. Its old name, `falling-block-max-height`, still works. | Integer | `0` | `true` |
 | `resolve-max-height-per-block` | Defines expression evaluation behaviour. | Boolean | `false` | `true` |
 | `velocity` | Velocity | Double | `0` | `true` |
 | `resolve-velocity-per-block` | Defines expression evaluation behaviour. | Boolean | `false` | `true` |
@@ -56,8 +56,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 ```yml
 destroy:
     spell-class: ".targeted.DestroySpell"
-    horiz-radius: 3
-    vert-radius: 3
+    horizontal-radius: 3
+    vertical-radius: 3
     velocity: 1
     velocity-type: randomup
 ```

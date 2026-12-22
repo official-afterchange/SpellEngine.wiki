@@ -30,8 +30,8 @@ Some of these options support dynamic values through [numeric](Expression#functi
 |:-------|:------------|:----:|:-------:|:--------------------:|
 | `targeted` | By default this spell targets the caster. Set to true to make it target the targeted entity. | Boolean | `false` | `true` |
 | `override` | Override existing effect type. | Boolean | `false` | `true` |
-| `spell-power-affects-duration` | Whether spell power should affect the duration. | Boolean | `true` | `false` |
-| `spell-power-affects-strength` | Whether spell power should affect the potion strength. | Boolean | `true` | `false` |
+| `power-affects-duration` | Whether spell power should affect the duration. Its old name, `spell-power-affects-duration`, still works. | Boolean | `true` | `false` |
+| `power-affects-strength` | Whether spell power should affect the potion strength. Its old name, `spell-power-affects-strength`, still works. | Boolean | `true` | `false` |
 
 
 ## Potion Effect Options:

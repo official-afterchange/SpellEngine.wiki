@@ -40,7 +40,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `spell` | Defines a sub-spell to cast when a block is successfully found. If the sub-spell supports targeting a location, the block found is supplied as the target. | String | | `false` |
 | `point-blank` | When `true`, the spell will be cast on the caster's location. When `false`, the spell will be cast on the [targeted block](Spell-Configuration#block-target). | Boolean | `false` | `true` |
 | `block-coords` | The blocks scanned when casting the spell are reached by applying an offset to the origin location of the spell. When `block-coords: true`, the origin's coordinates are modified to be block coordinates, eliminating the fractional component of the coordinates. | Boolean | `false` | `true` |
-| `fail-if-not-found` | Whether the spell fails when no matching block is found. | Boolean | `true` | `true` |
+| `fail-if-no-targets` | Whether the spell fails when no matching block is found. Its old name, `fail-if-not-found`, still works. | Boolean | `true` | `true` |
 | `power-affects-radius` | Whether the spell's power multiplies the radius. | Boolean | `true` | `true` |
 | `power-affects-max-blocks` | Whether the spell's power multiplies `max-blocks`. | Boolean | `true` | `true` |
 | `blocks` | When defined, any blocks scanned must match at least one of the block data specified. | [Block data](Other-Data-Types#block-data) String List |  | `false` |

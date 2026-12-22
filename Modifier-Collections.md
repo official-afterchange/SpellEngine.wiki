@@ -17,6 +17,7 @@ modifiers:
     - `NONE`
     - `ANY` - at least one listed
     - `XOR` - only one listed
+* The failure messages of the checks are only sent when the collection fails as a whole.
 * Modifier collections can be referenced under a spell's modifiers using the `collection` modifier condition.
 
 ```yml

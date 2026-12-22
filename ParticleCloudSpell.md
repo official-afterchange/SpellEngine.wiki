@@ -18,7 +18,7 @@ spell-class: ".targeted.ParticleCloudSpell"
 
 # Description:
 
-Targeted Spell that creates a particle cloud at the target location, applying potion effects.
+Targeted Spell that creates a particle cloud at the target location, applying potion effects to what `can-target` allows.
 
 
 

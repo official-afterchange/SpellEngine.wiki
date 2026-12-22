@@ -19,7 +19,7 @@ spell-class: ".targeted.HomingMissileSpell"
 # [Spell Effect Positions](Spell-Effects#effect-positions):
 
 * `delayed` - Plays the effect at the missile's location when the missile ends.
-* `special` - Plays the effect at the missile's location as it travels, every `special-effect-interval`.
+* `special` - Plays the effect at the missile's location as it travels, every `special-effect-interval` ticks.
 * `projectile` - Plays the effect at the missile's position as it travels, every `tick-interval`. On this spell, this position only works for EffectLib effects, `entity` effects, and `armorstand` effects.
 
 
@@ -40,7 +40,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `effect-offset` | Offset applied to effects from the missile. | [Vector](Other-Data-Types#vector) | `"0,0.6,0"` | `true` |
 | `relative-offset` | Relative offset applied at the start location. | [Vector](Other-Data-Types#vector) | `"0,0.6,0"` | `true` |
 | `target-relative-offset` | Relative offset applied at the target location. | [Vector](Other-Data-Types#vector) | `"0,0.6,0"` | `true` |
-| `hit-ground` | Whether the missile should trigger the spell upon running into the ground. | Boolean | `false` | `true` |
+| `hit-ground` | Whether the missile should cast `spell-on-hit-ground` upon running into the ground. Without `stop-on-hit-ground`, it casts it once each time the missile gets in the ground. | Boolean | `false` | `true` |
 | `hit-air-during` | Whether the missile should trigger the spell all the way it travels. | Boolean | `false` | `true` |
 | `stop-on-hit-ground` | Whether the missile should stop upon hitting the ground. If this is false, it will pass through the ground and will not stop unless `max-duration` is set. | Boolean | `false` | `true` |
 | `stop-on-modifier-fail` | Whether the missile should disappear if `homing-modifiers` will fail | Boolean | `true` | `true` |
@@ -59,7 +59,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `projectile-velocity` | How fast the missile moves, roughly in blocks per second. | Float | `5` | `true` |
 | `tick-interval` | Defines (in server ticks) how often the missile ticks to check modifiers, check hitboxes, play effects, etc. | Integer | `2` | `true` |
 | `spell-interval` | Used with the `hit-air-during` option, casts the `spell-on-hit-air` each defined interval. This interval is every `tick-interval * spell-interval` ticks. | Integer | `20` | `true` |
-| `special-effect-interval` | How often to play Spell Effects on the `special` position. This interval is every `tick-interval * special-effect-interval` ticks. | Integer | `2` | `true` |
+| `special-effect-interval` | How often, in ticks, to play Spell Effects on the `special` position. | Integer | `2` | `true` |
 | `intermediate-special-effect-locations` | How often to play the particle effects between travelled locations (in ticks) | Integer | `0` | `true` |
 | `projectile-horiz-offset` | An offset of the direction the projectile initially moves in degrees | Float | `0` | `true` |
 | `projectile-vert-offset` | An offset of the direction the projectile initially moves vertically in tangent values. | Float | `0` | `true` |

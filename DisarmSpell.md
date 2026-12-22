@@ -31,7 +31,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `disarmable-items` | List every item with the [[Magic Item String]] format you want to be disarmable via this spell. Leave blank to disarm all items. | String List |  | `false` |
 | `disarm-duration` | How long the disarm lasts in ticks. If `dont-drop` is false, will prevent the item from being picked back up by the target for the duration. | Integer | `100` | `true` |
 | `dont-drop` | If true, the item will simply vanish, then reappear in the chosen slot. If false, the item will drop on the ground and have to be picked up again by the target. | Boolean | `false` | `true` |
-| `prevent-theft` | If true, this will prevent anyone but the targeted player from picking up the dropped item. | Boolean | `true` | `true` |
+| `prevent-theft` | If true, this will prevent anyone but the targeted player from picking up the dropped item. The target is made the owner of the item, so the protection lasts through chunk unloads. | Boolean | `true` | `true` |
 | `str-invalid-item` | String message, sent to the caster if the target's held item cannot be disarmed. | [Rich Text](Expression#rich-text) | `"Your target could not be disarmed."` | `true` |
 
 

@@ -39,7 +39,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `y-offset` | The vertical offset to place the pulser block. | Integer | `0` | `true` |
 | `interval` | The time in ticks between each spellcast the pulser makes. | Integer | `30` | `true` |
 | `total-pulses` | Defines how many times the pulser should attempt to cast its spells before expiring. | Integer | `5` | `true` |
-| `cap-per-player` | How many pulsers each player can have at once. | Integer | `10` | `false` |
+| `cap-per-entity` | How many pulsers each caster can have at once. Its old name, `cap-per-player`, still works. | Integer | `10` | `false` |
 | `max-distance` | The maximum amount of blocks the player can be from their pulser block before it vanishes. | Double | `30` | `true` |
 | `unbreakable` | Should the pulser block be unbreakable? | Boolean | `false` | `true` |
 | `only-count-on-success` | If true, only successfully cast spells (requiring targets, as an example) will count towards `total-pulses`. Useful in making trap-style spells. | Boolean | `false` | `true` |
@@ -63,7 +63,7 @@ HunterTrap:
     only-count-on-success: true
     str-modifier-failed: "The trap can only be placed below your feet!"
     str-at-cap: "You can only control 2 traps at once!"
-    cap-per-player: 2
+    cap-per-entity: 2
     modifiers:
         - pitch >70 required
     spells:

@@ -14,7 +14,7 @@ This spell can be cast by/on all living entities.
 
 # Description:
 
-A buff spell that increases the spell power of spells cast while it's active by a multiplier.
+A buff spell that increases the spell power of spells cast while it's active by a multiplier. It only acts on casts that go ahead: a cast on cooldown, without its reagents or cancelled does not use the buff.
 
 
 

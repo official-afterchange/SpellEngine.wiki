@@ -19,8 +19,8 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `food` | How much hunger to restore. | Integer | `4` |
-| `saturation` | How much saturation to add before your hunger decays. | Float | `2.5` |
-| `max-saturation` | Max saturation. | Float | `0` |
+| `saturation` | How much saturation to add to the player's, like `food`. | Float | `2.5` |
+| `max-saturation` | The saturation the spell does not go above. `0` means no cap. | Float | `0` |
 
 
 

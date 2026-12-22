@@ -32,8 +32,8 @@ Opens a portal to your Mark spell's location for a short time, which can be used
 | `effect-interval` | Interval between playing effects at the portal's location (in ticks). | Integer | `10` | `true` |
 | `teleport-cooldown` | Cooldown before each teleportation (in seconds). | Double | `5` | `true` |
 | `start-teleport-cooldown` | Modify the teleport cooldown at the start of the portal cast, usually for the purpose of removing it. | Double | `teleport-cooldown` | `true` |
-| `vert-radius` | Vertical radius of the portal. | Float | `1` | `true` |
-| `horiz-radius` | Horizontal radius of the portal. | Float | `1` | `true` |
+| `vertical-radius` | Vertical radius of the portal. Its old name, `vert-radius`, still works. | Float | `1` | `true` |
+| `horizontal-radius` | Horizontal radius of the portal. Its old name, `horiz-radius`, still works. | Float | `1` | `true` |
 | `allow-return` | Whether players can return back through the portal. | Boolean | `true` | `true` |
 | `teleport-other-players` | Whether other players can access the portal. | Boolean | `true` | `true` |
 | `charge-cost-to-teleporter` | Whether teleporting other players should charge them with teleport-cost. | Boolean | `false` | `true` |

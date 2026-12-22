@@ -15,7 +15,7 @@
 
 # Description:
 
-Passes if the entity has the advancement defined. Remember that Minecraft advancements must start with the `minecraft:` namespace key.
+Passes if the entity has the advancement defined. An advancement without a namespace is a Minecraft one: `story/mine_stone` is `minecraft:story/mine_stone`. An unknown advancement is an error.
 
 
 ## [String Format](Modifiers#string-format-condition) Options:

@@ -28,7 +28,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `str-scroll-name` | Name of the scroll item. | [Rich Text](Expression#rich-text) | `"Magic Scroll: %s"` | `true` |
 | `str-scroll-subtext` | Lore of the scroll item. | [Rich Text](Expression#rich-text) | `"Uses remaining: %u"` | `true` |
 | `str-console-usage` | Sent to the console when the spell is cast with invalid arguments. | [Rich Text](Expression#rich-text) | `"Invalid arguments defined!\nValid arguments: <playerName> <spell> <scrollUses>"` | `true` |
-| `max-uses` | This helps clip pass uses down to a maximum value. | Integer | `10` | `false` |
+| `max-uses` | This helps clip pass uses down to a maximum value. `0` means no cap. | Integer | `10` | `false` |
 | `default-uses` | If no uses are passed with spell cast arguments, this is how many are used. | Integer | `5` | `false` |
 | `cast-for-free` | Defines whether reagents are checked for this spell. | Boolean | `false` | `false` |
 | `left-click-cast` | Defines whether to allow left-click cast. | Boolean | `true` | `false` |

@@ -45,7 +45,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `interval` | The time in ticks between each spell cast the totem makes. | Integer | `30` | `true` |
 | `max-duration` | The maximum ticks the totem can be alive for before it vanishes. | Integer | `0` | `true` |
 | `total-pulses` | Defines how many times the totem should attempt to cast its spells before expiring. | Integer | `5` | `true` |
-| `cap-per-player` | How many totems each player can have at once. | Integer | `10` | `false` |
+| `cap-per-entity` | How many totems each caster can have at once. Its old name, `cap-per-player`, still works. | Integer | `10` | `false` |
 | `max-distance` | The maximum amount of blocks the player can be from their totem before it vanishes. | Double | `30` | `true` |
 | `marker` | When set to true the armor stand's hitbox is set to 0 and the interaction with it is disabled. | Boolean | `false` | `true` |
 | `gravity` | Defines if the gravity should be applied to the armor stand. | Boolean | `false` | `true` |
@@ -55,7 +55,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `only-count-on-success` | If true, only successfully cast spells (requiring targets, as an example) will count towards `total-pulses`. Useful in making trap-style spells. | Boolean | `false` | `true` |
 | `center-stand` | Defines whether the armor stand should be centered within its block location. | Boolean | `true` | `true` |
 | `allow-caster-target` | Defines whether the caster should be able to target the totem with his spells. | Boolean | `false` | `true` |
-| `independent` | If true, the totem is no longer tied to the player who placed it: it casts its spells as itself (the armor stand), so the player's silence does not stop it, and it stays when the player dies, leaves, goes past `max-distance` or is cleansed. It still counts towards `cap-per-player`. | Boolean | `false` | `true` |
+| `independent` | If true, the totem is no longer tied to the player who placed it: it casts its spells as itself (the armor stand), so the player's silence does not stop it, and it stays when the player dies, leaves, goes past `max-distance` or is cleansed. It still counts towards `cap-per-entity`. | Boolean | `false` | `true` |
 | `silenced` | Defines if the armor stand should be silent. | Boolean | `false` | `true` |
 | `str-at-cap` | String message for if the player has the maximum amount of totems out already. | [Rich Text](Expression#rich-text) | `"You have too many effects at once."` | `true` |
 | `totem-name` | The entity's custom name. | [Rich Text](Expression#rich-text) |  | `true` |
@@ -88,7 +88,7 @@ Totem:
     totem-name: "&6Totem of Pain"
     only-count-on-success: true
     str-at-cap: "You can only control 2 totems at once!"
-    cap-per-player: 2
+    cap-per-entity: 2
     spells:
         - AOE_TOTEM
 

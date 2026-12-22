@@ -18,7 +18,7 @@
 
 # Description:
 
-Passes, if the top-level region the player is standing in, has the **state** flag specified set to **ALLOW**.
+Passes if the **state** flag specified is **ALLOW** where the player is standing, as WorldGuard gives it: with `__global__`, parent regions and regions of the same priority. Flags registered by other plugins are found too.
 
 
 ## [String Format](Modifiers#string-format-condition) Options:

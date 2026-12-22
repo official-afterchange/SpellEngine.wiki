@@ -14,7 +14,7 @@ This spell can be cast by/on all living entities.
 
 # Description:
 
-A buff spell that changes cooldown and cast times.
+A buff spell that changes cooldown and cast times. It only acts on casts that go ahead: a cast on cooldown, without its reagents or cancelled does not use the buff.
 
 
 

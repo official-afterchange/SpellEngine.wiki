@@ -46,7 +46,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `reflect-beneficial` | Whether beneficial spells are reflected too. | Boolean | `false` | `true` |
 | `reflected-spell-power-multiplier` | Power multiplier for the reflected spell. For reflected damage, multiplies the damage. | Float | `1` | `true` |
 | `constant-reflected-spell-power-multiplier` | If false, `reflected-spell-power-multiplier` is evaluated again at each reflection, with the spell's caster as the target. | Boolean | `true` | `true` |
-| `spell-power-affects-reflected-power` | Whether the reflected spell power should be multiplied by the Reflect's power. | Boolean | `false` | `true` |
+| `power-affects-reflected-power` | Whether the reflected spell power should be multiplied by the Reflect's power. Its old name, `spell-power-affects-reflected-power`, still works. | Boolean | `false` | `true` |
 | `spell-on-reflect` | [Sub-spell](Spell-chaining#sub-spells) cast by the entity at the caster each time a spell is reflected. | String |  | `false` |
 
 

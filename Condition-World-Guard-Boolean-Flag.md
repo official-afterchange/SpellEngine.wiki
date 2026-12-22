@@ -18,7 +18,7 @@
 
 # Description:
 
-Passes if the top-level region the player is standing in has the **boolean** flag specified set to **TRUE**.
+Passes if the **boolean** flag specified is **TRUE** where the player is standing, as WorldGuard gives it: with `__global__`, parent regions and regions of the same priority. Flags registered by other plugins are found too.
 
 
 ## [String Format](Modifiers#string-format-condition) Options:
