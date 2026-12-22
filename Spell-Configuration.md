@@ -101,7 +101,7 @@ Note that these are general spell options. Some spells extend from [[Instant spe
 | Option | Description | Type | Supports expressions |
 |:-------|:------------|:----:|:--------------------:|
 | `filter` | All spells passing this Spell Filter will be affected by the shared cooldown. | [Spell Filter Config](Spell-Filter#config) and [Spell Filter String](Spell-Filter#string) | `false` |
-| `cooldown` | Cooldown to set. | Float | `true` |
+| `cooldown` | Cooldown, in seconds, put on the spells passing `filter`. | Float | `true` |
 
 ```yml
 example_spell:

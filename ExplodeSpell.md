@@ -30,8 +30,8 @@ These options support dynamic values through [numeric](Expression#function) or [
 |:-------|:------------|:----:|:-------:|
 | `explosion-size` | Size of the explosion. | Float | `4` |
 | `power-affects-explosion-size` | Whether the spell's power multiplies the explosion size. | Boolean | `true` |
-| `backfire-chance` | Backfire chance. | Integer | `0` |
-| `damage-multiplier` | Damage multiplier. | Float | `0` |
+| `backfire-chance` | Chance, out of `10000`, that the explosion happens at the caster instead of the target. `0` never backfires. | Integer | `0` |
+| `damage-multiplier` | Multiplies the damage the explosion deals. `0` keeps the vanilla damage. | Float | `0` |
 | `power-affects-damage-multiplier` | Whether the spell's power multiplies the damage multiplier. | Boolean | `true` |
 | `add-fire` | Whether fire should be added into the explosion. | Boolean | `false` |
 | `simulate-tnt` | Whether the explosion should simulate tnt. | Boolean | `true` |

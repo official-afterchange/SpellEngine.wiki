@@ -76,7 +76,7 @@ spell-class: ".targeted.ProjectileModifySpell"
 | `hit-air-after-duration` | Modifies `hit-air-after-duration`. | Boolean | `false` | `true` |
 | `stop-on-hit-ground` | Modifies `stop-on-hit-ground`. | Boolean | `true` | `true` |
 | `stop-on-modifier-fail` | Modifies `stop-on-modifier-fail`. | Boolean | `true` | `true` |
-| `spell` | Modifies `spell`. | String |  | `false` |
+| `spell` | [Sub-spell](Spell-chaining#sub-spells) cast at the location of each projectile the spell modifies. | String |  | `false` |
 | `spell-on-hit-air` | Modifies `spell-on-hit-air`. | String |  | `false` |
 | `spell-on-hit-self` | Modifies `spell-on-hit-self`. | String |  | `false` |
 | `spell-on-tick` | Modifies `spell-on-tick`. | String |  | `false` |

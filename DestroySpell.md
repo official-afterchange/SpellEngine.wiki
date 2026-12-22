@@ -41,7 +41,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `resolve-damage-per-block` | Defines expression evaluation behaviour. | Boolean | `false` | `true` |
 | `falling-block-max-damage` | The maximum damage a falling block deals. `0` means no cap. Its old name, `falling-block-max-height`, still works. | Integer | `0` | `true` |
 | `resolve-max-height-per-block` | Defines expression evaluation behaviour. | Boolean | `false` | `true` |
-| `velocity` | Velocity | Double | `0` | `true` |
+| `velocity` | Speed of the thrown blocks, in the direction `velocity-type` gives. | Double | `0` | `true` |
 | `resolve-velocity-per-block` | Defines expression evaluation behaviour. | Boolean | `false` | `true` |
 | `velocity-type` | Options: `up`, `random`, `random_up`, `down`, `toward`, `away`, `none` | String | `none` | `true` |
 | `resolve-velocity-type-per-block` | Defines expression evaluation behaviour. | Boolean | `false` | `true` |

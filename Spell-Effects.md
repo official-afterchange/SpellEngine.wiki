@@ -214,7 +214,7 @@ These multiply the orbit and spin speeds.
 |:--------|:------------|:----:|:-------:|:--------------------:|
 | `type` | `position` moves the entity along the axis, by up to `amplitude` blocks. `rotation` tilts it around the axis, by up to `amplitude` degrees. `scale` grows and shrinks it, by up to `amplitude` times its size. `radius` moves it away from and closer to the pivot, by up to `amplitude` blocks. `brightness` changes its light level, by up to `amplitude` levels, from its own `brightness` (`15` if it has none). `opacity` changes the opacity of a text display's text, by up to `amplitude` out of `255`. | String | `position` | `true` |
 | `axis` | Axis of the wave, as `x,y,z`. Only for `position` and `rotation`. | Vector | `0,1,0` | `true` |
-| `amplitude` | Size of the wave. | Float | `0` | `true` |
+| `amplitude` | How far the wave goes, in the unit of its `type` (blocks, degrees, times the size...). | Float | `0` | `true` |
 | `period` | Duration of a full wave, in ticks. | Float | `40` | `true` |
 | `phase` | Start of the wave, in degrees (`90` starts at the top). | Float | `0` | `true` |
 | `phase-step` | Added to `phase` for each entity after the first, in degrees, so that they do not all move together. | Float | `0` | `true` |

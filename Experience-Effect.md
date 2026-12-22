@@ -20,7 +20,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `level` | The experience level shown to the player. Their real level does not change. | Integer |  |
-| `progress` | `[0, 100]` | Integer |  |
+| `progress` | How full the experience bar is, from `0` to `100`. | Integer |  |
 | `reset` | Shows the player's real level and progress again, undoing a previous fake change. | Boolean | `false` |
 
 

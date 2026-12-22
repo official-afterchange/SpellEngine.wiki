@@ -56,7 +56,7 @@ Some of these options support dynamic values through [numeric](Expression#functi
 | `y-offset` | Modifies the start y offset. (overrides `relative-offset`) | Float | `0.6` | `true` |
 | `hit-radius` | How far from the center of the missile to look for entities to hit. | Float | `1.5` | `true` |
 | `vertical-hit-radius` | How far vertically from the center of the missile to look for entities to hit. | Float | `1.5` | `true` |
-| `projectile-inertia` | Missile's inertia. | Float | `1.5` | `true` |
+| `projectile-inertia` | How much the missile keeps its direction at each tick, against the pull toward its target: the higher, the wider it turns. | Float | `1.5` | `true` |
 | `projectile-velocity` | How fast the missile moves, roughly in blocks per second. | Float | `5` | `true` |
 | `tick-interval` | Defines (in server ticks) how often the missile ticks to check modifiers, check hitboxes, play effects, etc. | Integer | `2` | `true` |
 | `spell-interval` | Used with the `hit-air-during` option, casts the `spell-on-hit-air` each defined interval. This interval is every `tick-interval * spell-interval` ticks. | Integer | `20` | `true` |

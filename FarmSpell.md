@@ -32,7 +32,7 @@ These options support dynamic values through [numeric](Expression#function) or [
 | `resolve-crop-type-per-crop` | Defines expression evaluation behaviour. | Boolean | `false` |
 | `radius` | Radius of the growth. | Integer | `3` |
 | `power-affects-radius` | Whether the spell's power multiplies the radius. | Boolean | `true` |
-| `growth` | Growth value. | Integer | `1` |
+| `growth` | How many ages each crop grows. A crop the spell plants starts at age `growth - 1`. | Integer | `1` |
 | `resolve-growth-per-crop` | Defines expression evaluation behaviour. | Boolean | `false` |
 | `targeted` | If `false`, the growth location will be set to the player's current location. If `true`, the spell will look for a [targeted block](Spell-Configuration#block-target). | Boolean | `false` |
 | `grow-wart` | Whether the spell should grow warts. | Boolean | `false` |

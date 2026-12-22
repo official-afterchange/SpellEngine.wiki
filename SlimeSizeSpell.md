@@ -29,8 +29,8 @@ These options support dynamic values through [numeric](Expression#function) or [
 | Option | Description | Type | Default |
 |:-------|:------------|:----:|:-------:|
 | `size` | Modifies the Slime's size through [Assignment](Variable-Modification#assignment) as if it was a numeric variable. | String | `=5` |
-| `min-size` | Minimum size. | Integer | `0` |
-| `max-size` | Maximum size. | Integer | `20` |
+| `min-size` | The smallest size `size` can set. | Integer | `0` |
+| `max-size` | The largest size `size` can set. | Integer | `20` |
 
 
 

@@ -24,7 +24,7 @@
 | `skull-owner` | Player username of a skull (`player_head`). This (or `uuid`) and `texture` are required for the skull to be generated. | String | |
 | `uuid` | UUID of the skull owner - used instead of `skull-owner` username. | String | |
 | `texture` | You can find this and `signature` from a player's username using [this tool](https://mineskin.org/). | String | |
-| `signature` | Look above | String | |
+| `signature` | Signature of the `texture`, given by the same tool. | String | |
 | `title` | Title of the item. | [Formatted Text](Expression#formatted-text) | `written_book{title:"Interesting Book"}` |
 | `author` | Author of the item. | [Formatted Text](Expression#formatted-text) | `written_book{author:"God"}` |
 | `pages` | A list of strings representing the pages of the book. Line breaks can be represented with `\n`, `<br>`, or `<newline>`. | [Formatted Text](Expression#formatted-text) List | `written_book{pages=["Page 1:\n\nparagraph 1<br><br>paragraph 2<br><br>paragraph 3", "Page 2"]}` |
